@@ -1,3 +1,3 @@
 export const environment = {
-  baseApiUrl: '',
+  baseApiUrl: 'http://backend:8080/api',
 };

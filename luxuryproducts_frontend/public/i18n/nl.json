@@ -49,15 +49,19 @@
     "products": "Producten",
     "cart": "Winkelwagen",
     "reg": "Registreer",
-    "admin-pan": "Admin paneel",
-    "user": "Mijn account"
+    "admin-pan": "Admin Paneel",
+    "user": "Mijn Account"
   },
   "footer": {
     "copyright": "© 2025 Luxury Products"
   },
   "category": {
     "selector": "Selecteer categorie: ",
-    "all": "Alle"
+    "all": "Alle",
+    "watches": "Horloges",
+    "wristbands": "Armbanden",
+    "bags": "Tassen",
+    "glasses": "Brillen"
   },
   "auth": {
     "register": "Registreer",

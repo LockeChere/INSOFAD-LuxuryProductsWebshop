@@ -32,25 +32,30 @@ export class LoginComponent {
   }
 
   protected login(): void {
-    const loginData = {
-      email: this.loginForm.get("email")?.value,
-      password: this.loginForm.get("password")?.value,
-    };
+  const loginData = {
+    email: this.loginForm.get("email")?.value,
+    password: this.loginForm.get("password")?.value,
+  };
 
-    console.log(loginData);
-    this.loginService.login(loginData).subscribe({
-      next: (resData) =>{
-        const userId = resData.userId;
-        if (userId) {
-          this.cartService.setUser(userId);
-          this.router.navigate(["products"]);
-        }else{
-          console.error("No userId recieved from LoginResponse");
-        }
-      },
-      error: (error) => {
-        console.log(error.message);
+  console.log(loginData);
+  this.loginService.login(loginData).subscribe({
+    next: (resData) => {
+      const { token, userId, role } = resData;
+
+      if (token && userId && role) {
+        localStorage.setItem('authToken', token);
+        localStorage.setItem('loggedInUserId', userId);
+        localStorage.setItem('role', role);
+
+        this.cartService.setUser(userId);
+        this.router.navigate(["products"]);
+      } else {
+        console.error("Missing data in LoginResponse");
       }
-    })
-  }
+    },
+    error: (error) => {
+      console.log(error.message);
+    }
+  });
+}
 }

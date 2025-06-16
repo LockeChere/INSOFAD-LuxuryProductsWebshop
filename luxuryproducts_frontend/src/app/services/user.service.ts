@@ -32,11 +32,18 @@ export class UserService {
   }
 
   public getUserId(): string | null{
+    console.log("User ID Get Called! " + localStorage.getItem(this.userIdKey))
     return localStorage.getItem(this.userIdKey);
   }
 
   public getToken(): string | null {
+    console.log("User Token Get Called! " + localStorage.getItem(this.authTokenKey))
     return localStorage.getItem(this.authTokenKey);
+  }
+
+  public getUserRole(): string | null {
+    console.log("User Role Get Called! " + localStorage.getItem(this.roleKey))
+    return localStorage.getItem(this.roleKey)
   }
 
 

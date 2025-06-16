@@ -49,15 +49,19 @@
     "products": "Products",
     "cart": "Shoppingcart",
     "reg": "Register",
-    "admin-pan": "Admin panel",
-    "user": "My account"
+    "admin-pan": "Admin Panel",
+    "user": "My Account"
   },
   "footer": {
     "copyright": "© 2025 Luxury Products"
   },
   "category": {
     "selector": "Select Category: ",
-    "all": "All"
+    "all": "All",
+    "watches": "Watches",
+    "wristbands": "Bracelets",
+    "bags": "Bags",
+    "glasses": "Glasses"
   },
   "auth": {
     "register": "Register",

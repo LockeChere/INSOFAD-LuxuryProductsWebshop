@@ -8,7 +8,19 @@
           <img [src]="item.product.imageUrl" [alt]="item.product.name">
           <div class="cart-details">
             <p>{{ item.product.name }}</p>
-            <p>{{ '€' + item.product.price.toFixed(2) }}</p>
+            
+            <!-- Variant options display -->
+            <div *ngIf="item.product.selectedOptions">
+              <p *ngFor="let option of getSelectedOptionsArray(item.product.selectedOptions)">
+                - {{ option.name }}
+              </p>
+            </div>
+
+            <!-- Show base price plus variants price -->
+            <p>
+              {{ '€' + (item.product.price + getOptionsPrice(item.selectedOptions)).toFixed(2) }}
+            </p>
+            
             <p>{{ 'cart.amount' | translate }}{{ item.quantity }}</p>
           </div>
           <div class="cart-actions">
