@@ -59,10 +59,10 @@ public class AuthController {
         }
         String encodedPassword = passwordEncoder.encode(authenticationDTO.password);
 
-        CustomUser registerdCustomUser = new CustomUser(authenticationDTO.email, encodedPassword);
+        CustomUser registerdCustomUser = new CustomUser(authenticationDTO.email, encodedPassword, "User");
         userDAO.save(registerdCustomUser);
         String token = jwtUtil.generateToken(registerdCustomUser.getEmail());
-        LoginResponse loginResponse = new LoginResponse(registerdCustomUser.getId(), registerdCustomUser.getEmail(), token);
+        LoginResponse loginResponse = new LoginResponse(registerdCustomUser.getId(), registerdCustomUser.getEmail(), token, registerdCustomUser.getRole());
         return ResponseEntity.ok(loginResponse);
     }
 
@@ -77,7 +77,7 @@ public class AuthController {
             String token = jwtUtil.generateToken(body.email);
 
             CustomUser customUser = userDAO.findByEmail(body.email);
-            LoginResponse loginResponse = new LoginResponse(customUser.getId(), customUser.getEmail(), token);
+            LoginResponse loginResponse = new LoginResponse(customUser.getId(), customUser.getEmail(), token, customUser.getRole());
 
 
             return ResponseEntity.ok(loginResponse);

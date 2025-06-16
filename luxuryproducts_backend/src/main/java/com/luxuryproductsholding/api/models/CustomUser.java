@@ -19,12 +19,14 @@ public class CustomUser {
 
     private String email;
     private String password;
+    private String role;
 
     public CustomUser() {}
 
-    public CustomUser(String email, String password) {
+    public CustomUser(String email, String password, String role) {
         this.email = email;
         this.password = password;
+        this.role = role;
     }
 
     public Long getId() {
@@ -51,5 +53,11 @@ public class CustomUser {
         this.password = password;
     }
 
+    public String getRole() {
+        return role;
+    }
 
+    public void setRole(String role) {
+        this.role = role;
+    }
 }
