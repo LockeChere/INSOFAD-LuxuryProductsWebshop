@@ -18,7 +18,12 @@ public class OrderItem {
     private String productName;
     private int quantity;
     private double price;
+    private String giftCardCode;
 
+    // ... bestaande velden ...
+    
+    private double originalPrice; // Nieuwe veld voor de originele prijs
+    
     public OrderItem() {
     }
 
@@ -27,6 +32,14 @@ public class OrderItem {
         this.productName = productName;
         this.quantity = quantity;
         this.price = price;
+    }
+
+    public OrderItem(Long productId, String productName, int quantity, double price, String giftCardCode) {
+        this.productId = productId;
+        this.productName = productName;
+        this.quantity = quantity;
+        this.price = price;
+        this.giftCardCode = giftCardCode;
     }
 
     public Long getId() {
@@ -75,5 +88,23 @@ public class OrderItem {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    public String getGiftCardCode() {
+        return giftCardCode;
+    }
+
+    public void setGiftCardCode(String giftCardCode) {
+        this.giftCardCode = giftCardCode;
+    }
+
+    // ... bestaande getters en setters ...
+    
+    public double getOriginalPrice() {
+        return originalPrice;
+    }
+
+    public void setOriginalPrice(double originalPrice) {
+        this.originalPrice = originalPrice;
     }
 }
