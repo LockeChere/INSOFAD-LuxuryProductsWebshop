@@ -6,6 +6,14 @@ public class OrderRequest {
     private Long userId;
     private String shippingAddress;
     private List<OrderItemDTO> orderItems;
+    private String appliedGiftCardCode;
+
+    public String getAppliedGiftCardCode() {
+        return appliedGiftCardCode;
+    }
+    public void setAppliedGiftCardCode(String appliedGiftCardCode) {
+        this.appliedGiftCardCode = appliedGiftCardCode;
+    }
 
     public Long getUserId() {
         return userId;
