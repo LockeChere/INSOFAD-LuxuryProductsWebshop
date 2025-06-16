@@ -21,7 +21,7 @@ public class Seeder {
     private UserRepository userRepository;
     private GiftCardDAO giftCardDAO;
 
-    public Seeder(ProductRepository productRepository, CategoryRepository categoryRepository, UserRepository userRepository) {
+    public Seeder(ProductRepository productRepository, CategoryRepository categoryRepository, UserRepository userRepository, GiftCardDAO giftCardDAO) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
         this.userRepository = userRepository;
