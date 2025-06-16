@@ -57,7 +57,11 @@
   },
   "category": {
     "selector": "Kategorie wählen: ",
-    "all": "Alle"
+    "all": "Alle",
+    "watches": "Uhren",
+    "wristbands": "Armbänder",
+    "bags": "Taschen",
+    "glasses": "Gläser"
   },
   "auth": {
     "register": "Registrieren",

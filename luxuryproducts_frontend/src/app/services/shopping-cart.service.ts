@@ -33,13 +33,44 @@ export class ShoppingCartService {
     return this.cart;
   }
 
-  public addToCart(product: Product): void {
-    const existingItem = this.cart().find(item => item.product.id === product.id);
+  private areOptionsEqual(
+    a?: { [variantId: number]: any },
+    b?: { [variantId: number]: any }
+  ): boolean {
+    if (!a || !b) return false;
+
+    const aKeys = Object.keys(a);
+    const bKeys = Object.keys(b);
+
+    if (aKeys.length !== bKeys.length) return false;
+
+    return aKeys.every(key => {
+      const variantId = +key;
+
+      const optionA = a[variantId];
+      const optionB = b[variantId];
+
+      return optionB && optionA.name === optionB.name && optionA.price === optionB.price;
+    });
+  }
+
+public addToCart(product: Product): void {
+    const selectedOptions = product.selectedOptions ?? {};
+
+    const existingItem = this.cart().find(item =>
+      item.product.id === product.id &&
+      this.areOptionsEqual(item.product.selectedOptions, selectedOptions)
+    );
 
     if (existingItem) {
       existingItem.quantity += 1;
     } else {
-      this.cart.set([...this.cart(), { product, quantity: 1 }]);
+      const productWithOptions = {
+        ...product,
+        selectedOptions: { ...selectedOptions }
+      };
+
+      this.cart.set([...this.cart(), { product: productWithOptions, quantity: 1 }]);
     }
 
     this.saveCartToLocalStorage();

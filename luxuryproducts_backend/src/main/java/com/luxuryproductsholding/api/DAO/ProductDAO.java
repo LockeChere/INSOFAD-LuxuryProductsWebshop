@@ -1,7 +1,10 @@
 package com.luxuryproductsholding.api.DAO;
 
+import com.luxuryproductsholding.api.models.Category;
 import com.luxuryproductsholding.api.models.Product;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
