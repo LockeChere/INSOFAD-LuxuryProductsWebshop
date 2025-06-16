@@ -1,7 +1,6 @@
-import {Product, VariantOption} from './Product';
+import {Product} from './Product';
 
 export interface CartItem {
   product: Product;
   quantity: number;
-  selectedOptions?: VariantOption[];
 }

@@ -1,1 +1,71 @@
-<p>admin works!</p>
+<div class="admin-container">
+  <h1>Admin Dashboard</h1>
+
+  <div class="gift-card-section">
+    <h2>Gift Card Management</h2>
+
+    <!-- Create Gift Card Form -->
+    <div class="create-form">
+      <h3>Create New Gift Card</h3>
+      <div class="form-group">
+        <label for="value">Value:</label>
+        <input type="number" id="value" [(ngModel)]="newGiftCard.value" min="1" required>
+      </div>
+      <button (click)="createGiftCard()">Create Gift Card</button>
+    </div>
+
+    <!-- Gift Card List -->
+    <div class="gift-card-list">
+      <h3>Gift Cards</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Code</th>
+            <th>Value</th>
+            <th>Used</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let giftCard of giftCards">
+            <!-- View Mode -->
+            <tr *ngIf="editingGiftCard?.id !== giftCard.id">
+              <td>{{ giftCard.id }}</td>
+              <td>{{ giftCard.code }}</td>
+              <td>{{ giftCard.value }}</td>
+              <td>{{ giftCard.used ? 'Yes' : 'No' }}</td>
+              <td>
+                <button (click)="startEditing(giftCard)">Edit</button>
+                <button (click)="deleteGiftCard(giftCard.id!)">Delete</button>
+              </td>
+            </tr>
+
+            <!-- Edit Mode -->
+            <tr *ngIf="editingGiftCard?.id === giftCard.id">
+              <td>{{ giftCard.id }}</td>
+              <td>{{ giftCard.code }}</td>
+              <td>
+                <input type="number" [(ngModel)]="editingGiftCard.value" min="1" required>
+              </td>
+              <td>
+                <select [(ngModel)]="editingGiftCard.used">
+                  <option [ngValue]="false">No</option>
+                  <option [ngValue]="true">Yes</option>
+                </select>
+              </td>
+              <td>
+                <button (click)="updateGiftCard()">Save</button>
+                <button (click)="cancelEditing()">Cancel</button>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+
+      <div *ngIf="giftCards.length === 0" class="no-data">
+        No gift cards found.
+      </div>
+    </div>
+  </div>
+</div>

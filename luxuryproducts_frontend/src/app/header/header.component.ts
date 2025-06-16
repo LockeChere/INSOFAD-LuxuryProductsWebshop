@@ -31,13 +31,4 @@ export class HeaderComponent {
     this.router.navigate(['/user/' + userId]);
   }
 
-  public isAdmin(): boolean {
-    this.userService.getUserRole()
-    return localStorage.getItem("role") === "Admin";
-  }
-
-  ngOnInit(): void{
-      
-    }
-
 }

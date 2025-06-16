@@ -7,4 +7,5 @@ export interface OrderRequest {
     quantity: number;
     price: number;
   }[];
+  appliedGiftCardCode?: string;
 }

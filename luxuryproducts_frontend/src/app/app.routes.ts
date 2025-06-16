@@ -8,7 +8,8 @@ import {RegisterComponent} from './authentication/register/register.component';
 import {ProductDetailComponent} from './product-list/product-details/product-details.component';
 import {UserComponent} from './user/user.component';
 import {authGuard} from './auth.guard';
-import { AdminComponent } from './admin/admin.component';
+import {AdminComponent} from './admin/admin.component';
+
 
 export const routes: Routes = [
   {
@@ -37,15 +38,17 @@ export const routes: Routes = [
     component: RegisterComponent
   },
   {
-    path:"admin",
-    component: AdminComponent
-  },
-  {
     path: 'products/:productId',
     component: ProductDetailComponent,
   },
   {
     path: 'user/:userId',
     component: UserComponent,
+  },
+  {
+    path: 'admin',
+    component: AdminComponent,
+    canActivate: [authGuard],
+    data: { requiresAdmin: true }
   }
 ];

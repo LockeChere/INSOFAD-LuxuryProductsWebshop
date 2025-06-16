@@ -22,7 +22,6 @@ export class LoginService {
     ).pipe(
       tap(resData => {
         if (resData.token) {
-          localStorage.setItem("role", resData.role);
           this.saveTokenInLocalStorage(resData.token);
           this.loggedInSubject.next(true);
         }

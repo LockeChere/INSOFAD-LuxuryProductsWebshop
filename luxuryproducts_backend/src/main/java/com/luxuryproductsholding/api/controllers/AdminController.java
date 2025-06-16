@@ -1,54 +1,135 @@
 package com.luxuryproductsholding.api.controllers;
 
-import com.luxuryproductsholding.api.admin.AdminLogin;
+import com.luxuryproductsholding.api.DAO.CategoryRepository;
+import com.luxuryproductsholding.api.DAO.GiftCardDAO;
+import com.luxuryproductsholding.api.models.Category;
+import com.luxuryproductsholding.api.models.GiftCard;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/admin")
 @PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
+    private final GiftCardDAO giftCardDAO;
+    private final CategoryRepository categoryRepository;
 
-    @GetMapping("/login-info")
-    public ResponseEntity<AdminLoginInfo> getAdminLoginInfo() {
-        AdminLoginInfo info = new AdminLoginInfo(
-            AdminLogin.getAdminEmail(),
-            AdminLogin.getAdminPassword(),
-            AdminLogin.getAdminInfo()
-        );
-        return ResponseEntity.ok(info);
+    public AdminController(GiftCardDAO giftCardDAO, CategoryRepository categoryRepository) {
+        this.giftCardDAO = giftCardDAO;
+        this.categoryRepository = categoryRepository;
     }
 
-    @GetMapping("/dashboard")
-    public ResponseEntity<String> getDashboard() {
-        return ResponseEntity.ok("Welcome to the Admin Dashboard!");
+    // Existing methods...
+
+    @GetMapping("/gift-cards")
+    public ResponseEntity<List<GiftCard>> getAllGiftCards() {
+        return ResponseEntity.ok(giftCardDAO.findAll());
     }
 
-    private static class AdminLoginInfo {
-        private final String email;
-        private final String password;
-        private final String privileges;
+    @PostMapping("/gift-cards")
+    public ResponseEntity<Object> createGiftCard(@RequestBody Map<String, Object> payload) {
+        try {
+            // Validate required fields
+            if (!payload.containsKey("value") || !(payload.get("value") instanceof Number)) {
+                return ResponseEntity.badRequest().body("Value is required and must be a number");
+            }
 
-        public AdminLoginInfo(String email, String password, String privileges) {
-            this.email = email;
-            this.password = password;
-            this.privileges = privileges;
+            int value = ((Number) payload.get("value")).intValue();
+            if (value <= 0) {
+                return ResponseEntity.badRequest().body("Value must be greater than 0");
+            }
+
+            // Get category if provided
+            Category category = null;
+            if (payload.containsKey("categoryId") && payload.get("categoryId") != null) {
+                Long categoryId = ((Number) payload.get("categoryId")).longValue();
+                Optional<Category> categoryOpt = categoryRepository.findById(categoryId);
+                if (categoryOpt.isPresent()) {
+                    category = categoryOpt.get();
+                } else {
+                    return ResponseEntity.badRequest().body("Category not found");
+                }
+            }
+
+            // Create gift card with generated code
+            GiftCard giftCard = giftCardDAO.createGiftCard(value, category);
+            return ResponseEntity.status(HttpStatus.CREATED).body(giftCard);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error creating gift card: " + e.getMessage());
         }
+    }
 
-        public String getEmail() {
-            return email;
+    @PutMapping("/gift-cards/{id}")
+    public ResponseEntity<Object> updateGiftCard(@PathVariable Long id, @RequestBody Map<String, Object> payload) {
+        try {
+            // Check if gift card exists
+            Optional<GiftCard> giftCardOpt = giftCardDAO.findById(id);
+            if (giftCardOpt.isEmpty()) {
+                return ResponseEntity.notFound().build();
+            }
+
+            GiftCard giftCard = giftCardOpt.get();
+
+            // Update value if provided
+            if (payload.containsKey("value") && payload.get("value") instanceof Number) {
+                int value = ((Number) payload.get("value")).intValue();
+                if (value <= 0) {
+                    return ResponseEntity.badRequest().body("Value must be greater than 0");
+                }
+                giftCard.setValue(value);
+            }
+
+            // Update used status if provided
+            if (payload.containsKey("used") && payload.get("used") instanceof Boolean) {
+                giftCard.setUsed((Boolean) payload.get("used"));
+            }
+
+            // Update category if provided
+            if (payload.containsKey("categoryId")) {
+                if (payload.get("categoryId") == null) {
+                    giftCard.setCategory(null);
+                } else {
+                    Long categoryId = ((Number) payload.get("categoryId")).longValue();
+                    Optional<Category> categoryOpt = categoryRepository.findById(categoryId);
+                    if (categoryOpt.isPresent()) {
+                        giftCard.setCategory(categoryOpt.get());
+                    } else {
+                        return ResponseEntity.badRequest().body("Category not found");
+                    }
+                }
+            }
+
+            // Save updated gift card
+            GiftCard updatedGiftCard = giftCardDAO.save(giftCard);
+            return ResponseEntity.ok(updatedGiftCard);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error updating gift card: " + e.getMessage());
         }
+    }
 
-        public String getPassword() {
-            return password;
-        }
+    @DeleteMapping("/gift-cards/{id}")
+    public ResponseEntity<Object> deleteGiftCard(@PathVariable Long id) {
+        try {
+            // Check if gift card exists
+            Optional<GiftCard> giftCardOpt = giftCardDAO.findById(id);
+            if (giftCardOpt.isEmpty()) {
+                return ResponseEntity.notFound().build();
+            }
 
-        public String getPrivileges() {
-            return privileges;
+            // Delete gift card
+            giftCardDAO.deleteById(id);
+            return ResponseEntity.ok().build();
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error deleting gift card: " + e.getMessage());
         }
     }
 }

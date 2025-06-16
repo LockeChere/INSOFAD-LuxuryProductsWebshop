@@ -14,6 +14,7 @@ const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (http: Http
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideRouter(routes),
     provideAnimations(),
     provideToastr({
       positionClass: 'toast-top-center',

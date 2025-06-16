@@ -62,4 +62,12 @@ public class GiftCardDAO {
     public GiftCard save(GiftCard giftCard) {
         return giftCardRepository.save(giftCard);
     }
+
+    public void delete(GiftCard giftCard) {
+        giftCardRepository.delete(giftCard);
+    }
+
+    public void deleteById(Long id) {
+        giftCardRepository.deleteById(id);
+    }
 }

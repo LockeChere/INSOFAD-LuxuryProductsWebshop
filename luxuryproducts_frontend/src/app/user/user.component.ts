@@ -59,5 +59,37 @@ export class UserComponent implements OnInit {
       }
     })
   }
+  
+  protected hasDiscount(order: any): boolean {
+    return order.orderItems.some((item: any) => 
+      item.originalPrice && item.originalPrice !== item.price
+    );
+  }
 
+  protected getItemTotal(item: any): number {
+    return item.price * item.quantity;
+  }
+
+  protected getOriginalItemTotal(item: any): number {
+    return (item.originalPrice || item.price) * item.quantity;
+  }
+
+
+  protected getOriginalOrderTotal(order: any): number {
+    return order.orderItems.reduce((total: number, item: any) => 
+      total + this.getOriginalItemTotal(item), 0
+    );
+  }
+
+  protected formatPrice(price: number): string {
+    return price.toFixed(2);
+  }
+
+  protected calculateDiscount(item: any): number {
+    if (!item.originalPrice || item.originalPrice === item.price) {
+      return 0;
+    }
+    return ((item.originalPrice - item.price) / item.originalPrice) * 100;
+  }
 }
+
