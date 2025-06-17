@@ -46,10 +46,10 @@
               <td>{{ giftCard.id }}</td>
               <td>{{ giftCard.code }}</td>
               <td>
-                <input type="number" [(ngModel)]="editingGiftCard?.value" min="1" required>
+                <input type="number" *ngIf="editingGiftCard" [(ngModel)]="editingGiftCard.value" min="1" required>
               </td>
               <td>
-                <select [(ngModel)]="editingGiftCard?.used">
+                <select *ngIf="editingGiftCard" [(ngModel)]="editingGiftCard.used">
                   <option [ngValue]="false">No</option>
                   <option [ngValue]="true">Yes</option>
                 </select>
