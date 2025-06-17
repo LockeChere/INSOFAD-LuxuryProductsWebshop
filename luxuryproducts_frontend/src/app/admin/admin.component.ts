@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { GiftCardService } from '../services/gift-card.service';
 import { GiftCard } from '../models/GiftCard';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { CategoryService } from '../services/category.service';
+import { Category } from '../models/Category';
 
 @Component({
   selector: 'app-admin',
@@ -14,14 +16,28 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 })
 export class AdminComponent implements OnInit {
   giftCards: GiftCard[] = [];
-  newGiftCard = { value: 0 };
+  newGiftCard = { value: 0, categoryId: null as number | null };
   editingGiftCard: GiftCard | null = null;
+  categories: Category[] = [];
   private translateService = inject(TranslateService);
+  private categoryService = inject(CategoryService);
 
   constructor(private giftCardService: GiftCardService) {}
 
   ngOnInit(): void {
     this.loadGiftCards();
+    this.loadCategories();
+  }
+
+  loadCategories(): void {
+    this.categoryService.loadCategories().subscribe(
+      (categories) => {
+        this.categories = categories;
+      },
+      (error) => {
+        console.error('Error loading categories:', error);
+      }
+    );
   }
 
   loadGiftCards(): void {
@@ -46,7 +62,7 @@ export class AdminComponent implements OnInit {
     this.giftCardService.create(this.newGiftCard).subscribe(
       (giftCard) => {
         this.giftCards.push(giftCard);
-        this.newGiftCard = { value: 0 };
+        this.newGiftCard = { value: 0, categoryId: null };
       },
       (error) => {
         console.error('Error creating gift card:', error);
@@ -77,7 +93,8 @@ export class AdminComponent implements OnInit {
 
     this.giftCardService.update(this.editingGiftCard.id!, {
       value: this.editingGiftCard.value,
-      used: this.editingGiftCard.used
+      used: this.editingGiftCard.used,
+      categoryId: this.editingGiftCard.categoryId
     }).subscribe(
       (updatedGiftCard) => {
         const index = this.giftCards.findIndex(gc => gc.id === updatedGiftCard.id);

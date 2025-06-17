@@ -92,6 +92,8 @@
     "gift-card-management": "Gift Card Management",
     "create-new": "Create New Gift Card",
     "value": "Value",
+    "category": "Category",
+    "select-category": "Select a category",
     "create-button": "Create Gift Card",
     "gift-cards": "Gift Cards",
     "id": "ID",

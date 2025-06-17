@@ -2,8 +2,10 @@ package com.luxuryproductsholding.api.controllers;
 
 import com.luxuryproductsholding.api.DAO.CategoryRepository;
 import com.luxuryproductsholding.api.DAO.GiftCardDAO;
+import com.luxuryproductsholding.api.DAO.ProductRepository;
 import com.luxuryproductsholding.api.models.Category;
 import com.luxuryproductsholding.api.models.GiftCard;
+import com.luxuryproductsholding.api.models.Product;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -19,10 +21,12 @@ import java.util.Optional;
 public class AdminController {
     private final GiftCardDAO giftCardDAO;
     private final CategoryRepository categoryRepository;
+    private final ProductRepository productRepository;
 
-    public AdminController(GiftCardDAO giftCardDAO, CategoryRepository categoryRepository) {
+    public AdminController(GiftCardDAO giftCardDAO, CategoryRepository categoryRepository, ProductRepository productRepository) {
         this.giftCardDAO = giftCardDAO;
         this.categoryRepository = categoryRepository;
+        this.productRepository = productRepository;
     }
 
     @GetMapping("/giftcards")
@@ -106,6 +110,33 @@ public class AdminController {
 
             // save gc
             GiftCard updatedGiftCard = giftCardDAO.save(giftCard);
+
+            // Update corresponding product
+            String productName = "Cadeaubon €" + giftCard.getValue();
+            List<Product> products = productRepository.findByName(productName);
+
+            if (!products.isEmpty()) {
+                // Update existing product
+                Product product = products.get(0);
+                product.setPrice(giftCard.getValue());
+                product.setCategory(giftCard.getCategory());
+                productRepository.save(product);
+            } else {
+                // Create new product if it doesn't exist
+                String productDescription = "Cadeaubon ter waarde van €" + giftCard.getValue();
+                String imageUrl = "https://cdn-icons-png.flaticon.com/512/679/679720.png";
+
+                Product giftCardProduct = new Product(
+                    productName, 
+                    productDescription, 
+                    giftCard.getValue(), 
+                    imageUrl, 
+                    giftCard.getCategory()
+                );
+
+                productRepository.save(giftCardProduct);
+            }
+
             return ResponseEntity.ok(updatedGiftCard);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -122,8 +153,20 @@ public class AdminController {
                 return ResponseEntity.notFound().build();
             }
 
+            // Get gift card value before deleting
+            int giftCardValue = giftCardOpt.get().getValue();
+
             // Delete gift card
             giftCardDAO.deleteById(id);
+
+            // Delete corresponding product
+            String productName = "Cadeaubon €" + giftCardValue;
+            List<Product> products = productRepository.findByName(productName);
+
+            if (!products.isEmpty()) {
+                productRepository.delete(products.get(0));
+            }
+
             return ResponseEntity.ok().build();
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)

@@ -92,6 +92,8 @@
     "gift-card-management": "Geschenkkarten-Verwaltung",
     "create-new": "Neue Geschenkkarte erstellen",
     "value": "Wert",
+    "category": "Kategorie",
+    "select-category": "Wählen Sie eine Kategorie",
     "create-button": "Geschenkkarte erstellen",
     "gift-cards": "Geschenkkarten",
     "id": "ID",

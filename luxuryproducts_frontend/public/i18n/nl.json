@@ -91,6 +91,8 @@
     "gift-card-management": "Cadeaubon Beheer",
     "create-new": "Nieuwe Cadeaubon Aanmaken",
     "value": "Waarde",
+    "category": "Categorie",
+    "select-category": "Selecteer een categorie",
     "create-button": "Cadeaubon Aanmaken",
     "gift-cards": "Cadeaubonnen",
     "id": "ID",

@@ -11,6 +11,13 @@
         <label for="value">{{ 'admin.value' | translate }}:</label>
         <input type="number" id="value" [(ngModel)]="newGiftCard.value" min="1" required>
       </div>
+      <div class="form-group">
+        <label for="category">{{ 'admin.category' | translate }}:</label>
+        <select id="category" [(ngModel)]="newGiftCard.categoryId">
+          <option [ngValue]="null">{{ 'admin.select-category' | translate }}</option>
+          <option *ngFor="let category of categories" [ngValue]="category.id">{{ category.name }}</option>
+        </select>
+      </div>
       <button (click)="createGiftCard()">{{ 'admin.create-button' | translate }}</button>
     </div>
 
@@ -55,6 +62,12 @@
                 </select>
               </td>
               <td>
+                <div>
+                  <select *ngIf="editingGiftCard" [(ngModel)]="editingGiftCard.categoryId">
+                    <option [ngValue]="null">{{ 'admin.select-category' | translate }}</option>
+                    <option *ngFor="let category of categories" [ngValue]="category.id">{{ category.name }}</option>
+                  </select>
+                </div>
                 <button (click)="updateGiftCard()">{{ 'admin.save' | translate }}</button>
                 <button (click)="cancelEditing()">{{ 'admin.cancel' | translate }}</button>
               </td>
