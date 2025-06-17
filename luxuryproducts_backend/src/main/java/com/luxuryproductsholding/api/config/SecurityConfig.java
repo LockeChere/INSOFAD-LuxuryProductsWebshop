@@ -39,7 +39,7 @@ public class SecurityConfig {
                 .addFilterBefore(filter, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**", "/products/**", "/categories", "/giftcards", "/giftcards/redeem/**").permitAll()
-                        .requestMatchers("/admin/**", "/auth/register/admin", "/admin/gift-cards/**").hasRole("ADMIN")
+                        .requestMatchers("/admin/**", "/auth/register/admin", "/admin/giftcards/**").hasRole("ADMIN")
                         .requestMatchers("/orders/**").authenticated()
                         .requestMatchers("/error").anonymous()
                         .anyRequest().authenticated())

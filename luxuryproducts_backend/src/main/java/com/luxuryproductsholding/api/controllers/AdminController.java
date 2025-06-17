@@ -25,14 +25,12 @@ public class AdminController {
         this.categoryRepository = categoryRepository;
     }
 
-    // Existing methods...
-
-    @GetMapping("/gift-cards")
+    @GetMapping("/giftcards")
     public ResponseEntity<List<GiftCard>> getAllGiftCards() {
         return ResponseEntity.ok(giftCardDAO.findAll());
     }
 
-    @PostMapping("/gift-cards")
+    @PostMapping("/giftcards")
     public ResponseEntity<Object> createGiftCard(@RequestBody Map<String, Object> payload) {
         try {
             // Validate required fields
@@ -57,7 +55,7 @@ public class AdminController {
                 }
             }
 
-            // Create gift card with generated code
+            // make gc with a random generated code
             GiftCard giftCard = giftCardDAO.createGiftCard(value, category);
             return ResponseEntity.status(HttpStatus.CREATED).body(giftCard);
         } catch (Exception e) {
@@ -66,10 +64,10 @@ public class AdminController {
         }
     }
 
-    @PutMapping("/gift-cards/{id}")
+    @PutMapping("/giftcards/{id}")
     public ResponseEntity<Object> updateGiftCard(@PathVariable Long id, @RequestBody Map<String, Object> payload) {
         try {
-            // Check if gift card exists
+            // gc already exists or not
             Optional<GiftCard> giftCardOpt = giftCardDAO.findById(id);
             if (giftCardOpt.isEmpty()) {
                 return ResponseEntity.notFound().build();
@@ -77,7 +75,7 @@ public class AdminController {
 
             GiftCard giftCard = giftCardOpt.get();
 
-            // Update value if provided
+            // update value if provided
             if (payload.containsKey("value") && payload.get("value") instanceof Number) {
                 int value = ((Number) payload.get("value")).intValue();
                 if (value <= 0) {
@@ -86,12 +84,12 @@ public class AdminController {
                 giftCard.setValue(value);
             }
 
-            // Update used status if provided
+            // update used status if provided
             if (payload.containsKey("used") && payload.get("used") instanceof Boolean) {
                 giftCard.setUsed((Boolean) payload.get("used"));
             }
 
-            // Update category if provided
+            // update category
             if (payload.containsKey("categoryId")) {
                 if (payload.get("categoryId") == null) {
                     giftCard.setCategory(null);
@@ -106,7 +104,7 @@ public class AdminController {
                 }
             }
 
-            // Save updated gift card
+            // save gc
             GiftCard updatedGiftCard = giftCardDAO.save(giftCard);
             return ResponseEntity.ok(updatedGiftCard);
         } catch (Exception e) {
@@ -115,7 +113,7 @@ public class AdminController {
         }
     }
 
-    @DeleteMapping("/gift-cards/{id}")
+    @DeleteMapping("/giftcards/{id}")
     public ResponseEntity<Object> deleteGiftCard(@PathVariable Long id) {
         try {
             // Check if gift card exists

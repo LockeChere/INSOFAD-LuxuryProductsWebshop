@@ -4,6 +4,7 @@ import com.luxuryproductsholding.api.DAO.CategoryRepository;
 import com.luxuryproductsholding.api.DAO.GiftCardDAO;
 import com.luxuryproductsholding.api.DAO.ProductRepository;
 import com.luxuryproductsholding.api.DAO.UserRepository;
+import com.luxuryproductsholding.api.admin.AdminLogin;
 import com.luxuryproductsholding.api.models.Category;
 import com.luxuryproductsholding.api.models.CustomUser;
 import com.luxuryproductsholding.api.models.GiftCard;
@@ -20,16 +21,34 @@ public class Seeder {
     private CategoryRepository categoryRepository;
     private UserRepository userRepository;
     private GiftCardDAO giftCardDAO;
+    private BCryptPasswordEncoder passwordEncoder;
 
     public Seeder(ProductRepository productRepository, CategoryRepository categoryRepository, UserRepository userRepository, GiftCardDAO giftCardDAO) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
         this.userRepository = userRepository;
         this.giftCardDAO = giftCardDAO;
+        this.passwordEncoder = new BCryptPasswordEncoder();
+    }
+
+    private void createAdminUserIfNotExists() {
+        // Check if admin user already exists
+        CustomUser existingAdmin = userRepository.findByEmail(AdminLogin.getAdminEmail());
+
+        if (existingAdmin == null) {
+            // Create admin user
+            String encodedPassword = passwordEncoder.encode(AdminLogin.getAdminPassword());
+            CustomUser adminUser = new CustomUser(AdminLogin.getAdminEmail(), encodedPassword, "ROLE_ADMIN");
+            userRepository.save(adminUser);
+            System.out.println("Admin user created: " + AdminLogin.getAdminEmail());
+        }
     }
 
     @EventListener
     public void seed(ContextRefreshedEvent event) {
+        // Create admin user if it doesn't exist
+        createAdminUserIfNotExists();
+
         Category category1 = new Category("Horloges");
         Category category2 = new Category("Armbanden");
         Category category3 = new Category("Tassen");

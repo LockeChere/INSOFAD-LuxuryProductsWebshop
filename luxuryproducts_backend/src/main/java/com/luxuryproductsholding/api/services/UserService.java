@@ -27,11 +27,18 @@ public class UserService implements UserDetailsService {
         }
 
         List<GrantedAuthority> authorities = new ArrayList<>();
-        authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
 
-        // Check if the user is an admin (email contains "admin")
-        if (email.contains("admin")) {
-            authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
+        // Add the user's role as an authority
+        if (customUser.getRole() != null && !customUser.getRole().isEmpty()) {
+            // Check if the role already starts with "ROLE_"
+            String role = customUser.getRole();
+            if (!role.startsWith("ROLE_")) {
+                role = "ROLE_" + role;
+            }
+            authorities.add(new SimpleGrantedAuthority(role));
+        } else {
+            // Default to ROLE_USER if no role is specified
+            authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
         }
 
         return new User(
