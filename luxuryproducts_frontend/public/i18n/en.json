@@ -86,5 +86,30 @@
     "switchToNL": "Set language to Dutch",
     "switchToEN": "Set language to English",
     "switchToDE": "Set language to German"
+  },
+  "admin": {
+    "dashboard": "Admin Dashboard",
+    "gift-card-management": "Gift Card Management",
+    "create-new": "Create New Gift Card",
+    "value": "Value",
+    "create-button": "Create Gift Card",
+    "gift-cards": "Gift Cards",
+    "id": "ID",
+    "code": "Code",
+    "value-column": "Value",
+    "used": "Used",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "no-gift-cards": "No gift cards found.",
+    "yes": "Yes",
+    "no": "No",
+    "confirm-delete": "Are you sure you want to delete this gift card?",
+    "error-creating": "Error creating gift card",
+    "error-updating": "Error updating gift card",
+    "error-deleting": "Error deleting gift card",
+    "value-greater-than-zero": "Value must be greater than 0"
   }
 }

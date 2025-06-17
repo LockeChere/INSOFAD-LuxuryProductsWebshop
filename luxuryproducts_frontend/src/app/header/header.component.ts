@@ -31,4 +31,7 @@ export class HeaderComponent {
     this.router.navigate(['/user/' + userId]);
   }
 
+  protected isAdmin(): boolean {
+    return this.userService.isAdmin();
+  }
 }

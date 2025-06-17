@@ -85,5 +85,30 @@
   "switch-language":{
     "switchToNL": "Zet de taal naar Nederlands",
     "switchToEN": "Zet de taal naar Engels"
+  },
+  "admin": {
+    "dashboard": "Admin Dashboard",
+    "gift-card-management": "Cadeaubon Beheer",
+    "create-new": "Nieuwe Cadeaubon Aanmaken",
+    "value": "Waarde",
+    "create-button": "Cadeaubon Aanmaken",
+    "gift-cards": "Cadeaubonnen",
+    "id": "ID",
+    "code": "Code",
+    "value-column": "Waarde",
+    "used": "Gebruikt",
+    "actions": "Acties",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "no-gift-cards": "Geen cadeaubonnen gevonden.",
+    "yes": "Ja",
+    "no": "Nee",
+    "confirm-delete": "Weet je zeker dat je deze cadeaubon wilt verwijderen?",
+    "error-creating": "Fout bij het aanmaken van de cadeaubon",
+    "error-updating": "Fout bij het bijwerken van de cadeaubon",
+    "error-deleting": "Fout bij het verwijderen van de cadeaubon",
+    "value-greater-than-zero": "Waarde moet groter zijn dan 0"
   }
 }

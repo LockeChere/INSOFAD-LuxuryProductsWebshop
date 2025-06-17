@@ -1,30 +1,30 @@
 <div class="admin-container">
-  <h1>Admin Dashboard</h1>
+  <h1>{{ 'admin.dashboard' | translate }}</h1>
 
   <div class="gift-card-section">
-    <h2>Gift Card Management</h2>
+    <h2>{{ 'admin.gift-card-management' | translate }}</h2>
 
     <!-- Create Gift Card Form -->
     <div class="create-form">
-      <h3>Create New Gift Card</h3>
+      <h3>{{ 'admin.create-new' | translate }}</h3>
       <div class="form-group">
-        <label for="value">Value:</label>
+        <label for="value">{{ 'admin.value' | translate }}:</label>
         <input type="number" id="value" [(ngModel)]="newGiftCard.value" min="1" required>
       </div>
-      <button (click)="createGiftCard()">Create Gift Card</button>
+      <button (click)="createGiftCard()">{{ 'admin.create-button' | translate }}</button>
     </div>
 
     <!-- Gift Card List -->
     <div class="gift-card-list">
-      <h3>Gift Cards</h3>
+      <h3>{{ 'admin.gift-cards' | translate }}</h3>
       <table>
         <thead>
           <tr>
-            <th>ID</th>
-            <th>Code</th>
-            <th>Value</th>
-            <th>Used</th>
-            <th>Actions</th>
+            <th>{{ 'admin.id' | translate }}</th>
+            <th>{{ 'admin.code' | translate }}</th>
+            <th>{{ 'admin.value-column' | translate }}</th>
+            <th>{{ 'admin.used' | translate }}</th>
+            <th>{{ 'admin.actions' | translate }}</th>
           </tr>
         </thead>
         <tbody>
@@ -34,10 +34,10 @@
               <td>{{ giftCard.id }}</td>
               <td>{{ giftCard.code }}</td>
               <td>{{ giftCard.value }}</td>
-              <td>{{ giftCard.used ? 'Yes' : 'No' }}</td>
+              <td>{{ giftCard.used ? ('admin.yes' | translate) : ('admin.no' | translate) }}</td>
               <td>
-                <button (click)="startEditing(giftCard)">Edit</button>
-                <button (click)="giftCard.id !== undefined && deleteGiftCard(giftCard.id)">Delete</button>
+                <button (click)="startEditing(giftCard)">{{ 'admin.edit' | translate }}</button>
+                <button (click)="giftCard.id !== undefined && deleteGiftCard(giftCard.id)">{{ 'admin.delete' | translate }}</button>
               </td>
             </tr>
 
@@ -50,13 +50,13 @@
               </td>
               <td>
                 <select *ngIf="editingGiftCard" [(ngModel)]="editingGiftCard.used">
-                  <option [ngValue]="false">No</option>
-                  <option [ngValue]="true">Yes</option>
+                  <option [ngValue]="false">{{ 'admin.no' | translate }}</option>
+                  <option [ngValue]="true">{{ 'admin.yes' | translate }}</option>
                 </select>
               </td>
               <td>
-                <button (click)="updateGiftCard()">Save</button>
-                <button (click)="cancelEditing()">Cancel</button>
+                <button (click)="updateGiftCard()">{{ 'admin.save' | translate }}</button>
+                <button (click)="cancelEditing()">{{ 'admin.cancel' | translate }}</button>
               </td>
             </tr>
           </ng-container>
@@ -64,7 +64,7 @@
       </table>
 
       <div *ngIf="giftCards.length === 0" class="no-data">
-        No gift cards found.
+        {{ 'admin.no-gift-cards' | translate }}
       </div>
     </div>
   </div>

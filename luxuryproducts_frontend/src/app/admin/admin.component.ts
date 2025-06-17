@@ -1,13 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GiftCardService } from '../services/gift-card.service';
 import { GiftCard } from '../models/GiftCard';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.scss'
 })
@@ -15,6 +16,7 @@ export class AdminComponent implements OnInit {
   giftCards: GiftCard[] = [];
   newGiftCard = { value: 0 };
   editingGiftCard: GiftCard | null = null;
+  private translateService = inject(TranslateService);
 
   constructor(private giftCardService: GiftCardService) {}
 
@@ -35,7 +37,9 @@ export class AdminComponent implements OnInit {
 
   createGiftCard(): void {
     if (this.newGiftCard.value <= 0) {
-      alert('Value must be greater than 0');
+      this.translateService.get('admin.value-greater-than-zero').subscribe((res: string) => {
+        alert(res);
+      });
       return;
     }
 
@@ -46,7 +50,9 @@ export class AdminComponent implements OnInit {
       },
       (error) => {
         console.error('Error creating gift card:', error);
-        alert('Error creating gift card');
+        this.translateService.get('admin.error-creating').subscribe((res: string) => {
+          alert(res);
+        });
       }
     );
   }
@@ -63,7 +69,9 @@ export class AdminComponent implements OnInit {
     if (!this.editingGiftCard) return;
 
     if (this.editingGiftCard.value <= 0) {
-      alert('Value must be greater than 0');
+      this.translateService.get('admin.value-greater-than-zero').subscribe((res: string) => {
+        alert(res);
+      });
       return;
     }
 
@@ -80,22 +88,28 @@ export class AdminComponent implements OnInit {
       },
       (error) => {
         console.error('Error updating gift card:', error);
-        alert('Error updating gift card');
+        this.translateService.get('admin.error-updating').subscribe((res: string) => {
+          alert(res);
+        });
       }
     );
   }
 
   deleteGiftCard(id: number): void {
-    if (confirm('Are you sure you want to delete this gift card?')) {
-      this.giftCardService.delete(id).subscribe(
-        () => {
-          this.giftCards = this.giftCards.filter(gc => gc.id !== id);
-        },
-        (error) => {
-          console.error('Error deleting gift card:', error);
-          alert('Error deleting gift card');
-        }
-      );
-    }
+    this.translateService.get('admin.confirm-delete').subscribe((confirmMessage: string) => {
+      if (confirm(confirmMessage)) {
+        this.giftCardService.delete(id).subscribe(
+          () => {
+            this.giftCards = this.giftCards.filter(gc => gc.id !== id);
+          },
+          (error) => {
+            console.error('Error deleting gift card:', error);
+            this.translateService.get('admin.error-deleting').subscribe((errorMessage: string) => {
+              alert(errorMessage);
+            });
+          }
+        );
+      }
+    });
   }
 }

@@ -86,5 +86,30 @@
     "switchToNL": "Sprache auf Niederländisch setzen",
     "switchToEN": "Sprache auf Englisch setzen",
     "switchToDE": "Sprache auf Deutch setzen"
+  },
+  "admin": {
+    "dashboard": "Admin-Dashboard",
+    "gift-card-management": "Geschenkkarten-Verwaltung",
+    "create-new": "Neue Geschenkkarte erstellen",
+    "value": "Wert",
+    "create-button": "Geschenkkarte erstellen",
+    "gift-cards": "Geschenkkarten",
+    "id": "ID",
+    "code": "Code",
+    "value-column": "Wert",
+    "used": "Verwendet",
+    "actions": "Aktionen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "no-gift-cards": "Keine Geschenkkarten gefunden.",
+    "yes": "Ja",
+    "no": "Nein",
+    "confirm-delete": "Sind Sie sicher, dass Sie diese Geschenkkarte löschen möchten?",
+    "error-creating": "Fehler beim Erstellen der Geschenkkarte",
+    "error-updating": "Fehler beim Aktualisieren der Geschenkkarte",
+    "error-deleting": "Fehler beim Löschen der Geschenkkarte",
+    "value-greater-than-zero": "Wert muss größer als 0 sein"
   }
 }
