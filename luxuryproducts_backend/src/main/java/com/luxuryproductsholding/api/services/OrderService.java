@@ -4,6 +4,7 @@ import com.luxuryproductsholding.api.DAO.OrderItemRepository;
 import com.luxuryproductsholding.api.DAO.OrderRepository;
 import com.luxuryproductsholding.api.DAO.ProductRepository;
 import com.luxuryproductsholding.api.DAO.UserRepository;
+import com.luxuryproductsholding.api.DAO.ReturnPhotoRepository;
 import com.luxuryproductsholding.api.DTO.OrderItemDTO;
 import com.luxuryproductsholding.api.DTO.OrderRequest;
 import com.luxuryproductsholding.api.models.CustomUser;
@@ -16,51 +17,85 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
-
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.UUID;
 
+/**
+ * Service klasse die alle order-gerelateerde operaties afhandelt
+ * Bevat functionaliteit voor het maken, ophalen, annuleren en retourneren van bestellingen
+ */
 @Service
 public class OrderService {
+    // Repositories voor database operaties
     private final UserRepository userRepository;
     private final OrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;
     private final ProductRepository productRepository;
+    private final ReturnPhotoRepository returnPhotoRepository;
+    private final String uploadDir = "uploads/returns";
 
-    public OrderService(UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ProductRepository productRepository) {
+    public OrderService(UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ProductRepository productRepository, ReturnPhotoRepository returnPhotoRepository) {
         this.userRepository = userRepository;
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
         this.productRepository = productRepository;
+        this.returnPhotoRepository = returnPhotoRepository;
+        
+        // Create upload directory if it doesn't exist
+        try {
+            Files.createDirectories(Paths.get(uploadDir));
+        } catch (IOException e) {
+            throw new RuntimeException("Could not create upload directory!", e);
+        }
     }
 
+    @Transactional
     public ResponseEntity<Order> createOrder(OrderRequest orderRequest) {
-        Optional<CustomUser> user = userRepository.findById(orderRequest.getUserId());
+        Optional<CustomUser> userOpt = userRepository.findById(orderRequest.getUserId());
 
-        if (user.isEmpty()) {
+        if (userOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
 
+        CustomUser user = userOpt.get();
         Order order = new Order();
-        order.setUser(user.get());
+        order.setUser(user);
         order.setShippingAddress(orderRequest.getShippingAddress());
-
-        orderRepository.save(order);
 
         BigDecimal totalPrice = BigDecimal.ZERO;
         List<OrderItem> orderItems = new ArrayList<>();
 
+        // First check if all products have sufficient stock
         for (OrderItemDTO itemDTO : orderRequest.getOrderItems()) {
             Optional<Product> productOpt = productRepository.findById(itemDTO.getProductId());
-
             if (productOpt.isEmpty()) {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                        .body(null);
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
             }
 
             Product product = productOpt.get();
+            if (product.getStock() < itemDTO.getQuantity()) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(null); // Product heeft niet genoeg voorraad
+            }
+        }
+
+        // Then process the order and update stock
+        for (OrderItemDTO itemDTO : orderRequest.getOrderItems()) {
+            Optional<Product> productOpt = productRepository.findById(itemDTO.getProductId());
+            Product product = productOpt.get();
+
+            // Update stock
+            product.setStock(product.getStock() - itemDTO.getQuantity());
             productRepository.save(product);
 
             OrderItem orderItem = new OrderItem();
@@ -78,41 +113,270 @@ public class OrderService {
         order.setOrderItems(orderItems);
         order.setTotalPrice(totalPrice);
 
+        orderRepository.save(order);
         orderItemRepository.saveAll(orderItems);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(order);
     }
 
-
+    /**
+     * Haalt alle bestellingen op van een specifieke gebruiker
+     * Controleert of de ingelogde gebruiker toegang heeft tot deze bestellingen
+     * @param id ID van de gebruiker
+     * @return ResponseEntity met lijst van bestellingen of een foutmelding
+     */
     public ResponseEntity<List<Order>> getOrdersByUserId(long id) {
-
         Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         if (!(principal instanceof UserDetails)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
         String authenticatedEmail = ((UserDetails) principal).getUsername();
-        CustomUser authenticatedUser = userRepository.findByEmail(authenticatedEmail);
+        Optional<CustomUser> userOpt = userRepository.findByEmail(authenticatedEmail);
 
-        if (authenticatedUser == null) {
+        if (userOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
+        CustomUser authenticatedUser = userOpt.get();
         if (authenticatedUser.getId() != id) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(null);
         }
 
         List<Order> orders = orderRepository.findByUserId(id);
-
         if (orders.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        } else {
-            return ResponseEntity.ok(orders);
+        }
+        
+        return ResponseEntity.ok(orders);
+    }
+
+    /**
+     * Haalt alle bestellingen op uit het systeem
+     * Alleen toegankelijk voor admins
+     * @return Lijst van alle bestellingen
+     */
+    public List<Order> getAllOrders() {
+        return orderRepository.findAll();
+    }
+
+    /**
+     * Zoekt een specifieke bestelling op basis van ID
+     * @param id ID van de bestelling
+     * @return Optional met de bestelling indien gevonden
+     */
+    public Optional<Order> getOrderById(long id) {
+        return orderRepository.findById(id);
+    }
+
+    @Transactional
+    public Optional<Order> updateOrderStatus(long id, String status) {
+        Optional<Order> orderOpt = orderRepository.findById(id);
+        if (orderOpt.isEmpty()) {
+            return Optional.empty();
+        }
+
+        Order order = orderOpt.get();
+        try {
+            // Convert the string status to uppercase and then to enum
+            String upperStatus = status.toUpperCase();
+            Order.OrderStatus newStatus = Order.OrderStatus.valueOf(upperStatus);
+            // Update the order status
+            order.setStatus(newStatus);
+            // Save and return the updated order
+            Order savedOrder = orderRepository.save(order);
+            return Optional.of(savedOrder);
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
         }
     }
 
+    /**
+     * Annuleert een bestelling
+     * Kan alleen als de bestelling nog in PENDING status staat
+     * Herstelt de voorraad van de producten
+     * @param id ID van de bestelling
+     * @return Optional met de geannuleerde bestelling
+     */
+    @Transactional
+    public Optional<Order> cancelOrder(long id) {
+        return orderRepository.findById(id)
+                .map(order -> {
+                    // Check if the order status is PENDING by comparing enum values
+                    if (!Order.OrderStatus.PENDING.equals(order.getStatus())) {
+                        throw new IllegalStateException("Only pending orders can be cancelled");
+                    }
 
+                    // Restore stock for each product in the order
+                    for (OrderItem item : order.getOrderItems()) {
+                        Optional<Product> productOpt = productRepository.findById(item.getProductId());
+                        if (productOpt.isPresent()) {
+                            Product product = productOpt.get();
+                            product.setStock(product.getStock() + item.getQuantity());
+                            productRepository.save(product);
+                        }
+                    }
 
+                    order.setStatus(Order.OrderStatus.CANCELLED);
+                    return orderRepository.save(order);
+                });
+    }
 
+    /**
+     * Controleert of een bestelling in aanmerking komt voor retour
+     * Een bestelling is alleen retourneerbaar binnen 30 dagen na aankoop
+     * @param order De bestelling die gecontroleerd moet worden
+     * @return true als de bestelling binnen 30 dagen is geplaatst, anders false
+     */
+    public boolean isOrderEligibleForReturn(Order order) {
+        if (order == null || order.getOrderDate() == null) {
+            return false;
+        }
+        
+        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime thirtyDaysAgo = now.minusDays(30);
+        
+        return order.getOrderDate().isAfter(thirtyDaysAgo);
+    }
 
+    /**
+     * Start een retourproces voor een bestelling
+     * Controleert eerst of de bestelling retourneerbaar is en verwerkt dan de retour aanvraag
+     * @param orderId ID van de bestelling
+     * @param reason Reden voor de retour
+     * @param additionalInfo Extra informatie over de retour
+     * @param photo Optionele foto van de schade/defect
+     * @return ResponseEntity met de bijgewerkte bestelling of een foutmelding
+     */
+    @Transactional
+    public ResponseEntity<Order> initiateReturn(long orderId, String reason, String additionalInfo, MultipartFile photo) {
+        Optional<Order> orderOpt = orderRepository.findById(orderId);
+        
+        if (orderOpt.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        
+        Order order = orderOpt.get();
+        
+        if (!isOrderEligibleForReturn(order)) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(null);
+        }
+
+        // Validate return reason
+        try {
+            ReturnReason returnReason = ReturnReason.fromString(reason);
+            if (returnReason == null) {
+                throw new IllegalArgumentException("Invalid return reason");
+            }
+            validateReturnReason(reason);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(null);
+        }
+
+        // Handle photo upload if present
+        if (photo != null && !photo.isEmpty()) {
+            try {
+                String fileName = UUID.randomUUID().toString() + "_" + photo.getOriginalFilename();
+                Path filePath = Paths.get(uploadDir, fileName);
+                Files.copy(photo.getInputStream(), filePath);
+
+                ReturnPhoto returnPhoto = new ReturnPhoto(order, filePath.toString(), fileName);
+                returnPhotoRepository.save(returnPhoto);
+                
+                if (order.getReturnPhotos() == null) {
+                    order.setReturnPhotos(new ArrayList<>());
+                }
+                order.getReturnPhotos().add(returnPhoto);
+            } catch (IOException e) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body(null);
+            }
+        }
+        
+        // Set return status and reason
+        order.setReturnStatus(Order.ReturnStatus.PENDING);
+        order.setReturnReason(reason); // Store the enum value
+        orderRepository.save(order);
+        
+        return ResponseEntity.ok(order);
+    }
+
+    /**
+     * Valideert de retourreden
+     * @param reason De retourreden om te valideren
+     * @throws IllegalArgumentException als de reden ongeldig is
+     */
+    private void validateReturnReason(String reason) {
+        if (reason == null || reason.trim().isEmpty()) {
+            throw new IllegalArgumentException("Return reason is required");
+        }
+
+        // Check if it's a valid predefined reason (either enum value or description)
+        if (!ReturnReason.isValidPredefinedReason(reason)) {
+            throw new IllegalArgumentException("Invalid return reason");
+        }
+    }
+
+    @Transactional
+    public ResponseEntity<Order> processReturn(long orderId, boolean approve) {
+        Optional<Order> orderOpt = orderRepository.findById(orderId);
+        if (orderOpt.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Order order = orderOpt.get();
+        
+        // Validate return reason
+        validateReturnReason(order.getReturnReason());
+
+        // Update return status based on approval
+        order.setReturnStatus(approve ? Order.ReturnStatus.APPROVED : Order.ReturnStatus.REJECTED);
+        
+        Order savedOrder = orderRepository.save(order);
+        return ResponseEntity.ok(savedOrder);
+    }
+
+    /**
+     * Annuleert een retour aanvraag
+     * Een retour aanvraag kan alleen worden geannuleerd als deze in PENDING status staat
+     * @param orderId ID van de bestelling
+     * @return ResponseEntity met de bijgewerkte bestelling of een foutmelding
+     */
+    @Transactional
+    public ResponseEntity<Order> cancelReturn(long orderId) {
+        Optional<Order> orderOpt = orderRepository.findById(orderId);
+        
+        if (orderOpt.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        
+        Order order = orderOpt.get();
+        
+        // Controleer of de order een retour status heeft
+        if (order.getReturnStatus() == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        
+        // Controleer of de retour status PENDING is
+        if (order.getReturnStatus() != Order.ReturnStatus.PENDING) {
+            return ResponseEntity.badRequest().build();
+        }
+        
+        // Verwijder de retour status en reden
+        order.setReturnStatus(null);
+        order.setReturnReason(null);
+        
+        // Verwijder eventuele retour foto's
+        if (order.getReturnPhotos() != null) {
+            for (ReturnPhoto photo : order.getReturnPhotos()) {
+                returnPhotoRepository.delete(photo);
+            }
+            order.getReturnPhotos().clear();
+        }
+        
+        Order savedOrder = orderRepository.save(order);
+        return ResponseEntity.ok(savedOrder);
+    }
 }

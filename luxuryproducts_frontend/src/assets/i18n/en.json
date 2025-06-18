@@ -1,0 +1,120 @@
+{
+  "header": {
+    "homepage": "Home",
+    "products": "Products",
+    "cart": "Cart",
+    "reg": "Register",
+    "user": "My Account",
+    "admin": "Admin Panel",
+    "Send": "Send",
+    "Reason of return": "Reden van retourneren",
+    "logout": "Logout",
+    "close": "Close"
+  },
+  "auth": {
+    "logout": "Logout"
+  },
+  "admin": {
+    "dashboard": "Management Dashboard",
+    "manage-users": "Manage Users",
+    "manage-orders": "Manage Orders",
+    "manage-returns": "Manage Returns",
+    "manage-products": "Manage Products",
+    "user": {
+      "id": "User ID",
+      "email": "Email",
+      "role": "Role",
+      "actions": "Actions",
+      "view-details": "View Details",
+      "delete": "Delete User",
+      "roles": {
+        "user": "User",
+        "admin": "Administrator"
+      }
+    },
+    "order": {
+      "id": "Order ID",
+      "user": "User",
+      "date": "Order Date",
+      "status": "Status",
+      "total": "Total",
+      "actions": "Actions",
+      "view-details": "View Details",
+      "cancel": "Cancel Order",
+      "statuses": {
+        "pending": "Pending",
+        "processing": "Processing",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      }
+    }
+  },
+  "orders": {
+    "items": "Ordered Items",
+    "address": "Shipping Address",
+    "return": "Return Order",
+    "return-ineligible": "This order is not eligible for return (must be within 30 days of purchase)",
+    "return-form": {
+      "title": "Request Return",
+      "reason-placeholder": "Select a reason",
+      "reasons": {
+        "wrong_size": "Wrong size",
+        "damaged_or_defective": "Damaged or defective",
+        "not_satisfied": "Not satisfied",
+        "differs_from_description": "Differs from description",
+        "wrong_delivery": "Wrong delivery",
+        "wrong_color": "Wrong color",
+        "damaged_packaging": "Damaged packaging",
+        "not_home_pickup": "No home pickup available"
+      },
+      "additional-info": "Additional information",
+      "additional-info-placeholder": "Add any additional information about your return here...",
+      "photo-upload": "Upload damage photo",
+      "photo-help": "Upload a clear photo of the damage or defect. Maximum 5MB. Allowed formats: JPG, PNG, GIF",
+      "submit": "Submit Return Request",
+      "cancel": "Cancel",
+      "errors": {
+        "not-an-image": "Please select an image file",
+        "file-too-large": "File size should not exceed 5MB",
+        "submission-failed": "Failed to submit return request"
+      },
+      "success": "Return request submitted successfully"
+    },
+    "return-error": "Please select a reason for your return",
+    "return-success": "Return request submitted successfully",
+    "return-ineligible": "This order is not eligible for return (must be within 30 days of purchase)",
+    "cancel-return": "Cancel Return",
+    "return-cancelled": "Return request successfully cancelled",
+    "return-cancel-error": "An error occurred while cancelling the return",
+    "session-expired": "Your session has expired. Please log in again.",
+    "no-permission": "You do not have permission to perform this action"
+  },
+  "buttons": {
+    "logout": "Logout"
+  },
+  "returns": {
+    "manage": "Manage Returns",
+    "id": "ID",
+    "user": "User",
+    "date": "Date",
+    "status": "Status",
+    "total": "Total",
+    "actions": "Actions",
+    "view-details": "View Details",
+    "approve": "Approve",
+    "reject": "Reject",
+    "details": "Details",
+    "photos": "Photos",
+    "status-pending": "Pending",
+    "status-approved": "Approved",
+    "status-rejected": "Rejected",
+    "status-completed": "Completed",
+    "confirm-approve": "Are you sure you want to approve this return request?",
+    "confirm-reject": "Are you sure you want to reject this return request?",
+    "approve-success": "Return request approved successfully",
+    "reject-success": "Return request rejected successfully",
+    "approve-error": "Failed to approve return request",
+    "reject-error": "Failed to reject return request"
+  }
+} 

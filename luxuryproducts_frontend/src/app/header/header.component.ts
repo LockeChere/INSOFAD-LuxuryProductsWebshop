@@ -1,34 +1,30 @@
-import {Component, inject, signal} from '@angular/core';
-import {ShoppingCartService} from '../services/shopping-cart.service';
-import {Router, RouterModule} from '@angular/router';
-import {NgIf} from '@angular/common';
+import {Component, inject} from '@angular/core';
+import {Router, RouterLink} from '@angular/router';
 import {TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../services/user.service';
-import {SwitchLanguageComponent} from '../switch-language/switch-language.component';
+import {CommonModule} from '@angular/common';
 
 @Component({
   selector: 'app-header',
-  imports: [
-    RouterModule,
-    NgIf,
-    TranslateModule,
-    SwitchLanguageComponent
-  ],
+  standalone: true,
+  imports: [RouterLink, TranslateModule, CommonModule],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+  styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent {
   private router = inject(Router);
-  protected userService = inject(UserService);
+  userService = inject(UserService);
 
-  protected logout(): void {
+  goToUser(userId: string | null): void {
+    if (userId) {
+      this.router.navigate(['/user', userId]);
+    } else {
+      this.router.navigate(['/login']);
+    }
+  }
+
+  logout(): void {
     this.userService.logout();
-    localStorage.removeItem('authToken');
-    this.router.navigate(['/register']);
+    this.router.navigate(['/']);
   }
-
-  protected goToUser(userId: string | null): void{
-    this.router.navigate(['/user/' + userId]);
-  }
-
 }

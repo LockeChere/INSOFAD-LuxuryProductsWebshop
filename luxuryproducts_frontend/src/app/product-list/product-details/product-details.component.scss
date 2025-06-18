@@ -43,6 +43,26 @@
   color: #218380;
 }
 
+.product-stock {
+  font-size: 1.1rem;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  font-weight: bold;
+
+  &.low-stock {
+    background-color: #fff3e0;
+    color: #ef6c00;
+  }
+
+  &.out-of-stock {
+    background-color: #ffebee;
+    color: #c62828;
+  }
+}
+
 .buy-button {
   background: #ffcc00;
   color: #3a3a3a;
@@ -53,6 +73,15 @@
   box-shadow: 4px 4px 0px #3a3a3a;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
+
+  &:disabled {
+    background-color: #bdbdbd;
+    cursor: not-allowed;
+    &:hover {
+      background-color: #bdbdbd;
+      transform: none;
+    }
+  }
 }
 
 .buy-button:hover {
