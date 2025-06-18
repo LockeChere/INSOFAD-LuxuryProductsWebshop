@@ -61,12 +61,16 @@ public class AuthController {
         String encodedPassword = passwordEncoder.encode(authenticationDTO.password);
         CustomUser registeredUser = new CustomUser(authenticationDTO.email, encodedPassword);
         userDAO.save(registeredUser);
-        
+
         String token = jwtUtil.generateToken(registeredUser.getEmail());
         LoginResponse loginResponse = new LoginResponse(registeredUser.getId(), registeredUser.getEmail(), token);
         return ResponseEntity.ok(loginResponse);
     }
 
+        CustomUser registerdCustomUser = new CustomUser(authenticationDTO.email, encodedPassword, "User");
+        userDAO.save(registerdCustomUser);
+        String token = jwtUtil.generateToken(registerdCustomUser.getEmail());
+        LoginResponse loginResponse = new LoginResponse(registerdCustomUser.getId(), registerdCustomUser.getEmail(), token, registerdCustomUser.getRole());
     @PostMapping("/register/admin")
     public ResponseEntity<LoginResponse> registerAdmin(@RequestBody AuthenticationDTO authenticationDTO) {
         // First check if there are any existing admins
@@ -98,7 +102,7 @@ public class AuthController {
         String encodedPassword = passwordEncoder.encode(authenticationDTO.password);
         CustomUser adminUser = new CustomUser(authenticationDTO.email, encodedPassword, "ROLE_ADMIN");
         userDAO.save(adminUser);
-        
+
         String token = jwtUtil.generateToken(adminUser.getEmail());
         LoginResponse loginResponse = new LoginResponse(adminUser.getId(), adminUser.getEmail(), token);
         return ResponseEntity.ok(loginResponse);
@@ -114,6 +118,8 @@ public class AuthController {
 
             String token = jwtUtil.generateToken(body.email);
 
+            CustomUser customUser = userDAO.findByEmail(body.email);
+            LoginResponse loginResponse = new LoginResponse(customUser.getId(), customUser.getEmail(), token, customUser.getRole());
             Optional<CustomUser> userOpt = userDAO.findByEmail(body.email);
             if (userOpt.isEmpty()) {
                 throw new ResponseStatusException(

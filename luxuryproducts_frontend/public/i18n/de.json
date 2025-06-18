@@ -99,6 +99,12 @@
     "copyright": "© 2025 Luxury Products"
   },
   "category": {
+    "selector": "Kategorie wählen: ",
+    "all": "Alle",
+    "watches": "Uhren",
+    "wristbands": "Armbänder",
+    "bags": "Taschen",
+    "glasses": "Gläser"
     "selector": "Kategorie auswählen: ",
     "all": "Alle"
   },

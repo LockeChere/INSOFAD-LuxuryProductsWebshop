@@ -43,6 +43,10 @@ export const routes: Routes = [
     component: RegisterComponent
   },
   {
+    path:"admin",
+    component: AdminComponent
+  },
+  {
     path: 'products/:productId',
     component: ProductDetailsComponent,
   },

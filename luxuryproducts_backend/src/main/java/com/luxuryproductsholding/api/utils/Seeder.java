@@ -1,10 +1,12 @@
 package com.luxuryproductsholding.api.utils;
 
 import com.luxuryproductsholding.api.DAO.CategoryRepository;
+import com.luxuryproductsholding.api.DAO.GiftCardDAO;
 import com.luxuryproductsholding.api.DAO.ProductRepository;
 import com.luxuryproductsholding.api.DAO.UserRepository;
 import com.luxuryproductsholding.api.models.Category;
 import com.luxuryproductsholding.api.models.CustomUser;
+import com.luxuryproductsholding.api.models.GiftCard;
 import com.luxuryproductsholding.api.models.Product;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
@@ -18,13 +20,16 @@ public class Seeder {
     private ProductRepository productRepository;
     private CategoryRepository categoryRepository;
     private UserRepository userRepository;
+    private GiftCardDAO giftCardDAO;
     private final PasswordEncoder passwordEncoder;
 
     public Seeder(ProductRepository productRepository, CategoryRepository categoryRepository, UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public Seeder(ProductRepository productRepository, CategoryRepository categoryRepository, UserRepository userRepository, GiftCardDAO giftCardDAO) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.giftCardDAO = giftCardDAO;
     }
 
     @EventListener
@@ -33,11 +38,13 @@ public class Seeder {
         Category category2 = new Category("Armbanden");
         Category category3 = new Category("Tassen");
         Category category4 = new Category("Brillen");
+        Category category5 = new Category("Cadeaubonnen");
 
         this.categoryRepository.save(category1);
         this.categoryRepository.save(category2);
         this.categoryRepository.save(category3);
         this.categoryRepository.save(category4);
+        this.categoryRepository.save(category5);
 
         Product product1 = new Product("Rolex Submariner", "Iconisch duikhorloge met zwarte wijzerplaat en keramische bezel. Een tijdloos statussymbool.", 7999.99, "https://i0.wp.com/wannabuyawatch.com/wp-content/uploads/2021/03/52078.jpg?fit=960%2C1280&ssl=1", category1, 5);
         Product product2 = new Product("Omega Speedmaster", "De legendarische Moonwatch die gedragen werd tijdens Apollo-missies. Elegant en sportief.", 6299.00, "https://www.eugenevanbaal.nl/media/catalog/product/cache/4f2c711297192d1e648fdfaf4a68b673/3/2/32930445104001.webp", category1, 3);
@@ -62,6 +69,29 @@ public class Seeder {
         this.productRepository.save(product10);
 
         String encodedPassword = this.passwordEncoder.encode("Robbertbob1!");CustomUser registerdCustomUser = new CustomUser("admin@bob.nl", encodedPassword, "ROLE_ADMIN");this.userRepository.save(registerdCustomUser);
+        Product giftCardProduct25 = new Product("Cadeaubon €25", "Cadeaubon ter waarde van €25", 25, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5);
+
+        Product giftCardProduct50 = new Product("Cadeaubon €50", "Cadeaubon ter waarde van €50", 50, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5);
+
+        Product giftCardProduct75 = new Product("Cadeaubon €75", "Cadeaubon ter waarde van €75", 75, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5);
+
+        Product giftCardProduct100 = new Product("Cadeaubon €100", "Cadeaubon ter waarde van €100", 100, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5);
+
+        Product giftCardProduct200 = new Product("Cadeaubon €200", "Cadeaubon ter waarde van €200", 200, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5);
+
+        this.productRepository.save(giftCardProduct25);
+        this.productRepository.save(giftCardProduct50);
+        this.productRepository.save(giftCardProduct75);
+        this.productRepository.save(giftCardProduct100);
+        this.productRepository.save(giftCardProduct200);
+
+        GiftCard validGiftCard = new GiftCard();
+        validGiftCard.setCode("VALIDCODE123");
+        validGiftCard.setValue((int) 50.0);
+        validGiftCard.setUsed(false);
+
+        giftCardDAO.save(validGiftCard);
+
 
     }
 }

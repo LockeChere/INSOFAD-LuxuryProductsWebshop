@@ -37,6 +37,10 @@ export class LoginComponent {
     this.errorMessage = null; // Reset error message on new login attempt
     const email = this.loginForm.get("email")?.value;
     const password = this.loginForm.get("password")?.value;
+  const loginData = {
+    email: this.loginForm.get("email")?.value,
+    password: this.loginForm.get("password")?.value,
+  };
 
     if (email && password) {
       this.userService.login(email, password).subscribe({
@@ -59,4 +63,25 @@ export class LoginComponent {
       });
     }
   }
+  console.log(loginData);
+  this.loginService.login(loginData).subscribe({
+    next: (resData) => {
+      const { token, userId, role } = resData;
+
+      if (token && userId && role) {
+        localStorage.setItem('authToken', token);
+        localStorage.setItem('loggedInUserId', userId);
+        localStorage.setItem('role', role);
+
+        this.cartService.setUser(userId);
+        this.router.navigate(["products"]);
+      } else {
+        console.error("Missing data in LoginResponse");
+      }
+    },
+    error: (error) => {
+      console.log(error.message);
+    }
+  });
+}
 }

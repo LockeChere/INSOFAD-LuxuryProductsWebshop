@@ -46,4 +46,8 @@ export class CategoryListComponent implements OnInit {
     const selectedCategory = this.categories().find(cat => cat.id === selectedCategoryId) || null;
     this.categoryService.selectedCategory.set(selectedCategory);
   }
+
+  public getTranslationKey(name: string): string {
+    return `category.${name.toLowerCase()}`;
+  } 
 }

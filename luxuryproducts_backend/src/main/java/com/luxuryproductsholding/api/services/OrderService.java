@@ -5,13 +5,14 @@ import com.luxuryproductsholding.api.DAO.OrderRepository;
 import com.luxuryproductsholding.api.DAO.ProductRepository;
 import com.luxuryproductsholding.api.DAO.UserRepository;
 import com.luxuryproductsholding.api.DAO.ReturnPhotoRepository;
+import com.luxuryproductsholding.api.DAO.GiftCardDAO;
 import com.luxuryproductsholding.api.DTO.OrderItemDTO;
 import com.luxuryproductsholding.api.DTO.OrderRequest;
 import com.luxuryproductsholding.api.models.CustomUser;
 import com.luxuryproductsholding.api.models.Order;
 import com.luxuryproductsholding.api.models.OrderItem;
 import com.luxuryproductsholding.api.models.Product;
-import com.luxuryproductsholding.api.models.*;
+import com.luxuryproductsholding.api.models.GiftCard;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -25,32 +26,32 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
+import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.UUID;
 
-/**
- * Service klasse die alle order-gerelateerde operaties afhandelt
- * Bevat functionaliteit voor het maken, ophalen, annuleren en retourneren van bestellingen
- */
 @Service
 public class OrderService {
-    // Repositories voor database operaties
     private final UserRepository userRepository;
     private final OrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;
     private final ProductRepository productRepository;
+    private final GiftCardDAO giftCardRepository;
     private final ReturnPhotoRepository returnPhotoRepository;
     private final String uploadDir = "uploads/returns";
 
+    public OrderService(UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ProductRepository productRepository, GiftCardDAO giftCardDAO) {
     public OrderService(UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ProductRepository productRepository, ReturnPhotoRepository returnPhotoRepository) {
         this.userRepository = userRepository;
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
         this.productRepository = productRepository;
+        this.giftCardRepository = giftCardDAO;
         this.returnPhotoRepository = returnPhotoRepository;
-        
+
         // Create upload directory if it doesn't exist
         try {
             Files.createDirectories(Paths.get(uploadDir));
@@ -75,6 +76,7 @@ public class OrderService {
         BigDecimal totalPrice = BigDecimal.ZERO;
         List<OrderItem> orderItems = new ArrayList<>();
 
+        // Bereken eerst de totale prijs van alle items
         // First check if all products have sufficient stock
         for (OrderItemDTO itemDTO : orderRequest.getOrderItems()) {
             Optional<Product> productOpt = productRepository.findById(itemDTO.getProductId());
@@ -86,6 +88,7 @@ public class OrderService {
             if (product.getStock() < itemDTO.getQuantity()) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(null); // Product heeft niet genoeg voorraad
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
             }
         }
 
@@ -103,6 +106,12 @@ public class OrderService {
             orderItem.setProductName(itemDTO.getProductName());
             orderItem.setQuantity(itemDTO.getQuantity());
             orderItem.setPrice(itemDTO.getPrice());
+
+            // Verwerk cadeaubonnen als het product een cadeaubon is
+            if (product.getCategory() != null && "Cadeaubonnen".equals(product.getCategory().getName())) {
+                processGiftCardPurchase(itemDTO, orderItem, product);
+            }
+
             orderItem.setOrder(order);
             orderItems.add(orderItem);
 
@@ -110,13 +119,65 @@ public class OrderService {
                     .multiply(BigDecimal.valueOf(itemDTO.getQuantity())));
         }
 
+        // Pas cadeaubon korting toe als er een is
+        if (orderRequest.getAppliedGiftCardCode() != null && !orderRequest.getAppliedGiftCardCode().trim().isEmpty()) {
+            Optional<GiftCard> giftCard = giftCardRepository.findByCodeAndUsedFalse(
+                    orderRequest.getAppliedGiftCardCode().trim());
+
+            if (giftCard.isPresent()) {
+                BigDecimal discount = BigDecimal.valueOf(giftCard.get().getValue());
+
+                // Bereken het kortingspercentage
+                BigDecimal discountPercentage = discount.divide(totalPrice, 4, RoundingMode.HALF_UP);
+
+                // Pas de korting toe op elk item
+                for (OrderItem item : orderItems) {
+                    BigDecimal originalPrice = BigDecimal.valueOf(item.getPrice());
+                    BigDecimal discountedPrice = originalPrice.subtract(
+                        originalPrice.multiply(discountPercentage)
+                    );
+                    item.setPrice(discountedPrice.doubleValue());
+                    item.setOriginalPrice(originalPrice.doubleValue()); // Voeg deze regel toe als je de originele prijs wilt bewaren
+                }
+
+                totalPrice = totalPrice.subtract(discount);
+                totalPrice = totalPrice.max(BigDecimal.ZERO);
+
+                GiftCard usedCard = giftCard.get();
+                usedCard.setUsed(true);
+                giftCardRepository.save(usedCard);
+            }
+        }
+
         order.setOrderItems(orderItems);
         order.setTotalPrice(totalPrice);
 
         orderRepository.save(order);
+
+        Order savedOrder = orderRepository.save(order);
         orderItemRepository.saveAll(orderItems);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(order);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedOrder);
+    }
+
+    // Helper methode voor cadeaubon aankopen
+    private void processGiftCardPurchase(OrderItemDTO itemDTO, OrderItem orderItem, Product product) {
+        for (int i = 0; i < itemDTO.getQuantity(); i++) {
+            GiftCard newGiftCard = new GiftCard();
+            newGiftCard.setValue((int) itemDTO.getPrice());
+            newGiftCard.setCategory(product.getCategory());
+            newGiftCard.setCode(UUID.randomUUID().toString());
+            newGiftCard.setUsed(false);
+
+            GiftCard savedGiftCard = giftCardRepository.save(newGiftCard);
+
+            if (i == 0) {
+                orderItem.setGiftCardCode(savedGiftCard.getCode());
+            } else {
+                String existingCodes = orderItem.getGiftCardCode();
+                orderItem.setGiftCardCode(existingCodes + "," + savedGiftCard.getCode());
+            }
+        }
     }
 
     /**
@@ -147,7 +208,7 @@ public class OrderService {
         if (orders.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
-        
+
         return ResponseEntity.ok(orders);
     }
 
@@ -232,10 +293,10 @@ public class OrderService {
         if (order == null || order.getOrderDate() == null) {
             return false;
         }
-        
+
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime thirtyDaysAgo = now.minusDays(30);
-        
+
         return order.getOrderDate().isAfter(thirtyDaysAgo);
     }
 
@@ -251,13 +312,13 @@ public class OrderService {
     @Transactional
     public ResponseEntity<Order> initiateReturn(long orderId, String reason, String additionalInfo, MultipartFile photo) {
         Optional<Order> orderOpt = orderRepository.findById(orderId);
-        
+
         if (orderOpt.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-        
+
         Order order = orderOpt.get();
-        
+
         if (!isOrderEligibleForReturn(order)) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(null);
@@ -284,7 +345,7 @@ public class OrderService {
 
                 ReturnPhoto returnPhoto = new ReturnPhoto(order, filePath.toString(), fileName);
                 returnPhotoRepository.save(returnPhoto);
-                
+
                 if (order.getReturnPhotos() == null) {
                     order.setReturnPhotos(new ArrayList<>());
                 }
@@ -294,12 +355,12 @@ public class OrderService {
                         .body(null);
             }
         }
-        
+
         // Set return status and reason
         order.setReturnStatus(Order.ReturnStatus.PENDING);
         order.setReturnReason(reason); // Store the enum value
         orderRepository.save(order);
-        
+
         return ResponseEntity.ok(order);
     }
 
@@ -327,13 +388,13 @@ public class OrderService {
         }
 
         Order order = orderOpt.get();
-        
+
         // Validate return reason
         validateReturnReason(order.getReturnReason());
 
         // Update return status based on approval
         order.setReturnStatus(approve ? Order.ReturnStatus.APPROVED : Order.ReturnStatus.REJECTED);
-        
+
         Order savedOrder = orderRepository.save(order);
         return ResponseEntity.ok(savedOrder);
     }
@@ -347,27 +408,27 @@ public class OrderService {
     @Transactional
     public ResponseEntity<Order> cancelReturn(long orderId) {
         Optional<Order> orderOpt = orderRepository.findById(orderId);
-        
+
         if (orderOpt.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-        
+
         Order order = orderOpt.get();
-        
+
         // Controleer of de order een retour status heeft
         if (order.getReturnStatus() == null) {
             return ResponseEntity.badRequest().build();
         }
-        
+
         // Controleer of de retour status PENDING is
         if (order.getReturnStatus() != Order.ReturnStatus.PENDING) {
             return ResponseEntity.badRequest().build();
         }
-        
+
         // Verwijder de retour status en reden
         order.setReturnStatus(null);
         order.setReturnReason(null);
-        
+
         // Verwijder eventuele retour foto's
         if (order.getReturnPhotos() != null) {
             for (ReturnPhoto photo : order.getReturnPhotos()) {
@@ -375,7 +436,7 @@ public class OrderService {
             }
             order.getReturnPhotos().clear();
         }
-        
+
         Order savedOrder = orderRepository.save(order);
         return ResponseEntity.ok(savedOrder);
     }

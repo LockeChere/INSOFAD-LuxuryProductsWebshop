@@ -23,4 +23,9 @@ public class CategoryController {
         return ResponseEntity.ok(this.categoryDAO.getAllCategories());
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Category> getCategoryById(long id) {
+        return ResponseEntity.ok(this.categoryDAO.getCategoryById(id));
+    }
+
 }

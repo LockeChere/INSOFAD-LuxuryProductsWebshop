@@ -7,20 +7,21 @@ import com.luxuryproductsholding.api.models.Product;
 import com.luxuryproductsholding.api.services.OrderService;
 import com.luxuryproductsholding.api.services.ProductService;
 import com.luxuryproductsholding.api.services.UserService;
+import com.luxuryproductsholding.api.admin.AdminLogin;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Controller voor het afhandelen van admin-gerelateerde HTTP verzoeken
- * Bevat endpoints voor het beheren van bestellingen en retouren
- * Alleen toegankelijk voor gebruikers met admin rechten
- */
 @RestController
 @RequestMapping("/admin")
 @CrossOrigin(origins = "http://localhost:4200")
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
 
     private final UserService userService;
@@ -37,7 +38,7 @@ public class AdminController {
     @GetMapping("/users")
     public ResponseEntity<List<CustomUser>> getAllUsers() {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -53,7 +54,7 @@ public class AdminController {
     @GetMapping("/users/{id}")
     public ResponseEntity<CustomUser> getUserDetails(@PathVariable long id) {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -70,7 +71,7 @@ public class AdminController {
     @PutMapping("/users/{id}/role")
     public ResponseEntity<CustomUser> updateUserRole(@PathVariable long id, @RequestBody String role) {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -87,7 +88,7 @@ public class AdminController {
     @DeleteMapping("/users/{id}")
     public ResponseEntity<CustomUser> deleteUser(@PathVariable long id) {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -109,7 +110,7 @@ public class AdminController {
     @PostMapping("/products")
     public ResponseEntity<Product> createProduct(@RequestBody Product product) {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -126,7 +127,7 @@ public class AdminController {
     @PutMapping("/products/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable long id, @RequestBody Product product) {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -143,7 +144,7 @@ public class AdminController {
     @DeleteMapping("/products/{id}")
     public ResponseEntity<Product> deleteProduct(@PathVariable long id) {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -166,7 +167,7 @@ public class AdminController {
     @GetMapping("/orders")
     public ResponseEntity<List<Order>> getAllOrders() {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -187,7 +188,7 @@ public class AdminController {
     @GetMapping("/returns")
     public ResponseEntity<List<Order>> getReturnOrders() {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -214,7 +215,7 @@ public class AdminController {
             @PathVariable long orderId,
             @RequestParam boolean approve) {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -222,14 +223,26 @@ public class AdminController {
         if (!userService.isAdmin(authenticatedUser)) {
             return ResponseEntity.status(403).body(null);
         }
+    @GetMapping("/login-info")
+    public ResponseEntity<AdminLoginInfo> getAdminLoginInfo() {
+        AdminLoginInfo info = new AdminLoginInfo(
+            AdminLogin.getAdminEmail(),
+            AdminLogin.getAdminPassword(),
+            AdminLogin.getAdminInfo()
+        );
+        return ResponseEntity.ok(info);
+    }
 
         return orderService.processReturn(orderId, approve);
+    @GetMapping("/dashboard")
+    public ResponseEntity<String> getDashboard() {
+        return ResponseEntity.ok("Welcome to the Admin Dashboard!");
     }
 
     @GetMapping("/orders/{id}")
     public ResponseEntity<Order> getOrderDetails(@PathVariable long id) {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
         }
@@ -237,11 +250,20 @@ public class AdminController {
         if (!userService.isAdmin(authenticatedUser)) {
             return ResponseEntity.status(403).body(null);
         }
+    private static class AdminLoginInfo {
+        private final String email;
+        private final String password;
+        private final String privileges;
 
         return orderService.getOrderById(id)
                 .map(ResponseEntity::<Order>ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+        public AdminLoginInfo(String email, String password, String privileges) {
+            this.email = email;
+            this.password = password;
+            this.privileges = privileges;
+        }
 
     @PutMapping("/orders/{id}/status")
     public ResponseEntity<Order> updateOrderStatus(@PathVariable long id, @RequestBody OrderStatusUpdateDTO statusUpdate) {
@@ -260,21 +282,28 @@ public class AdminController {
             return ResponseEntity.notFound().build();
         }
     }
+        public String getEmail() {
+            return email;
+        }
 
     @DeleteMapping("/orders/{id}")
     public ResponseEntity<Order> cancelOrder(@PathVariable long id) {
         CustomUser authenticatedUser = userService.getAuthenticatedUser();
-        
+
         if (authenticatedUser == null) {
             return ResponseEntity.status(401).body(null);
+        public String getPassword() {
+            return password;
         }
 
         if (!userService.isAdmin(authenticatedUser)) {
             return ResponseEntity.status(403).body(null);
+        public String getPrivileges() {
+            return privileges;
         }
 
         return orderService.cancelOrder(id)
                 .map(ResponseEntity::<Order>ok)
                 .orElse(ResponseEntity.notFound().build());
     }
-} 
+}

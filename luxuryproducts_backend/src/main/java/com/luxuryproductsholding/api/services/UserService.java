@@ -40,6 +40,13 @@ public class UserService implements UserDetailsService {
         List<GrantedAuthority> authorities = Collections.singletonList(
                 new SimpleGrantedAuthority(customUser.getRole())
         );
+        List<GrantedAuthority> authorities = new ArrayList<>();
+        authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
+
+        // Check if the user is an admin (email contains "admin")
+        if (email.contains("admin")) {
+            authorities.add(new SimpleGrantedAuthority("ROLE_ADMIN"));
+        }
 
         return new User(
                 customUser.getEmail(),

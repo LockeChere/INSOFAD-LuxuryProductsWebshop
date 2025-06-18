@@ -3,6 +3,8 @@ package com.luxuryproductsholding.api.models;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 public class Product {
 
@@ -20,6 +22,9 @@ public class Product {
     @JsonBackReference
     private Category category;
 
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<Variant> variants;
+
     public Product() {}
 
     public Product(String name, String description, double price, String imageUrl, Category category, int stock) {
@@ -29,6 +34,7 @@ public class Product {
         this.imageUrl = imageUrl;
         this.category = category;
         this.stock = stock;
+        this.variants = variants;
     }
 
     public Long getId() {
@@ -87,4 +93,11 @@ public class Product {
         this.stock = stock;
     }
 
+    public List<Variant> getVariants() {
+        return variants;
+    }
+
+    public void setVariants(List<Variant> variants) {
+        this.variants = variants;
+    }
 }

@@ -24,12 +24,14 @@ public class CustomUser {
     @OneToMany(mappedBy = "user")
     @JsonBackReference
     private List<Order> orders;
+    private String role;
 
     public CustomUser() {}
 
-    public CustomUser(String email, String password) {
+    public CustomUser(String email, String password, String role) {
         this.email = email;
         this.password = password;
+        this.role = role;
         this.role = "ROLE_USER";
     }
 
@@ -65,6 +67,13 @@ public class CustomUser {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+    public String getRole() {
+        return role;
     }
 
     public void setRole(String role) {

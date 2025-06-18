@@ -35,8 +35,23 @@ export class ShoppingCartComponent {
     this.showSuccess("Cart cleared");
   }
 
+  protected getOptionsPrice(selectedOptions?: { [variantId: number]: any } | any[]): number {
+    if (!selectedOptions) return 0;
+
+    if (Array.isArray(selectedOptions)) {
+      return selectedOptions.reduce((sum, option) => sum + (option.price || 0), 0);
+    }
+
+    return Object.values(selectedOptions).reduce((sum: number, option: any) => sum + (option.price || 0), 0);
+  }
+
   protected getTotalPrice(): number {
+    console.log('Cart:', this.cart());
     return this.cart().reduce((total, item) => total + item.product.price * item.quantity, 0);
+  }
+
+  protected getSelectedOptionsArray(selectedOptions: {[variantId: number]: any}): any[] {
+    return Object.values(selectedOptions || {});
   }
 
   public showSuccess(message: string): void {

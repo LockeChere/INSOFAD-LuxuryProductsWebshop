@@ -10,16 +10,35 @@
     <p class="product-stock" [ngClass]="{'low-stock': product.stock <= 5, 'out-of-stock': product.stock === 0}">
       {{ stockStatus }}
     </p>
+    <h1 class="product-title">{{ product?.name }}</h1>
+    <p class="product-description">{{ product?.description }}</p>
+    <p class="product-price">
+      {{ 'product.price' | translate }}{{ totalPrice }}
+    </p>
 
-    <button class="buy-button" 
-            (click)="addToCart()" 
+    <button class="buy-button"
+            (click)="addToCart()"
             [disabled]="product.stock === 0">
       {{ product.stock === 0 ? ('product.out-of-stock' | translate) : ('product.add' | translate) }}
     </button>
+    <div *ngIf="product?.variants?.length">
+      <div *ngFor="let variant of product.variants" class="variant-group">
+        <label>{{ variant.name }}:</label>
+        <select (change)="onVariantOptionChange(variant.id, $event)">
+          <option *ngFor="let option of variant.options; let i = index" [value]="i">
+            {{ option.name }} (+€{{ option.price }})
+          </option>
+        </select>
+      </div>
+    </div>
 
+    <button class="buy-button" (click)="addToCart()">
+      {{ 'product.add' | translate }}
+    </button>
   </div>
 </div>
 
 <ng-template #loading>
   <p class="loading-text">{{ 'product.loading' | translate }}</p>
 </ng-template>
+

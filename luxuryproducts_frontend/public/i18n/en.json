@@ -96,13 +96,19 @@
     "send": "Send",
     "cancel": "Cancel",
     "reason-of-return": "Reason for Return"
+    "admin-pan": "Admin Panel",
+    "user": "My Account"
   },
   "footer": {
     "copyright": "© 2025 Luxury Products"
   },
   "category": {
     "selector": "Select Category: ",
-    "all": "All"
+    "all": "All",
+    "watches": "Watches",
+    "wristbands": "Bracelets",
+    "bags": "Bags",
+    "glasses": "Glasses"
   },
   "auth": {
     "register": "Register",
