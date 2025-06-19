@@ -40,6 +40,7 @@ export class ProductListComponent implements OnInit, OnDestroy {
     this.isFetching.set(true);
     const subscription = this.productService.loadProducts().subscribe({
       next: (products: Product[]) => {
+        products.sort((a, b) => a.name.localeCompare(b.name));
         this.products.set(products);
         this.filteredProducts.set(products);
         this.isFetching.set(false);

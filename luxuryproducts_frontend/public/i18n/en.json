@@ -93,11 +93,12 @@
     "reg": "Register",
     "admin": "Admin Panel",
     "user": "My Account",
+    "logout": "Logout",
+    "login": "Login",
     "send": "Send",
     "cancel": "Cancel",
-    "reason-of-return": "Reason for Return"
-    "admin-pan": "Admin Panel",
-    "user": "My Account"
+    "reason-of-return": "Reason for Return",
+    "close": "Close"
   },
   "footer": {
     "copyright": "© 2025 Luxury Products"
@@ -139,6 +140,7 @@
     "manage-products": "Manage Products",
     "manage-orders": "Manage Orders",
     "manage-users": "Manage Users",
+    "manage-returns": "Manage Returns",
     "add-product": "Add New Product",
     "existing-products": "Existing Products",
     "product": {

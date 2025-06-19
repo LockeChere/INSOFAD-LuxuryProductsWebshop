@@ -93,9 +93,12 @@
     "reg": "Registreren",
     "admin": "Admin Paneel",
     "user": "Mijn Account",
+    "logout": "Uitloggen",
+    "login": "Inloggen",
     "send": "Versturen",
     "cancel": "Annuleren",
-    "reason-of-return": "Reden van retourneren"
+    "reason-of-return": "Reden van retourneren",
+    "close": "Sluiten"
   },
   "footer": {
     "copyright": "© 2025 Luxury Products"
@@ -144,6 +147,7 @@
     "manage-products": "Beheer Producten",
     "manage-orders": "Beheer Bestellingen",
     "manage-users": "Beheer Gebruikers",
+    "manage-returns": "Retouren beheren",
     "add-product": "Nieuw Product Toevoegen",
     "existing-products": "Bestaande Producten",
     "product": {

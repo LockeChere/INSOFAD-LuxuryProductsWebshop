@@ -90,6 +90,8 @@
     "reg": "Registrieren",
     "admin": "Admin-Panel",
     "user": "Mein Konto",
+    "logout": "Abmelden",
+    "login": "Anmelden",
     "send": "Senden",
     "cancel": "Abbrechen",
     "reason-of-return": "Rücksendegrund",
