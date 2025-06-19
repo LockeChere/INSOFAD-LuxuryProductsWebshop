@@ -296,6 +296,11 @@ public class OrderService {
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime thirtyDaysAgo = now.minusDays(30);
 
+        // Nieuw: orderdatum mag niet in de toekomst liggen
+        if (order.getOrderDate().isAfter(now)) {
+            return false;
+        }
+
         return order.getOrderDate().isAfter(thirtyDaysAgo);
     }
 
@@ -317,6 +322,11 @@ public class OrderService {
         }
 
         Order order = orderOpt.get();
+
+        // Nieuw: check of er al een PENDING retouraanvraag is
+        if (order.getReturnStatus() != null && order.getReturnStatus() == Order.ReturnStatus.PENDING) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+        }
 
         if (!isOrderEligibleForReturn(order)) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
