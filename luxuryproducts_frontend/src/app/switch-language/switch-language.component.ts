@@ -5,7 +5,7 @@ import {TranslatePipe, TranslateService} from '@ngx-translate/core';
   selector: 'app-switch-language',
   imports: [],
   templateUrl: './switch-language.component.html',
-  styleUrl: './switch-language.component.scss'
+  styleUrls: ['./switch-language.component.scss']
 })
 export class SwitchLanguageComponent {
   private translateService = inject(TranslateService)

@@ -13,6 +13,8 @@ import com.luxuryproductsholding.api.models.Order;
 import com.luxuryproductsholding.api.models.OrderItem;
 import com.luxuryproductsholding.api.models.Product;
 import com.luxuryproductsholding.api.models.GiftCard;
+import com.luxuryproductsholding.api.models.ReturnReason;
+import com.luxuryproductsholding.api.models.ReturnPhoto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -31,7 +33,6 @@ import java.math.RoundingMode;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.UUID;
 
 @Service
 public class OrderService {
@@ -43,8 +44,7 @@ public class OrderService {
     private final ReturnPhotoRepository returnPhotoRepository;
     private final String uploadDir = "uploads/returns";
 
-    public OrderService(UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ProductRepository productRepository, GiftCardDAO giftCardDAO) {
-    public OrderService(UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ProductRepository productRepository, ReturnPhotoRepository returnPhotoRepository) {
+    public OrderService(UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ProductRepository productRepository, GiftCardDAO giftCardDAO, ReturnPhotoRepository returnPhotoRepository) {
         this.userRepository = userRepository;
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
@@ -88,7 +88,6 @@ public class OrderService {
             if (product.getStock() < itemDTO.getQuantity()) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(null); // Product heeft niet genoeg voorraad
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
             }
         }
 

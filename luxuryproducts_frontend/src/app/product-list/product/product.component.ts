@@ -6,13 +6,13 @@ import { ProductService } from '../../services/product.service';
 import { Observable } from 'rxjs';
 import {ToastrService} from 'ngx-toastr';
 import {TranslateModule, TranslateService} from '@ngx-translate/core';
-import {NgIf, NgClass} from '@angular/common';
+import {NgClass} from '@angular/common';
 import {UserService} from '../../services/user.service';
 
 @Component({
   selector: 'app-product',
   standalone: true,
-  imports: [TranslateModule, NgIf, NgClass],
+  imports: [TranslateModule, NgClass],
   templateUrl: './product.component.html',
   styleUrls: ['./product.component.scss']
 })

@@ -17,7 +17,7 @@ import {Subscription} from 'rxjs';
     TranslateModule
   ],
   templateUrl: './product-list.component.html',
-  styleUrl: './product-list.component.scss'
+  styleUrls: ['./product-list.component.scss']
 })
 export class ProductListComponent implements OnInit, OnDestroy {
   products = signal<Product[]>([]);

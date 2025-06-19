@@ -28,13 +28,9 @@ export class HeaderComponent {
     this.router.navigate(['/']);
   }
 
-  protected goToUser(userId: string | null): void{
-    this.router.navigate(['/user/' + userId]);
-  }
-
   public isAdmin(): boolean {
     this.userService.getUserRole()
-    return localStorage.getItem("role") === "Admin";
+    return localStorage.getItem("role") === "ROLE_ADMIN";
   }
 
   ngOnInit(): void{

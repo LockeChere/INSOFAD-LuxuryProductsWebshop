@@ -47,19 +47,12 @@ export class UserService {
     );
   }
 
-  public getUserId(): string | null{
-    console.log("User ID Get Called! " + localStorage.getItem(this.userIdKey))
-    return localStorage.getItem(this.userIdKey);
   public getUserId(): string | null {
-    const userId = localStorage.getItem(this.userIdKey);
-    return userId;
+    return localStorage.getItem(this.userIdKey);
   }
 
   public getToken(): string | null {
-    console.log("User Token Get Called! " + localStorage.getItem(this.authTokenKey))
     return localStorage.getItem(this.authTokenKey);
-    const token = localStorage.getItem(this.authTokenKey);
-    return token;
   }
 
   public isAdmin(): boolean {

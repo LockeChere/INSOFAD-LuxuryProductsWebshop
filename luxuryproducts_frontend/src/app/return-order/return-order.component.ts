@@ -16,7 +16,7 @@ import { ReturnResponse } from '../models/ReturnResponse';
   standalone: true,
   imports: [ReactiveFormsModule, NgIf, TranslateModule],
   templateUrl: './return-order.component.html',
-  styleUrl: './return-order.component.scss'
+  styleUrls: ['./return-order.component.scss']
 })
 export class ReturnOrderComponent implements OnInit {
   private fb = inject(FormBuilder);

@@ -22,7 +22,7 @@ public class Product {
     @JsonBackReference
     private Category category;
 
-    @OneToMany(cascade = CascadeType.ALL)
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<Variant> variants;
 
     public Product() {}
@@ -34,7 +34,6 @@ public class Product {
         this.imageUrl = imageUrl;
         this.category = category;
         this.stock = stock;
-        this.variants = variants;
     }
 
     public Long getId() {
@@ -94,7 +93,7 @@ public class Product {
     }
 
     public List<Variant> getVariants() {
-        return variants;
+        return variants != null ? variants : java.util.Collections.emptyList();
     }
 
     public void setVariants(List<Variant> variants) {

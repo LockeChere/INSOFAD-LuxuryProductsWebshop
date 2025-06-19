@@ -23,8 +23,7 @@ public class Seeder {
     private GiftCardDAO giftCardDAO;
     private final PasswordEncoder passwordEncoder;
 
-    public Seeder(ProductRepository productRepository, CategoryRepository categoryRepository, UserRepository userRepository, PasswordEncoder passwordEncoder) {
-    public Seeder(ProductRepository productRepository, CategoryRepository categoryRepository, UserRepository userRepository, GiftCardDAO giftCardDAO) {
+    public Seeder(ProductRepository productRepository, CategoryRepository categoryRepository, UserRepository userRepository, PasswordEncoder passwordEncoder, GiftCardDAO giftCardDAO) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
         this.userRepository = userRepository;
@@ -57,6 +56,15 @@ public class Seeder {
         Product product9 = new Product("Persol PO0714 Folding", "Handgemaakte zonnebril uit Italië, bekend van Steve McQueen. Inklapbaar en stijlvol.", 520.00, "https://image4.cdnsbg.com/1/73/15835_side_1_1609226326671.jpg?width=900&height=450&q=90", category4, 7);
         Product product10 = new Product("Tag Heuer Carrera Calibre 5", "Automatisch horloge met sportief design en Zwitserse precisie. Perfect voor dagelijks gebruik.", 2850.00, "https://chronexttime.imgix.net/V/8/V85849/V85849_1_det.png?w=570&ar=1:1&auto=format&fm=png&q=55&usm=50&usmrad=1.5&dpr=2&trim=color&fit=fill&auto=compress&bg=FFFFFF&bg-remove=true", category1, 9);
 
+        Product giftCardProduct25 = new Product("Cadeaubon €25", "Cadeaubon ter waarde van €25", 25, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5, 100);
+
+        Product giftCardProduct50 = new Product("Cadeaubon €50", "Cadeaubon ter waarde van €50", 50, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5, 100);
+
+        Product giftCardProduct75 = new Product("Cadeaubon €75", "Cadeaubon ter waarde van €75", 75, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5, 100);
+
+        Product giftCardProduct100 = new Product("Cadeaubon €100", "Cadeaubon ter waarde van €100", 100, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5, 100);
+
+        Product giftCardProduct200 = new Product("Cadeaubon €200", "Cadeaubon ter waarde van €200", 200, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5, 100);
         this.productRepository.save(product1);
         this.productRepository.save(product2);
         this.productRepository.save(product3);
@@ -68,16 +76,9 @@ public class Seeder {
         this.productRepository.save(product9);
         this.productRepository.save(product10);
 
-        String encodedPassword = this.passwordEncoder.encode("Robbertbob1!");CustomUser registerdCustomUser = new CustomUser("admin@bob.nl", encodedPassword, "ROLE_ADMIN");this.userRepository.save(registerdCustomUser);
-        Product giftCardProduct25 = new Product("Cadeaubon €25", "Cadeaubon ter waarde van €25", 25, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5);
-
-        Product giftCardProduct50 = new Product("Cadeaubon €50", "Cadeaubon ter waarde van €50", 50, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5);
-
-        Product giftCardProduct75 = new Product("Cadeaubon €75", "Cadeaubon ter waarde van €75", 75, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5);
-
-        Product giftCardProduct100 = new Product("Cadeaubon €100", "Cadeaubon ter waarde van €100", 100, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5);
-
-        Product giftCardProduct200 = new Product("Cadeaubon €200", "Cadeaubon ter waarde van €200", 200, "https://cdn-icons-png.flaticon.com/512/679/679720.png", category5);
+        String encodedPassword = this.passwordEncoder.encode("Robbertbob1!");
+        CustomUser registerdCustomUser = new CustomUser("admin@bob.nl", encodedPassword, "ROLE_ADMIN");
+        this.userRepository.save(registerdCustomUser);
 
         this.productRepository.save(giftCardProduct25);
         this.productRepository.save(giftCardProduct50);
@@ -89,9 +90,34 @@ public class Seeder {
         validGiftCard.setCode("VALIDCODE123");
         validGiftCard.setValue((int) 50.0);
         validGiftCard.setUsed(false);
+        validGiftCard.setCategory(category5);
 
         giftCardDAO.save(validGiftCard);
 
+        // --- Product met varianten toevoegen ---
+        // Maak varianten en opties aan
+        java.util.List<com.luxuryproductsholding.api.models.Variant> product1Variants = new java.util.ArrayList<>();
+        java.util.List<com.luxuryproductsholding.api.models.VariantOption> product1Options1 = new java.util.ArrayList<>();
+        java.util.List<com.luxuryproductsholding.api.models.VariantOption> product1Options2 = new java.util.ArrayList<>();
 
+        product1Options1.add(new com.luxuryproductsholding.api.models.VariantOption(1L, "Gold", 100.00));
+        product1Options1.add(new com.luxuryproductsholding.api.models.VariantOption(2L, "Silver", 80.00));
+
+        product1Options2.add(new com.luxuryproductsholding.api.models.VariantOption(3L, "Small", 100.00));
+        product1Options2.add(new com.luxuryproductsholding.api.models.VariantOption(4L, "Large", 200.00));
+
+        product1Variants.add(new com.luxuryproductsholding.api.models.Variant("Colour", product1Options1));
+        product1Variants.add(new com.luxuryproductsholding.api.models.Variant("Size", product1Options2));
+
+        Product productWithVariants = new Product(
+            "Rolex Submariner Variant", 
+            "Iconisch duikhorloge met varianten.", 
+            8999.99, 
+            "https://i0.wp.com/wannabuyawatch.com/wp-content/uploads/2021/03/52078.jpg?fit=960%2C1280&ssl=1", 
+            category1, 
+            5
+        );
+        productWithVariants.setVariants(product1Variants);
+        this.productRepository.save(productWithVariants);
     }
 }

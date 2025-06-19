@@ -7,9 +7,10 @@ import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-shopping-cart',
+  standalone: true,
   imports: [NgIf, NgFor, RouterModule, TranslateModule],
   templateUrl: './shopping-cart.component.html',
-  styleUrl: './shopping-cart.component.scss'
+  styleUrls: ['./shopping-cart.component.scss']
 })
 export class ShoppingCartComponent {
   private cartService = inject(ShoppingCartService);

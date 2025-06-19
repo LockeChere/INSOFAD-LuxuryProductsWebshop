@@ -6,7 +6,6 @@
     <li><a routerLink="/register">{{ 'header.reg' | translate }}</a></li>
     <li><a (click)="goToUser(userService.getUserId())">{{ 'header.user' | translate }}</a></li>
     <li *ngIf="userService.hasValidToken() && userService.isAdmin()"><a routerLink="/admin">{{ 'header.admin' | translate }}</a></li>
-    <li *ngIf="isAdmin()"><a routerLink="/admin">{{ 'header.admin-pan' | translate }}</a></li>
   </ul>
   <button (click)="logout()">{{ 'header.logout' | translate }}</button>
 </nav>

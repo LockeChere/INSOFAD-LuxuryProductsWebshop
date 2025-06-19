@@ -4,14 +4,24 @@ import jakarta.persistence.Embeddable;
 
 @Embeddable
 public class VariantOption {
+    private Long id;
     private String name;
     private double price;
 
     public VariantOption() {}
 
-    public VariantOption(String name, double price) {
+    public VariantOption(Long id, String name, double price) {
+        this.id = id;
         this.name = name;
         this.price = price;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getName() {

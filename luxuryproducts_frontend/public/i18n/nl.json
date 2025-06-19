@@ -96,9 +96,6 @@
     "send": "Versturen",
     "cancel": "Annuleren",
     "reason-of-return": "Reden van retourneren"
-    "reg": "Registreer",
-    "admin-pan": "Admin Paneel",
-    "user": "Mijn Account"
   },
   "footer": {
     "copyright": "© 2025 Luxury Products"
@@ -183,7 +180,6 @@
       "role": "Rol",
       "actions": "Acties",
       "view-details": "Details Bekijken",
-
       "delete": "Verwijderen",
       "roles": {
         "user": "Gebruiker",

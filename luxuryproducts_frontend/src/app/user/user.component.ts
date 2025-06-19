@@ -6,7 +6,6 @@ import {NgFor, NgIf, NgClass} from '@angular/common';
 import {OrderService} from '../services/order.service';
 import {Order} from '../models/Order';
 import {TranslatePipe} from '@ngx-translate/core';
-import {SwitchLanguageComponent} from '../switch-language/switch-language.component';
 import {ToastrService} from 'ngx-toastr';
 import {HttpErrorResponse} from '@angular/common/http';
 import {Router} from '@angular/router';
@@ -19,9 +18,9 @@ import {TranslateService} from '@ngx-translate/core';
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [NgIf, TranslatePipe, NgFor, RouterModule, SwitchLanguageComponent, NgClass],
+  imports: [NgIf, TranslatePipe, NgFor, RouterModule, NgClass],
   templateUrl: './user.component.html',
-  styleUrl: './user.component.scss'
+  styleUrls: ['./user.component.scss']
 })
 export class UserComponent implements OnInit {
   @Input({required: true}) user!: CustomUser;
