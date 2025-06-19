@@ -1,0 +1,68 @@
+<div class="admin-products">
+  <h2>{{ 'admin.manage-products' | translate }}</h2>
+  
+  <div class="add-product-form">
+    <h3>{{ 'admin.add-product' | translate }}</h3>
+    <form (ngSubmit)="onAddProduct()">
+      <div class="form-group">
+        <label for="name">{{ 'admin.product.name' | translate }}:</label>
+        <input type="text" id="name" [(ngModel)]="newProduct.name" name="name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="description">{{ 'admin.product.description' | translate }}:</label>
+        <textarea id="description" [(ngModel)]="newProduct.description" name="description" required></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="price">{{ 'admin.product.price' | translate }}:</label>
+        <input type="number" id="price" [(ngModel)]="newProduct.price" name="price" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="stock">{{ 'admin.product.stock' | translate }}:</label>
+        <input type="number" id="stock" [(ngModel)]="newProduct.stock" name="stock" required min="0">
+      </div>
+      
+      <div class="form-group">
+        <label for="category">{{ 'admin.product.category' | translate }}:</label>
+        <select id="category" [(ngModel)]="newProduct.category" name="category" required>
+          <option *ngFor="let category of categories" [value]="category.name">
+            {{category.name}}
+          </option>
+        </select>
+      </div>
+      
+      <button type="submit">{{ 'admin.product.add' | translate }}</button>
+    </form>
+  </div>
+
+  <div class="products-list">
+    <h3>{{ 'admin.existing-products' | translate }}</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>{{ 'admin.product.name' | translate }}</th>
+          <th>{{ 'admin.product.price' | translate }}</th>
+          <th>{{ 'admin.product.stock' | translate }}</th>
+          <th>{{ 'admin.product.category' | translate }}</th>
+          <th>{{ 'admin.product.actions' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of filteredProducts">
+          <td>{{product.id}}</td>
+          <td>{{product.name}}</td>
+          <td>{{product.price | currency}}</td>
+          <td>{{product.stock}}</td>
+          <td>{{product.category}}</td>
+          <td>
+            <button (click)="onEditProduct(product)">{{ 'admin.product.edit' | translate }}</button>
+            <button (click)="onDeleteProduct(product.id)" class="delete">{{ 'admin.product.delete' | translate }}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div> 

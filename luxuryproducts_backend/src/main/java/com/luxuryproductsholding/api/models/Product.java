@@ -16,23 +16,24 @@ public class Product {
     private String description;
     private double price;
     private String imageUrl;
+    private int stock;
 
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonBackReference
     private Category category;
 
-    @OneToMany(cascade = CascadeType.ALL)
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<Variant> variants;
 
     public Product() {}
 
-    public Product(String name, String description, double price, String imageUrl, Category category) {
+    public Product(String name, String description, double price, String imageUrl, Category category, int stock) {
         this.name = name;
         this.description = description;
         this.price = price;
         this.imageUrl = imageUrl;
         this.category = category;
-        this.variants = variants;
+        this.stock = stock;
     }
 
     public Long getId() {
@@ -59,6 +60,9 @@ public class Product {
         return category;
     }
 
+    public int getStock() {
+        return stock;
+    }
 
     public void setId(Long id) {
         this.id = id;
@@ -84,8 +88,12 @@ public class Product {
         this.imageUrl = imageUrl;
     }
 
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
     public List<Variant> getVariants() {
-        return variants;
+        return variants != null ? variants : java.util.Collections.emptyList();
     }
 
     public void setVariants(List<Variant> variants) {

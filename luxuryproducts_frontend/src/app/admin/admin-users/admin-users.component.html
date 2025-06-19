@@ -1,0 +1,58 @@
+<div class="admin-users">
+  <h2>{{ 'admin.manage-users' | translate }}</h2>
+  
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div class="users-list" *ngIf="!errorMessage">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ 'admin.user.id' | translate }}</th>
+          <th>{{ 'admin.user.email' | translate }}</th>
+          <th>{{ 'admin.user.role' | translate }}</th>
+          <th>{{ 'admin.user.actions' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{user.id}}</td>
+          <td>{{user.email}}</td>
+          <td>
+            <select [(ngModel)]="user.role" (change)="onRoleChange(user)">
+              <option value="ROLE_USER">{{ 'admin.user.roles.user' | translate }}</option>
+              <option value="ROLE_ADMIN">{{ 'admin.user.roles.admin' | translate }}</option>
+            </select>
+          </td>
+          <td>
+            <button (click)="onViewDetails(user)">{{ 'admin.user.view-details' | translate }}</button>
+            <button (click)="onDeleteUser(user.id)" 
+                    class="delete"
+                    *ngIf="user.id !== currentUserId">{{ 'admin.user.delete' | translate }}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- User Details Modal -->
+  <div class="modal" *ngIf="selectedUser">
+    <div class="modal-content">
+      <h3>{{ 'admin.user.view-details' | translate }}</h3>
+      <div class="user-details">
+        <p><strong>{{ 'admin.user.id' | translate }}:</strong> {{selectedUser.id}}</p>
+        <p><strong>{{ 'admin.user.email' | translate }}:</strong> {{selectedUser.email}}</p>
+        <p><strong>{{ 'admin.user.role' | translate }}:</strong> {{selectedUser.role}}</p>
+        <p><strong>{{ 'register.first-name' | translate }}:</strong> {{selectedUser.firstName}}</p>
+        <p><strong>{{ 'register.last-name' | translate }}:</strong> {{selectedUser.lastName}}</p>
+        <p><strong>{{ 'register.phone' | translate }}:</strong> {{selectedUser.phone}}</p>
+        <p><strong>{{ 'register.address' | translate }}:</strong> {{selectedUser.address}}</p>
+        
+        <div class="modal-actions">
+          <button (click)="selectedUser = null">{{ 'header.cancel' | translate }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

@@ -5,15 +5,16 @@ import {LoginService} from '../services/login.service';
 import {Order} from '../models/Order';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Router, RouterModule} from '@angular/router';
-import {NgFor, NgIf} from '@angular/common';
 import {TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../services/user.service';
+import {NgIf, NgFor} from '@angular/common';
 
 @Component({
   selector: 'app-order',
-  imports: [FormsModule, RouterModule, ReactiveFormsModule, NgIf, NgFor, TranslateModule],
+  standalone: true,
+  imports: [NgIf, NgFor, TranslateModule, ReactiveFormsModule],
   templateUrl: './order.component.html',
-  styleUrl: './order.component.scss'
+  styleUrls: ['./order.component.scss']
 })
 export class OrderComponent {
   private orderService = inject(OrderService);

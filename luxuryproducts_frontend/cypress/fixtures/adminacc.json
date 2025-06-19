@@ -1,0 +1,6 @@
+{
+    "id": 1,
+    "email": "admin@bob.nl",
+    "password": "$2a$10$ojCnu8tSyZDFYi2XSH8aGOhciI9Y.M67clVrMgaiu5YjIvF8S1Svm",
+    "role": "ROLE_ADMIN"
+}

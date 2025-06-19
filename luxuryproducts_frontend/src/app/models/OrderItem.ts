@@ -1,6 +1,7 @@
-export interface OrderItem{
-  id: number,
-  productName: string,
-  quantity: number,
-  price: number
+export interface OrderItem {
+  id: number;
+  productId: number;
+  productName: string;
+  quantity: number;
+  price: number;
 }

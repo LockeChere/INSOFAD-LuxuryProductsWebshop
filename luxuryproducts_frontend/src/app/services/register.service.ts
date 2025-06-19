@@ -1,9 +1,10 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { tap } from 'rxjs';
+import { tap, catchError } from 'rxjs';
 import { ResponseAuthData } from '../models/ResponseAuthData';
 import {environment} from '../../environments/environment';
 import {UserService} from './user.service';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -35,9 +36,8 @@ export class RegistrationService {
         }
       },
       error => {
-        console.error('Error during registration: ', error);
         if (error.status === 400) {
-          console.log(error);
+          throw error;
         }
       })
     );

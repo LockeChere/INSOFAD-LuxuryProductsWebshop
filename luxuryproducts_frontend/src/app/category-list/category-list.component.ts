@@ -9,7 +9,7 @@ import {TranslateModule} from '@ngx-translate/core';
   selector: 'app-category-list',
   imports: [NgFor, TranslateModule],
   templateUrl: './category-list.component.html',
-  styleUrl: './category-list.component.scss'
+  styleUrls: ['./category-list.component.scss']
 })
 export class CategoryListComponent implements OnInit {
   categories = signal<Category[]>([]);

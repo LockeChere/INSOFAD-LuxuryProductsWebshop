@@ -6,7 +6,7 @@ import {TranslateModule} from '@ngx-translate/core';
   selector: 'app-category',
   imports: [TranslateModule],
   templateUrl: './category.component.html',
-  styleUrl: './category.component.scss'
+  styleUrls: ['./category.component.scss']
 })
 export class CategoryComponent {
 

@@ -14,9 +14,12 @@
     <ul>
       <li class="order-item" *ngFor="let order of userOrders()">
         <div class="order-header">
-          <span class="order-id">{{ 'orders.order' | translate }}</span>
+          <span class="order-id">{{ 'orders.order' | translate }}{{ order.id }}</span>
           <span class="order-address">{{ order.shippingAddress }}</span>
           <span class="order-total">{{ 'orders.total' | translate }}{{ order.totalPrice }}</span>
+          <span *ngIf="order.returnStatus" class="return-status" [ngClass]="order.returnStatus.toLowerCase()">
+            {{ 'orders.return-status.' + order.returnStatus.toLowerCase() | translate }}
+          </span>
         </div>
         <ul class="order-items-list">
           <li class="order-item-details" *ngFor="let item of order.orderItems">
@@ -29,6 +32,19 @@
             </div>
           </li>
         </ul>
+        <button *ngIf="!order.returnStatus && isOrderEligibleForReturn(order)" 
+                class="return-button" 
+                [routerLink]="['/user', order.user.id, 'return', order.id]">
+          {{ 'orders.return' | translate }}
+        </button>
+        <button *ngIf="order.returnStatus === 'PENDING'"
+                class="cancel-return-button"
+                (click)="onCancelReturn(order.id)">
+          {{ 'orders.cancel-return' | translate }}
+        </button>
+        <span *ngIf="!isOrderEligibleForReturn(order)" class="return-ineligible">
+          {{ 'orders.return-ineligible' | translate }}
+        </span>
       </li>
     </ul>
   </div>
