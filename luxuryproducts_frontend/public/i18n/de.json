@@ -1,6 +1,6 @@
 {
   "user": {
-    "info": "Ihr Konto"
+    "info": "Mein Konto"
   },
   "cart": {
     "title": "Warenkorb",
@@ -10,15 +10,18 @@
     "empty": "Warenkorb leeren",
     "checkout": "Zur Kasse",
     "noCart": "Ihr Warenkorb ist leer.",
-    "warning": "Stellen Sie sicher, dass Sie ein Konto erstellen, um Ihren Warenkorb zu speichern."
+    "warning": "Sie müssen eingeloggt sein, um eine Bestellung aufzugeben."
   },
   "product": {
+    "name": "Name",
+    "description": "Beschreibung",
+    "price": "Preis",
+    "stock": "Lagerbestand",
+    "category": "Kategorie",
     "buy": "Kaufen",
-    "price": "Preis: €",
     "add": "In den Warenkorb",
     "loading": "Produkt wird geladen...",
-    "stock": "Lagerbestand: ",
-    "out-of-stock": "Produkt nicht auf Lager",
+    "out-of-stock": "Nicht auf Lager",
     "low-stock": "Niedriger Lagerbestand",
     "in-stock": "Auf Lager",
     "unavailable": "Nicht verfügbar"
@@ -73,15 +76,15 @@
     "items": "Bestellte Artikel"
   },
   "homepage": {
-    "welcome": "Willkommen bei Luxury Products",
-    "welcome-p": "Ihr Ziel für exquisite und hochwertige Luxusartikel.",
-    "collection": "Entdecken Sie unsere Kollektion",
-    "games": "Exklusive Kollektionen",
-    "games-p": "Entdecken Sie unsere sorgfältig ausgewählten Selektionen von weltbekannten Designern.",
-    "consoles": "Zeitlose Eleganz",
-    "consoles-p": "Erleben Sie den Gipfel der Handwerkskunst und des raffinierten Designs.",
-    "accessories": "Premium Qualität",
-    "accessories-p": "Gönnen Sie sich Produkte aus den besten Materialien und mit größter Sorgfalt bis ins kleinste Detail."
+    "welcome": "Willkommen in unserem Webshop!",
+    "welcome-p": "Entdecken Sie unsere Kollektion an Spielen, Konsolen und Zubehör.",
+    "collection": "Kollektion ansehen",
+    "games": "Spiele",
+    "games-p": "Entdecken Sie unser großes Angebot an Spielen.",
+    "consoles": "Konsolen",
+    "consoles-p": "Hier finden Sie die neuesten und besten Konsolen.",
+    "accessories": "Zubehör",
+    "accessories-p": "Vervollständigen Sie Ihr Setup mit Zubehör."
   },
   "header": {
     "homepage": "Startseite",
@@ -102,13 +105,12 @@
   },
   "category": {
     "selector": "Kategorie wählen: ",
-    "all": "Alle",
-    "watches": "Uhren",
-    "wristbands": "Armbänder",
-    "bags": "Taschen",
-    "glasses": "Gläser"
-    "selector": "Kategorie auswählen: ",
-    "all": "Alle"
+    "all": "Alle Kategorien",
+    "horloges": "Uhren",
+    "armbanden": "Armbänder",
+    "tassen": "Taschen",
+    "brillen": "Brillen",
+    "cadeaubonnen": "Geschenkgutscheine"
   },
   "auth": {
     "register": "Registrieren",
@@ -119,8 +121,8 @@
     "password_confirm": "Passwort bestätigen",
     "verification": "Bestätigungscode",
     "new-admin": "Neuen Admin registrieren",
-    "hasAccount": "Bereits ein Konto? ",
-    "login-link": "Hier anmelden",
+    "hasAccount": "Haben Sie bereits ein Konto?",
+    "login-link": "Hier einloggen",
     "noAccount": "Noch kein Konto? ",
     "register-link": "Hier registrieren",
     "login": "Anmelden"

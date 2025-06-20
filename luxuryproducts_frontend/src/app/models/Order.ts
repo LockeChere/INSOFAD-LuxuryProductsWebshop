@@ -6,6 +6,7 @@ export interface ReturnPhoto {
   id: number;
   photoUrl: string;
   fileName: string;
+  photo_data: string;
 }
 
 export interface Order {
@@ -21,6 +22,14 @@ export interface Order {
   returnStatus?: ReturnStatus;
   status: OrderStatus;
   returnPhotos?: ReturnPhoto[];
+  returnReason?: string;
+  totalAmount?: number;
+  userEmail?: string;
 }
 
 export type OrderStatus = 'PENDING' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
+
+export interface AdminReturnOrder extends Order {
+  returnReasonText: string;
+  returnStatusText: string;
+}

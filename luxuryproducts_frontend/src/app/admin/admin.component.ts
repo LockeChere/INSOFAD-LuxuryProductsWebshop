@@ -12,16 +12,12 @@ import {TranslateModule} from '@ngx-translate/core';
   template: `
     <div class="admin-container">
       <h1>{{ 'admin.dashboard' | translate }}</h1>
-      <nav class="admin-nav">
-        <ul>
-          <li><a routerLink="products" routerLinkActive="active">{{ 'admin.manage-products' | translate }}</a></li>
-          <li><a routerLink="orders" routerLinkActive="active">{{ 'admin.manage-orders' | translate }}</a></li>
-          <li><a routerLink="returns" routerLinkActive="active">{{ 'admin.manage-returns' | translate }}</a></li>
-          <li><a routerLink="users" routerLinkActive="active">{{ 'admin.manage-users' | translate }}</a></li>
-        </ul>
-      </nav>
-      <div class="admin-content">
-        <router-outlet></router-outlet>
+
+      <div class="admin-menu">
+        <button class="menu-button" routerLink="/admin/returns">{{ 'admin.manage-returns' | translate }}</button>
+        <button class="menu-button" routerLink="/admin/product-variants">{{ 'admin.manage-product-variants' | translate }}</button>
+        <button class="menu-button" routerLink="/admin/giftcards">{{ 'admin.manage-giftcards' | translate }}</button>
+        <button class="menu-button" routerLink="/admin/promocodes">{{ 'admin.manage-promocodes' | translate }}</button>
       </div>
     </div>
   `,
@@ -32,44 +28,30 @@ import {TranslateModule} from '@ngx-translate/core';
       margin: 0 auto;
     }
 
-    .admin-nav {
-      margin: 20px 0;
-      background: #f5f5f5;
-      padding: 10px;
-      border-radius: 4px;
-    }
-
-    .admin-nav ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .admin-menu {
       display: flex;
+      flex-wrap: wrap;
       gap: 20px;
+      margin: 20px 0;
+      justify-content: center;
     }
 
-    .admin-nav a {
-      text-decoration: none;
-      color: #333;
-      padding: 8px 16px;
-      border-radius: 4px;
-      transition: background-color 0.3s;
-    }
-
-    .admin-nav a:hover {
-      background-color: #e0e0e0;
-    }
-
-    .admin-nav a.active {
+    .menu-button {
       background-color: #007bff;
       color: white;
+      border: none;
+      padding: 20px;
+      border-radius: 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      text-align: center;
+      flex: 1 1 200px;
+      max-width: 300px;
     }
 
-    .admin-content {
-      margin-top: 20px;
-      padding: 20px;
-      background: white;
-      border-radius: 4px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    .menu-button:hover {
+      background-color: #0056b3;
     }
   `]
 })
