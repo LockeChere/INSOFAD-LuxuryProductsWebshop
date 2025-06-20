@@ -12,7 +12,12 @@
     "close": "Close"
   },
   "auth": {
-    "logout": "Logout"
+    "logout": "Logout",
+    "register": "Register",
+    "password": "Password",
+    "password_confirm": "Confirm password",
+    "hasAccount": "Already have an account?",
+    "login-link": "Log in here"
   },
   "admin": {
     "dashboard": "Management Dashboard",
@@ -20,6 +25,9 @@
     "manage-orders": "Manage Orders",
     "manage-returns": "Manage Returns",
     "manage-products": "Manage Products",
+    "manage-product-variants": "Manage Product Variants",
+    "manage-giftcards": "Manage Giftcards",
+    "manage-promocodes": "Manage Promocodes",
     "user": {
       "id": "User ID",
       "email": "Email",
@@ -116,5 +124,44 @@
     "reject-success": "Return request rejected successfully",
     "approve-error": "Failed to approve return request",
     "reject-error": "Failed to reject return request"
+  },
+  "user": {
+    "info": "My account"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "noCart": "Your cart is empty.",
+    "warning": "You must be logged in to place an order."
+  },
+  "homepage": {
+    "welcome": "Welcome to our webshop!",
+    "welcome-p": "Discover our collection of games, consoles and accessories.",
+    "collection": "View Collection",
+    "games": "Games",
+    "games-p": "Check out our wide range of games.",
+    "consoles": "Consoles",
+    "consoles-p": "Find the latest and greatest consoles here.",
+    "accessories": "Accessories",
+    "accessories-p": "Complete your setup with accessories."
+  },
+  "category": {
+    "all": "All categories",
+    "horloges": "Watches",
+    "armbanden": "Bracelets",
+    "tassen": "Bags",
+    "brillen": "Glasses",
+    "cadeaubonnen": "Giftcards"
+  },
+  "product": {
+    "name": "Name",
+    "description": "Description",
+    "price": "Price",
+    "stock": "Stock",
+    "category": "Category",
+    "buy": "Buy now",
+    "in-stock": "In stock",
+    "out-of-stock": "Out of stock",
+    "low-stock": "Low stock",
+    "unavailable": "Unavailable"
   }
 } 

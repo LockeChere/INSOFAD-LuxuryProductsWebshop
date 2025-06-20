@@ -16,14 +16,35 @@
     "logout": "Uitloggen"
   },
   "auth": {
-    "logout": "Uitloggen"
+    "logout": "Uitloggen",
+    "register": "Registreren",
+    "password": "Wachtwoord",
+    "password_confirm": "Bevestig wachtwoord",
+    "hasAccount": "Heb je al een account?",
+    "login-link": "Log hier in"
   },
   "admin": {
     "dashboard": "Beheer Dashboard",
-    "manage-users": "Gebruikers Beheren",
-    "manage-orders": "Bestellingen Beheren",
-    "manage-returns": "Retourzaken Beheren",
     "manage-products": "Producten Beheren",
+    "manage-orders": "Bestellingen Beheren",
+    "manage-returns": "Retouren Beheren",
+    "manage-users": "Gebruikers Beheren",
+    "manage-product-variants": "Productvarianten Beheren",
+    "manage-giftcards": "Cadeaubonnen Beheren",
+    "manage-promocodes": "Promotiecodes Beheren",
+    "add-product": "Nieuw Product Toevoegen",
+    "existing-products": "Bestaande Producten",
+    "product": {
+      "name": "Naam",
+      "description": "Beschrijving",
+      "price": "Prijs",
+      "stock": "Voorraad",
+      "category": "Categorie",
+      "actions": "Acties",
+      "add": "Toevoegen",
+      "edit": "Bewerken",
+      "delete": "Verwijderen"
+    },
     "user": {
       "id": "Gebruiker ID",
       "email": "E-mail",
@@ -96,7 +117,9 @@
   },
   "manage-returns": "Retourzaken Beheren",
   "id": "ID",
-  "user": "Gebruiker",
+  "user": {
+    "info": "Mijn account"
+  },
   "date": "Datum",
   "status": "Status",
   "total": "Totaal",
@@ -115,5 +138,41 @@
   "approve-success": "Retour succesvol goedgekeurd",
   "reject-success": "Retour succesvol afgewezen",
   "approve-error": "Retour goedkeuren mislukt",
-  "reject-error": "Retour afwijzen mislukt"
+  "reject-error": "Retour afwijzen mislukt",
+  "product": {
+    "name": "Naam",
+    "description": "Beschrijving",
+    "price": "Prijs",
+    "stock": "Voorraad",
+    "category": "Categorie",
+    "buy": "Koop nu",
+    "in-stock": "Op voorraad",
+    "out-of-stock": "Niet op voorraad",
+    "low-stock": "Beperkte voorraad",
+    "unavailable": "Niet beschikbaar"
+  },
+  "homepage": {
+    "welcome": "Welkom bij onze webshop!",
+    "welcome-p": "Ontdek onze collectie games, consoles en accessoires.",
+    "collection": "Bekijk Collectie",
+    "games": "Games",
+    "games-p": "Bekijk ons uitgebreide aanbod aan games.",
+    "consoles": "Consoles",
+    "consoles-p": "De nieuwste en beste consoles vind je hier.",
+    "accessories": "Accessoires",
+    "accessories-p": "Maak je setup compleet met accessoires."
+  },
+  "category": {
+    "all": "Alle categorieën",
+    "horloges": "Horloges",
+    "armbanden": "Armbanden",
+    "tassen": "Tassen",
+    "brillen": "Brillen",
+    "cadeaubonnen": "Cadeaubonnen"
+  },
+  "cart": {
+    "title": "Winkelwagen",
+    "noCart": "Je winkelwagen is leeg.",
+    "warning": "Je moet ingelogd zijn om een bestelling te plaatsen."
+  }
 } 
