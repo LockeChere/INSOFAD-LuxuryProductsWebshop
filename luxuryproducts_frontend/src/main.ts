@@ -7,6 +7,7 @@ import {
   provideHttpClient,
   withInterceptors,
 } from '@angular/common/http';
+import { authInterceptor } from './app/config/interceptors';
 import { provideToastr } from 'ngx-toastr';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
@@ -20,7 +21,9 @@ export function HttpLoaderFactory(http: HttpClient) {
 bootstrapApplication(AppComponent, {
   providers: [
     provideRouter(routes),
-    provideHttpClient(),
+    provideHttpClient(
+      withInterceptors([authInterceptor])
+    ),
     provideAnimations(),
     provideToastr(),
     importProvidersFrom(

@@ -2,13 +2,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { GiftCard } from '../models/GiftCard';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GiftCardService {
-  private baseUrl = 'http://localhost:8080/api/giftcards';
-  private adminUrl = 'http://localhost:8080/api/admin/giftcards';
+  private baseUrl = `${environment.baseApiUrl}/giftcards`;
+  private adminUrl = `${environment.baseApiUrl}/admin/giftcards`;
 
   constructor(private http: HttpClient) {}
 

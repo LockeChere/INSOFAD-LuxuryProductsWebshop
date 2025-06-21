@@ -28,15 +28,6 @@ public class AdminController {
         this.categoryRepository = categoryRepository;
     }
 
-    @GetMapping("/login-info")
-    public ResponseEntity<AdminLoginInfo> getAdminLoginInfo() {
-        AdminLoginInfo info = new AdminLoginInfo(
-            AdminLogin.getAdminEmail(),
-            AdminLogin.getAdminPassword(),
-            AdminLogin.getAdminInfo()
-        );
-        return ResponseEntity.ok(info);
-    }
 
     @GetMapping("/dashboard")
     public ResponseEntity<String> getDashboard() {
@@ -141,27 +132,4 @@ public class AdminController {
         }
     }
 
-    private static class AdminLoginInfo {
-        private final String email;
-        private final String password;
-        private final String privileges;
-
-        public AdminLoginInfo(String email, String password, String privileges) {
-            this.email = email;
-            this.password = password;
-            this.privileges = privileges;
-        }
-
-        public String getEmail() {
-            return email;
-        }
-
-        public String getPassword() {
-            return password;
-        }
-
-        public String getPrivileges() {
-            return privileges;
-        }
-    }
 }
