@@ -12,6 +12,7 @@
     "close": "Close"
   },
   "auth": {
+    "login": "Login",
     "logout": "Logout",
     "register": "Register",
     "password": "Password",
@@ -109,7 +110,6 @@
     "address": "Shipping Address",
     "return": "Return Order",
     "gift-card-code": "Gift Card Code",
-    "return-ineligible": "This order is not eligible for return (must be within 30 days of purchase)",
     "your-orders": "Your Orders",
     "order": "Order #",
     "total": "Total: $",
@@ -218,6 +218,7 @@
     "selector": "Category"
   },
   "product": {
+    "add": "Add to cart",
     "name": "Name",
     "description": "Description",
     "price": "Price",

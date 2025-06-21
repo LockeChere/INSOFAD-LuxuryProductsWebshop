@@ -16,6 +16,7 @@
     "logout": "Uitloggen"
   },
   "auth": {
+    "login": "Inloggen",
     "logout": "Uitloggen",
     "register": "Registreren",
     "password": "Wachtwoord",
@@ -196,6 +197,7 @@
   "approve-error": "Retour goedkeuren mislukt",
   "reject-error": "Retour afwijzen mislukt",
   "product": {
+    "add": "Toevoegen aan winkelwagen",
     "name": "Naam",
     "description": "Beschrijving",
     "price": "Prijs",
