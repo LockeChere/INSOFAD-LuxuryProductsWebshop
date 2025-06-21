@@ -23,7 +23,7 @@ import {TranslateService} from '@ngx-translate/core';
   styleUrls: ['./user.component.scss']
 })
 export class UserComponent implements OnInit {
-  @Input({required: true}) user!: CustomUser;
+  user: CustomUser | null = null;
   error: string | null = null;
 
   private userService = inject(UserService);
@@ -67,7 +67,7 @@ export class UserComponent implements OnInit {
    */
   protected loadOrdersByUserId(): void {
     const userId = this.userService.getUserId();
-    
+
     if (!userId) {
       console.log('No user ID found');
       return;
@@ -104,11 +104,11 @@ export class UserComponent implements OnInit {
     if (!order.orderDate) {
       return false;
     }
-    
+
     const orderDate = new Date(order.orderDate);
     const now = new Date();
     const thirtyDaysAgo = new Date(now.getTime() - (30 * 24 * 60 * 60 * 1000));
-    
+
     return orderDate > thirtyDaysAgo;
   }
 

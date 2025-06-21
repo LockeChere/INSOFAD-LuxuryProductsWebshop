@@ -32,6 +32,52 @@
     "manage-product-variants": "Productvarianten Beheren",
     "manage-giftcards": "Cadeaubonnen Beheren",
     "manage-promocodes": "Promotiecodes Beheren",
+    "giftcard": {
+      "back": "Terug naar admin overzicht",
+      "loading": "Laden...",
+      "tabs": {
+        "purchased": "Gekochte Cadeaubonnen",
+        "products": "Cadeaubon Producten"
+      },
+      "purchased": {
+        "title": "Gekochte Cadeaubonnen",
+        "id": "ID",
+        "code": "Code",
+        "value": "Waarde",
+        "used": "Gebruikt",
+        "category": "Categorie",
+        "actions": "Acties",
+        "edit": "Bewerken",
+        "delete": "Verwijderen",
+        "save": "Opslaan",
+        "cancel": "Annuleren",
+        "yes": "Ja",
+        "no": "Nee",
+        "no-category": "Geen Categorie",
+        "empty": "Geen gekochte cadeaubonnen gevonden."
+      },
+      "products": {
+        "title": "Cadeaubon Producten",
+        "create-title": "Nieuw Cadeaubon Product Aanmaken",
+        "value-label": "Waarde (€):",
+        "category-label": "Categorie:",
+        "image-url-label": "Afbeelding URL:",
+        "stock-label": "Voorraad:",
+        "create-button": "Cadeaubon Product Aanmaken",
+        "id": "ID",
+        "name": "Naam",
+        "price": "Prijs",
+        "stock": "Voorraad",
+        "category": "Categorie",
+        "actions": "Acties",
+        "edit": "Bewerken",
+        "delete": "Verwijderen",
+        "save": "Opslaan",
+        "cancel": "Annuleren",
+        "no-category": "Geen Categorie",
+        "empty": "Geen cadeaubon producten gevonden."
+      }
+    },
     "add-product": "Nieuw Product Toevoegen",
     "existing-products": "Bestaande Producten",
     "product": {
@@ -79,7 +125,17 @@
     "items": "Bestelde Items",
     "address": "Verzendadres",
     "return": "Bestelling Retourneren",
+    "gift-card-code": "Cadeaubon Code",
     "return-ineligible": "Deze bestelling komt niet in aanmerking voor retour (moet binnen 30 dagen na aankoop zijn)",
+    "your-orders": "Uw Bestellingen",
+    "order": "Bestelling #",
+    "total": "Totaal: €",
+    "return-status": {
+      "pending": "In Behandeling",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen",
+      "completed": "Voltooid"
+    },
     "return-form": {
       "title": "Retour Aanvragen",
       "reason-placeholder": "Selecteer een reden",
@@ -168,11 +224,20 @@
     "armbanden": "Armbanden",
     "tassen": "Tassen",
     "brillen": "Brillen",
-    "cadeaubonnen": "Cadeaubonnen"
+    "cadeaubonnen": "Cadeaubonnen",
+    "selector": "Categorie"
   },
   "cart": {
     "title": "Winkelwagen",
     "noCart": "Je winkelwagen is leeg.",
-    "warning": "Je moet ingelogd zijn om een bestelling te plaatsen."
+    "warning": "Je moet ingelogd zijn om een bestelling te plaatsen.",
+    "enterGiftCard": "Code invoeren",
+    "applyGiftCard": "Toepassen",
+    "empty": "Leeghalen",
+    "checkout": "Afrekenen",
+    "removeGiftCard": "Code Verwijderen",
+    "giftCard": "Cadeaubon",
+    "del": "Verwijderen",
+    "amount": "Aantal"
   }
 } 

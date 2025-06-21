@@ -7,6 +7,7 @@ import { GiftCardService } from '../../services/gift-card.service';
 import { CategoryService } from '../../services/category.service';
 import { GiftCard } from '../../models/GiftCard';
 import { Category } from '../../models/Category';
+import { Product } from '../../models/Product';
 
 @Component({
   selector: 'app-giftcard-admin',
@@ -16,17 +17,46 @@ import { Category } from '../../models/Category';
   styleUrls: ['./giftcard-admin.component.scss']
 })
 export class GiftcardAdminComponent implements OnInit {
-  giftCards: GiftCard[] = [];
+  // Tab management
+  activeTab: 'purchased' | 'products' = 'purchased';
+
+  // Purchased gift cards (GiftCard entities)
+  purchasedGiftCards: GiftCard[] = [];
+  editingPurchasedGiftCard: GiftCard | null = null;
+  newPurchasedGiftCard: { value: number, categoryId: number | null } = { value: 0, categoryId: null };
+  purchasedGiftCardEditForm: { value: number, used: boolean, categoryId: number | null } = { 
+    value: 0, 
+    used: false, 
+    categoryId: null 
+  };
+
+  // Gift card products (Product entities)
+  giftCardProducts: Product[] = [];
+  editingGiftCardProduct: Product | null = null;
+  newGiftCardProduct: { 
+    value: number, 
+    categoryId: number | null,
+    imageUrl?: string,
+    stock?: number
+  } = { 
+    value: 0, 
+    categoryId: null,
+    imageUrl: 'https://cdn-icons-png.flaticon.com/512/679/679720.png',
+    stock: 100
+  };
+  giftCardProductEditForm: { 
+    name?: string, 
+    description?: string, 
+    price?: number, 
+    imageUrl?: string, 
+    stock?: number, 
+    categoryId?: number | null 
+  } = {};
+
+  // Shared
   categories: Category[] = [];
   loading = false;
   error = '';
-
-  // For creating a new gift card
-  newGiftCard: { value: number, categoryId: number | null } = { value: 0, categoryId: null };
-
-  // For editing a gift card
-  editingGiftCard: GiftCard | null = null;
-  editForm: { value: number, used: boolean, categoryId: number | null } = { value: 0, used: false, categoryId: null };
 
   constructor(
     private router: Router,
@@ -35,25 +65,18 @@ export class GiftcardAdminComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.loadGiftCards();
     this.loadCategories();
+    this.loadPurchasedGiftCards();
+    this.loadGiftCardProducts();
   }
 
-  loadGiftCards(): void {
-    this.loading = true;
-    this.giftCardService.getAllForAdmin().subscribe({
-      next: (data) => {
-        this.giftCards = data;
-        this.loading = false;
-      },
-      error: (err) => {
-        this.error = 'Failed to load gift cards';
-        this.loading = false;
-        console.error(err);
-      }
-    });
+  // Tab management
+  setActiveTab(tab: 'purchased' | 'products'): void {
+    this.activeTab = tab;
+    this.cancelEditing();
   }
 
+  // Shared methods
   loadCategories(): void {
     this.categoryService.loadCategories().subscribe({
       next: (data) => {
@@ -66,75 +89,193 @@ export class GiftcardAdminComponent implements OnInit {
     });
   }
 
-  createGiftCard(): void {
-    if (this.newGiftCard.value <= 0) {
-      this.error = 'Gift card value must be greater than 0';
-      return;
-    }
+  cancelEditing(): void {
+    this.editingPurchasedGiftCard = null;
+    this.editingGiftCardProduct = null;
+  }
 
+  // Purchased gift cards methods
+  loadPurchasedGiftCards(): void {
     this.loading = true;
-    this.giftCardService.create(this.newGiftCard).subscribe({
+    this.giftCardService.getAllPurchasedGiftCards().subscribe({
       next: (data) => {
-        this.giftCards.push(data);
-        this.newGiftCard = { value: 0, categoryId: null };
+        this.purchasedGiftCards = data;
         this.loading = false;
-        this.error = '';
       },
       error: (err) => {
-        this.error = 'Failed to create gift card';
+        this.error = 'Failed to load purchased gift cards';
         this.loading = false;
         console.error(err);
       }
     });
   }
 
-  startEditing(giftCard: GiftCard): void {
-    this.editingGiftCard = { ...giftCard };
-    this.editForm = {
+  createPurchasedGiftCard(): void {
+    if (this.newPurchasedGiftCard.value <= 0) {
+      this.error = 'Gift card value must be greater than 0';
+      return;
+    }
+
+    this.loading = true;
+    this.giftCardService.createPurchasedGiftCard(this.newPurchasedGiftCard).subscribe({
+      next: (data) => {
+        this.purchasedGiftCards.push(data);
+        this.newPurchasedGiftCard = { value: 0, categoryId: null };
+        this.loading = false;
+        this.error = '';
+      },
+      error: (err) => {
+        this.error = 'Failed to create purchased gift card';
+        this.loading = false;
+        console.error(err);
+      }
+    });
+  }
+
+  startEditingPurchasedGiftCard(giftCard: GiftCard): void {
+    this.editingPurchasedGiftCard = { ...giftCard };
+    this.purchasedGiftCardEditForm = {
       value: giftCard.value,
       used: giftCard.used,
       categoryId: giftCard.category?.id || null
     };
   }
 
-  cancelEditing(): void {
-    this.editingGiftCard = null;
-  }
-
-  saveGiftCard(): void {
-    if (!this.editingGiftCard) return;
+  savePurchasedGiftCard(): void {
+    if (!this.editingPurchasedGiftCard) return;
 
     this.loading = true;
-    this.giftCardService.update(this.editingGiftCard.id!, this.editForm).subscribe({
+    this.giftCardService.updatePurchasedGiftCard(
+      this.editingPurchasedGiftCard.id!, 
+      this.purchasedGiftCardEditForm
+    ).subscribe({
       next: (data) => {
-        const index = this.giftCards.findIndex(g => g.id === data.id);
+        const index = this.purchasedGiftCards.findIndex(g => g.id === data.id);
         if (index !== -1) {
-          this.giftCards[index] = data;
+          this.purchasedGiftCards[index] = data;
         }
-        this.editingGiftCard = null;
+        this.editingPurchasedGiftCard = null;
         this.loading = false;
         this.error = '';
       },
       error: (err) => {
-        this.error = 'Failed to update gift card';
+        this.error = 'Failed to update purchased gift card';
         this.loading = false;
         console.error(err);
       }
     });
   }
 
-  deleteGiftCard(id: number): void {
-    if (!confirm('Are you sure you want to delete this gift card?')) return;
+  deletePurchasedGiftCard(id: number): void {
+    if (!confirm('Are you sure you want to delete this purchased gift card?')) return;
 
     this.loading = true;
-    this.giftCardService.delete(id).subscribe({
+    this.giftCardService.deletePurchasedGiftCard(id).subscribe({
       next: () => {
-        this.giftCards = this.giftCards.filter(g => g.id !== id);
+        this.purchasedGiftCards = this.purchasedGiftCards.filter(g => g.id !== id);
         this.loading = false;
         this.error = '';
       },
       error: (err) => {
-        this.error = 'Failed to delete gift card';
+        this.error = 'Failed to delete purchased gift card';
+        this.loading = false;
+        console.error(err);
+      }
+    });
+  }
+
+  // Gift card products methods
+  loadGiftCardProducts(): void {
+    this.loading = true;
+    this.giftCardService.getAllGiftCardProducts().subscribe({
+      next: (data) => {
+        this.giftCardProducts = data;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = 'Failed to load gift card products';
+        this.loading = false;
+        console.error(err);
+      }
+    });
+  }
+
+  createGiftCardProduct(): void {
+    if (this.newGiftCardProduct.value <= 0) {
+      this.error = 'Gift card product value must be greater than 0';
+      return;
+    }
+
+    this.loading = true;
+    this.giftCardService.createGiftCardProduct(this.newGiftCardProduct).subscribe({
+      next: (data) => {
+        this.giftCardProducts.push(data);
+        this.newGiftCardProduct = { 
+          value: 0, 
+          categoryId: null,
+          imageUrl: 'https://cdn-icons-png.flaticon.com/512/679/679720.png',
+          stock: 100
+        };
+        this.loading = false;
+        this.error = '';
+      },
+      error: (err) => {
+        this.error = 'Failed to create gift card product';
+        this.loading = false;
+        console.error(err);
+      }
+    });
+  }
+
+  startEditingGiftCardProduct(product: Product): void {
+    this.editingGiftCardProduct = { ...product };
+    this.giftCardProductEditForm = {
+      name: product.name,
+      description: product.description,
+      price: product.price,
+      imageUrl: product.imageUrl,
+      stock: product.stock,
+      categoryId: product.category?.id || null
+    };
+  }
+
+  saveGiftCardProduct(): void {
+    if (!this.editingGiftCardProduct) return;
+
+    this.loading = true;
+    this.giftCardService.updateGiftCardProduct(
+      this.editingGiftCardProduct.id, 
+      this.giftCardProductEditForm
+    ).subscribe({
+      next: (data) => {
+        const index = this.giftCardProducts.findIndex(p => p.id === data.id);
+        if (index !== -1) {
+          this.giftCardProducts[index] = data;
+        }
+        this.editingGiftCardProduct = null;
+        this.loading = false;
+        this.error = '';
+      },
+      error: (err) => {
+        this.error = 'Failed to update gift card product';
+        this.loading = false;
+        console.error(err);
+      }
+    });
+  }
+
+  deleteGiftCardProduct(id: number): void {
+    if (!confirm('Are you sure you want to delete this gift card product?')) return;
+
+    this.loading = true;
+    this.giftCardService.deleteGiftCardProduct(id).subscribe({
+      next: () => {
+        this.giftCardProducts = this.giftCardProducts.filter(p => p.id !== id);
+        this.loading = false;
+        this.error = '';
+      },
+      error: (err) => {
+        this.error = 'Failed to delete gift card product';
         this.loading = false;
         console.error(err);
       }

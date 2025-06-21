@@ -7,7 +7,7 @@
     <h1 class="product-title">{{ product.name }}</h1>
     <p class="product-description">{{ product.description }}</p>
     <p class="product-price">
-      {{ 'product.price' | translate }}{{ totalPrice }}
+      {{ 'product.price' | translate }}: {{ totalPrice }}
     </p>
     <p class="product-stock" [ngClass]="{'low-stock': product.stock <= 5, 'out-of-stock': product.stock === 0}">
       {{ stockStatus }}

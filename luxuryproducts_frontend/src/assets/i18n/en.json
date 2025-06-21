@@ -28,6 +28,52 @@
     "manage-product-variants": "Manage Product Variants",
     "manage-giftcards": "Manage Giftcards",
     "manage-promocodes": "Manage Promocodes",
+    "giftcard": {
+      "back": "Back to admin overview",
+      "loading": "Loading...",
+      "tabs": {
+        "purchased": "Purchased Gift Cards",
+        "products": "Gift Card Products"
+      },
+      "purchased": {
+        "title": "Purchased Gift Cards",
+        "id": "ID",
+        "code": "Code",
+        "value": "Value",
+        "used": "Used",
+        "category": "Category",
+        "actions": "Actions",
+        "edit": "Edit",
+        "delete": "Delete",
+        "save": "Save",
+        "cancel": "Cancel",
+        "yes": "Yes",
+        "no": "No",
+        "no-category": "No Category",
+        "empty": "No purchased gift cards found."
+      },
+      "products": {
+        "title": "Gift Card Products",
+        "create-title": "Create New Gift Card Product",
+        "value-label": "Value (€):",
+        "category-label": "Category:",
+        "image-url-label": "Image URL:",
+        "stock-label": "Stock:",
+        "create-button": "Create Gift Card Product",
+        "id": "ID",
+        "name": "Name",
+        "price": "Price",
+        "stock": "Stock",
+        "category": "Category",
+        "actions": "Actions",
+        "edit": "Edit",
+        "delete": "Delete",
+        "save": "Save",
+        "cancel": "Cancel",
+        "no-category": "No Category",
+        "empty": "No gift card products found."
+      }
+    },
     "user": {
       "id": "User ID",
       "email": "Email",
@@ -62,7 +108,17 @@
     "items": "Ordered Items",
     "address": "Shipping Address",
     "return": "Return Order",
+    "gift-card-code": "Gift Card Code",
     "return-ineligible": "This order is not eligible for return (must be within 30 days of purchase)",
+    "your-orders": "Your Orders",
+    "order": "Order #",
+    "total": "Total: $",
+    "return-status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "completed": "Completed"
+    },
     "return-form": {
       "title": "Request Return",
       "reason-placeholder": "Select a reason",
@@ -131,7 +187,15 @@
   "cart": {
     "title": "Shopping Cart",
     "noCart": "Your cart is empty.",
-    "warning": "You must be logged in to place an order."
+    "warning": "You must be logged in to place an order.",
+    "enterGiftCard": "Enter Code",
+    "applyGiftCard": "Apply",
+    "empty": "Empty",
+    "checkout": "Checkout",
+    "removeGiftCard": "Remove Code",
+    "giftCard": "Gift card",
+    "del": "Delete",
+    "amount": "Amount"
   },
   "homepage": {
     "welcome": "Welcome to our webshop!",
@@ -150,7 +214,8 @@
     "armbanden": "Bracelets",
     "tassen": "Bags",
     "brillen": "Glasses",
-    "cadeaubonnen": "Giftcards"
+    "cadeaubonnen": "Giftcards",
+    "selector": "Category"
   },
   "product": {
     "name": "Name",

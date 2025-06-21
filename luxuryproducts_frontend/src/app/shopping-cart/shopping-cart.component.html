@@ -9,7 +9,7 @@
           <div class="cart-details">
             <p>{{ item.product.name }}</p>
             <p>{{ '€' + item.product.price.toFixed(2) }}</p>
-            <p>{{ 'cart.amount' | translate }}{{ item.quantity }}</p>
+            <p>{{ 'cart.amount' | translate }}: {{ item.quantity }}</p>
           </div>
           <div class="cart-actions">
             <button class="cart-btn remove" (click)="removeProduct(item.product.id)">{{ 'cart.del' | translate }}</button>
