@@ -31,21 +31,31 @@ public class UserService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        System.out.println("UserService: Loading user by username: " + email);
+        
         Optional<CustomUser> userOpt = userRepository.findByEmail(email);
         if (userOpt.isEmpty()) {
+            System.out.println("UserService: User not found for email: " + email);
             throw new UsernameNotFoundException("Gebruiker niet gevonden met e-mail: " + email);
         }
 
         CustomUser customUser = userOpt.get();
+        System.out.println("UserService: Found user - ID: " + customUser.getId() + ", Email: " + customUser.getEmail() + ", Role: " + customUser.getRole());
+        
         List<GrantedAuthority> authorities = Collections.singletonList(
                 new SimpleGrantedAuthority(customUser.getRole())
         );
+        
+        System.out.println("UserService: Created authorities: " + authorities);
 
-        return new User(
+        User userDetails = new User(
                 customUser.getEmail(),
                 customUser.getPassword(),
                 authorities
         );
+        
+        System.out.println("UserService: Created UserDetails with authorities: " + userDetails.getAuthorities());
+        return userDetails;
     }
 
     public CustomUser getAuthenticatedUser() {

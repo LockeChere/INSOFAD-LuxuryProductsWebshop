@@ -31,11 +31,7 @@ export class UserService {
   }
 
   public getUserById(id: string | number): Observable<CustomUser> {
-    const token = this.getToken();
-
-    return this.httpClient.get<CustomUser>(`${this.apiUrl}/users/${id}`, {
-      headers: new HttpHeaders().set('Authorization', `Bearer ${token}`)
-    }).pipe(
+    return this.httpClient.get<CustomUser>(`${this.apiUrl}/users/${id}`).pipe(
       tap(user => {
         if (user.role) {
           this.setRole(user.role);
@@ -223,10 +219,7 @@ export class UserService {
     // Use the admin endpoint
     const url = `${this.apiUrl}/admin/users`;
 
-    return this.httpClient.get<User[]>(url, {
-      headers: new HttpHeaders().set('Authorization', `Bearer ${token}`),
-      withCredentials: true
-    }).pipe(
+    return this.httpClient.get<User[]>(url).pipe(
       tap(users => {
       }),
       catchError(error => {
@@ -245,21 +238,14 @@ export class UserService {
   }
 
   updateUserRole(userId: number, role: string): Observable<User> {
-    const token = this.getToken();
-    return this.httpClient.patch<User>(`${this.apiUrl}/users/${userId}/role`,
-      {role},
-      { headers: new HttpHeaders().set('Authorization', `Bearer ${token}`) }
-    );
+    return this.httpClient.patch<User>(`${this.apiUrl}/admin/users/${userId}/role`, {role});
   }
 
   deleteUser(userId: number): Observable<void> {
-    const token = this.getToken();
-    return this.httpClient.delete<void>(`${this.apiUrl}/users/${userId}`, {
-      headers: new HttpHeaders().set('Authorization', `Bearer ${token}`)
-    });
+    return this.httpClient.delete<void>(`${this.apiUrl}/admin/users/${userId}`);
   }
 
   public getRole(): string | null {
-    return localStorage.getItem('role');
+    return localStorage.getItem(this.roleKey);
   }
 }

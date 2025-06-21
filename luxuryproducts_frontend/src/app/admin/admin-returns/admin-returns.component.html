@@ -1,8 +1,8 @@
 <div class="admin-tabs">
-  <button [class.active]="activeTab === 'returns'" (click)="setActiveTab('returns')">Retouren</button>
-  <button [class.active]="activeTab === 'products'" (click)="setActiveTab('products')">Producten</button>
-  <button [class.active]="activeTab === 'orders'" (click)="setActiveTab('orders')">Bestellingen</button>
-  <button [class.active]="activeTab === 'users'" (click)="setActiveTab('users')">Gebruikers</button>
+  <button [class.active]="activeTab === 'returns'" (click)="setActiveTab('returns')">{{ 'admin.tabs.returns' | translate }}</button>
+  <button [class.active]="activeTab === 'products'" (click)="setActiveTab('products')">{{ 'admin.tabs.products' | translate }}</button>
+  <button [class.active]="activeTab === 'orders'" (click)="setActiveTab('orders')">{{ 'admin.tabs.orders' | translate }}</button>
+  <button [class.active]="activeTab === 'users'" (click)="setActiveTab('users')">{{ 'admin.tabs.users' | translate }}</button>
 </div>
 
 <div *ngIf="activeTab === 'returns'">

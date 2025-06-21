@@ -1,16 +1,24 @@
-import {Injectable, signal, effect} from '@angular/core';
+import {Injectable, signal, effect, inject} from '@angular/core';
 import {Product} from '../models/Product';
 import {CartItem} from '../models/CartItem';
+import { GiftCard } from '../models/GiftCard';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ShoppingCartService {
-  private userId: string | null = null;
+  private httpClient = inject(HttpClient);
+    private userId: string | null = null;
 
   private cart = signal<CartItem[]>([]);
 
-  constructor() {
+  private apiUrl = `${environment.baseApiUrl}/giftcards`;
+  private appliedGiftCard = signal<GiftCard | null>(null);
+
+
+  constructor(private http: HttpClient) {
     const savedUserId = localStorage.getItem('loggedInUserId');
     if (savedUserId) {
       this.setUser(savedUserId);
@@ -23,6 +31,29 @@ export class ShoppingCartService {
     });
   }
 
+  public getAppliedGiftCard() {
+    return this.appliedGiftCard;
+  }
+
+   public async applyGiftCard(code: string): Promise<boolean> {
+    try {
+      const response = await this.http.post<GiftCard>(`${this.apiUrl}/redeem`, { code }).toPromise();
+      if (response) {
+        this.appliedGiftCard.set(response);
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Error applying gift card:', error);
+      return false;
+    }
+  }
+
+  public removeGiftCard(): void {
+    this.appliedGiftCard.set(null);
+  }
+
+
   public setUser(userId: string): void {
     this.userId = userId;
     localStorage.setItem('loggedInUserId', userId);
@@ -33,44 +64,13 @@ export class ShoppingCartService {
     return this.cart;
   }
 
-  private areOptionsEqual(
-    a?: { [variantId: number]: any },
-    b?: { [variantId: number]: any }
-  ): boolean {
-    if (!a || !b) return false;
-
-    const aKeys = Object.keys(a);
-    const bKeys = Object.keys(b);
-
-    if (aKeys.length !== bKeys.length) return false;
-
-    return aKeys.every(key => {
-      const variantId = +key;
-
-      const optionA = a[variantId];
-      const optionB = b[variantId];
-
-      return optionB && optionA.name === optionB.name && optionA.price === optionB.price;
-    });
-  }
-
-public addToCart(product: Product): void {
-    const selectedOptions = product.selectedOptions ?? {};
-
-    const existingItem = this.cart().find(item =>
-      item.product.id === product.id &&
-      this.areOptionsEqual(item.product.selectedOptions, selectedOptions)
-    );
+  public addToCart(product: Product): void {
+    const existingItem = this.cart().find(item => item.product.id === product.id);
 
     if (existingItem) {
       existingItem.quantity += 1;
     } else {
-      const productWithOptions = {
-        ...product,
-        selectedOptions: { ...selectedOptions }
-      };
-
-      this.cart.set([...this.cart(), { product: productWithOptions, quantity: 1 }]);
+      this.cart.set([...this.cart(), { product, quantity: 1 }]);
     }
 
     this.saveCartToLocalStorage();
@@ -102,8 +102,24 @@ public addToCart(product: Product): void {
   }
 
   public clearCart(): void {
+
+    const currentGiftCard = this.appliedGiftCard();
+    if (currentGiftCard) {
+      this.httpClient.post(`${environment.baseApiUrl}/giftcards/unreserve`, { code: currentGiftCard.code })
+        .subscribe({
+          next: () => {
+            this.removeGiftCard();
+          },
+          error: (error) => {
+            console.error('Error unreserving gift card:', error);
+          }
+        });
+    }
     this.cart.set([]);
     this.saveCartToLocalStorage();
+    this.appliedGiftCard.set(null);
+    this.removeGiftCard();
+    
   }
 
   private saveCartToLocalStorage(): void {
@@ -125,4 +141,24 @@ public addToCart(product: Product): void {
   private getCartKey(): string {
     return `shoppingCart_${this.userId}`;
   }
+
+
+
+
+
+// shopping-cart.service.ts
+public getTotalPrice(): number {
+  return this.cart().reduce((total, item) => 
+    total + (item.product.price * item.quantity), 0);
+}
+
+public getFinalPrice(): number {
+  const total = this.getTotalPrice();
+  const giftCardValue = this.appliedGiftCard()?.value ?? 0;
+
+  const finalPrice = total - giftCardValue;
+
+  return finalPrice > 0 ? finalPrice : 0;
+}
+
 }

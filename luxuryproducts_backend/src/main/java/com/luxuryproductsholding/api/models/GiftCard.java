@@ -1,6 +1,5 @@
 package com.luxuryproductsholding.api.models;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -18,7 +17,6 @@ public class GiftCard {
     private String code;
 
     @ManyToOne(cascade = CascadeType.MERGE)
-    @JsonBackReference
     private Category category;
 
     public Long getId() {

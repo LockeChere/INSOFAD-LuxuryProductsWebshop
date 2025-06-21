@@ -1,37 +1,158 @@
 {
+  "user": {
+    "info": "Jouw account"
+  },
+  "cart": {
+    "title": "Winkelwagen",
+    "amount": "Aantal: ",
+    "total": "Totaal: €",
+    "del": "Verwijderen",
+    "empty": "Winkelwagen legen",
+    "checkout": "Afrekenen",
+    "noCart": "Je winkelwagen is leeg.",
+    "warning": "Zorg ervoor dat je een account aanmaakt om je winkelwagen op te slaan.",
+    "giftCard": "Cadeaukaart",
+    "enterGiftCard": "Voer code in",
+    "applyGiftCard": "Toepassen",
+    "giftCardApplied": "Cadeaukaart toegepast",
+    "removeGiftCard": "Verwijder code"
+  },
+  "product": {
+    "buy": "Kopen",
+    "price": "Prijs: €",
+    "add": "Toevoegen aan winkelwagen",
+    "loading": "Product wordt geladen...",
+    "stock": "Voorraad: ",
+    "out-of-stock": "Product niet op voorraad",
+    "low-stock": "Laag op voorraad",
+    "in-stock": "Op voorraad",
+    "unavailable": "Niet beschikbaar"
+  },
+  "orders": {
+    "title": "Plaats je bestelling",
+    "address": "Verzendadres:",
+    "place": "Plaats bestelling",
+    "view": "Bekijk mijn bestellingen",
+    "your-orders": "Jouw bestellingen",
+    "order": "Bestelling #",
+    "total": "Totaal: €",
+    "no-user": "Je bent niet ingelogd",
+    "login": "Inloggen",
+    "register": "Registreren",
+    "return": "Bestelling Retourneren",
+    "return-form": {
+      "title": "Retourformulier",
+      "reason-placeholder": "Selecteer een retourreden",
+      "additional-info": "Extra informatie voor retour",
+      "additional-info-placeholder": "Voer hier eventuele extra informatie in over uw retour",
+      "photo-upload": "Upload foto van schade",
+      "photo-help": "Upload een duidelijke foto van de schade of het defect. Maximaal 5MB. Toegestane formaten: JPG, PNG, GIF",
+      "submit": "Retour aanvragen",
+      "errors": {
+        "not-an-image": "Selecteer een afbeeldingsbestand",
+        "file-too-large": "Bestandsgrootte mag niet groter zijn dan 5MB",
+        "submission-failed": "Retour aanvraag kon niet worden ingediend",
+        "not-authorized": "U bent niet gemachtigd om deze bestelling te retourneren",
+        "order-not-found": "Bestelling niet gevonden",
+        "session-expired": "Uw sessie is verlopen. Log opnieuw in",
+        "not-eligible": "Deze bestelling komt niet in aanmerking voor retour (moet binnen 30 dagen na aankoop zijn)",
+        "invalid-request": "Ongeldige retour aanvraag. Controleer uw invoer",
+        "reason-required": "Geef een reden op voor de retour",
+        "reason-too-short": "Retourreden moet minimaal 10 tekens lang zijn"
+      },
+      "reasons": {
+        "wrong_size": "Verkeerde maat",
+        "damaged_or_defective": "Product beschadigd of defect",
+        "not_satisfied": "Ik vind het product niet leuk",
+        "differs_from_description": "Product wijkt af van omschrijving",
+        "wrong_delivery": "Verkeerde levering",
+        "wrong_color": "Verkeerde kleur",
+        "damaged_packaging": "Beschadigde verpakking",
+        "not_home_pickup": "Niet thuis tijdens afhalen"
+      }
+    },
+    "return-error": "Retourreden is verplicht",
+    "return-success": "Retourverzoek succesvol ingediend",
+    "return-status": {
+      "pending": "Retour in behandeling",
+      "approved": "Retour goedgekeurd",
+      "rejected": "Retour afgewezen",
+      "completed": "Retour voltooid"
+    }
+  },
+  "homepage": {
+    "welcome": "Welkom bij Luxury Products",
+    "welcome-p": "Uw bestemming voor voortreffelijke en hoogwaardige luxeartikelen.",
+    "collection": "Ontdek Onze Collectie",
+    "games": "Exclusieve Collecties",
+    "games-p": "Ontdek onze zorgvuldig samengestelde selecties van wereldberoemde ontwerpers.",
+    "consoles": "Tijdloze Elegantie",
+    "consoles-p": "Ervaar het toppunt van vakmanschap en verfijnd design.",
+    "accessories": "Premium Kwaliteit",
+    "accessories-p": "Geniet van producten gemaakt van de beste materialen en met nauwgezette aandacht voor detail."
+  },
   "header": {
     "homepage": "Home",
     "products": "Producten",
     "cart": "Winkelwagen",
     "reg": "Registreren",
+    "admin": "Admin Paneel",
     "user": "Mijn Account",
-    "admin": "Admin Panel",
-    "Send": "Verstuur",
-    "Cancel": "Annuleer",
-    "Reason of return": "Reden van retourneren",
     "logout": "Uitloggen",
+    "login": "Inloggen",
+    "send": "Versturen",
+    "cancel": "Annuleren",
+    "reason-of-return": "Reden van retourneren",
     "close": "Sluiten"
   },
-  "buttons": {
-    "logout": "Uitloggen"
+  "footer": {
+    "copyright": "© 2025 Luxury Products"
+  },
+  "category": {
+    "selector": "Selecteer categorie: ",
+    "all": "Alle",
+    "watches": "Horloges",
+    "wristbands": "Armbanden",
+    "bags": "Tassen",
+    "glasses": "Brillen"
   },
   "auth": {
-    "logout": "Uitloggen",
     "register": "Registreren",
+    "span-message-email": "Ongeldige e-mail opgegeven",
+    "span-message-password": "Wachtwoord niet veilig genoeg",
+    "register-button": "Registreren",
     "password": "Wachtwoord",
-    "password_confirm": "Bevestig wachtwoord",
-    "hasAccount": "Heb je al een account?",
-    "login-link": "Log hier in"
+    "password_confirm": "Wachtwoord bevestigen",
+    "verification": "Verificatiecode",
+    "new-admin": "Registreer een nieuwe admin",
+    "hasAccount": "Heb je al een account? ",
+    "login-link": "Hier inloggen",
+    "noAccount": "Nog geen account? ",
+    "register-link": "Hier registreren",
+    "login": "Inloggen"
+  },
+  "blog": {
+    "header": "Van taal wisselen",
+    "text": "Dit is een kleine begin test om te zien hoe ik de taal kan veranderen met twee knoppen. :)"
+  },
+  "switch-language": {
+    "switchToNL": "Taal instellen op Nederlands",
+    "switchToEN": "Taal instellen op Engels",
+    "switchToDE": "Taal instellen op Duits"
+  },
+  "language-settings": {
+    "constructor": {
+      "private translate": "TranslateService",
+      "defaultLang": "en",
+      "useLang": "en"
+    }
   },
   "admin": {
-    "dashboard": "Beheer Dashboard",
-    "manage-products": "Producten Beheren",
-    "manage-orders": "Bestellingen Beheren",
-    "manage-returns": "Retouren Beheren",
-    "manage-users": "Gebruikers Beheren",
-    "manage-product-variants": "Productvarianten Beheren",
-    "manage-giftcards": "Cadeaubonnen Beheren",
-    "manage-promocodes": "Promotiecodes Beheren",
+    "dashboard": "Admin Dashboard",
+    "manage-products": "Beheer Producten",
+    "manage-orders": "Beheer Bestellingen",
+    "manage-users": "Beheer Gebruikers",
+    "manage-returns": "Retouren beheren",
     "add-product": "Nieuw Product Toevoegen",
     "existing-products": "Bestaande Producten",
     "product": {
@@ -41,138 +162,85 @@
       "stock": "Voorraad",
       "category": "Categorie",
       "actions": "Acties",
-      "add": "Toevoegen",
       "edit": "Bewerken",
-      "delete": "Verwijderen"
-    },
-    "user": {
-      "id": "Gebruiker ID",
-      "email": "E-mail",
-      "role": "Rol",
-      "actions": "Acties",
-      "view-details": "Details Bekijken",
-      "delete": "Gebruiker Verwijderen",
-      "roles": {
-        "user": "Gebruiker",
-        "admin": "Beheerder"
-      }
+      "delete": "Verwijderen",
+      "add": "Product Toevoegen"
     },
     "order": {
       "id": "Bestelling ID",
-      "user": "Gebruiker",
-      "date": "Besteldatum",
+      "user-id": "Gebruiker ID",
+      "date": "Datum",
       "status": "Status",
       "total": "Totaal",
       "actions": "Acties",
       "view-details": "Details Bekijken",
-      "cancel": "Bestelling Annuleren",
+      "cancel": "Annuleren",
       "statuses": {
-        "pending": "In Afwachting",
-        "processing": "In Verwerking",
+        "pending": "In behandeling",
+        "processing": "Wordt verwerkt",
         "shipped": "Verzonden",
         "delivered": "Geleverd",
         "cancelled": "Geannuleerd"
       }
-    }
-  },
-  "orders": {
-    "items": "Bestelde Items",
-    "address": "Verzendadres",
-    "return": "Bestelling Retourneren",
-    "return-ineligible": "Deze bestelling komt niet in aanmerking voor retour (moet binnen 30 dagen na aankoop zijn)",
-    "return-form": {
-      "title": "Retour Aanvragen",
-      "reason-placeholder": "Selecteer een reden",
-      "reasons": {
-        "wrong_size": "Verkeerde maat",
-        "damaged_or_defective": "Beschadigd of defect",
-        "not_satisfied": "Niet tevreden",
-        "differs_from_description": "Verschilt van beschrijving",
-        "wrong_delivery": "Verkeerde levering",
-        "wrong_color": "Verkeerde kleur",
-        "damaged_packaging": "Beschadigde verpakking",
-        "not_home_pickup": "Geen thuisophaal mogelijk"
-      },
-      "additional-info": "Extra informatie",
-      "additional-info-placeholder": "Voeg hier extra informatie toe over uw retour...",
-      "photo-upload": "Upload foto van schade",
-      "photo-help": "Upload een duidelijke foto van de schade of het defect. Maximaal 5MB. Toegestane formaten: JPG, PNG, GIF",
-      "submit": "Retour Aanvragen",
-      "cancel": "Annuleren",
-      "errors": {
-        "not-an-image": "Selecteer een afbeeldingsbestand",
-        "file-too-large": "Bestandsgrootte mag niet groter zijn dan 5MB",
-        "submission-failed": "Retour aanvraag kon niet worden ingediend"
-      },
-      "success": "Retour aanvraag succesvol ingediend"
     },
-    "return-error": "Selecteer een reden voor je retour",
-    "return-success": "Retour aanvraag succesvol ingediend",
-    "return-failed": "Retour aanvraag mislukt",
-    "cancel-return": "Retour annuleren",
-    "return-cancelled": "Retour aanvraag succesvol geannuleerd",
-    "return-cancel-error": "Er is een fout opgetreden bij het annuleren van de retour",
-    "session-expired": "Uw sessie is verlopen. Log opnieuw in.",
-    "no-permission": "U heeft geen toestemming om deze actie uit te voeren"
-  },
-  "manage-returns": "Retourzaken Beheren",
-  "id": "ID",
-  "user": {
-    "info": "Mijn account"
-  },
-  "date": "Datum",
-  "status": "Status",
-  "total": "Totaal",
-  "actions": "Acties",
-  "view-details": "Details Bekijken",
-  "approve": "Goedkeuren",
-  "reject": "Afwijzen",
-  "details": "Details",
-  "photos": "Foto's",
-  "status-pending": "In Afwachting",
-  "status-approved": "Goedgekeurd",
-  "status-rejected": "Afgewezen",
-  "status-completed": "Afgerond",
-  "confirm-approve": "Weet u zeker dat u deze retour wilt goedkeuren?",
-  "confirm-reject": "Weet u zeker dat u deze retour wilt afwijzen?",
-  "approve-success": "Retour succesvol goedgekeurd",
-  "reject-success": "Retour succesvol afgewezen",
-  "approve-error": "Retour goedkeuren mislukt",
-  "reject-error": "Retour afwijzen mislukt",
-  "product": {
-    "name": "Naam",
-    "description": "Beschrijving",
-    "price": "Prijs",
-    "stock": "Voorraad",
-    "category": "Categorie",
-    "buy": "Koop nu",
-    "in-stock": "Op voorraad",
-    "out-of-stock": "Niet op voorraad",
-    "low-stock": "Beperkte voorraad",
-    "unavailable": "Niet beschikbaar"
-  },
-  "homepage": {
-    "welcome": "Welkom bij onze webshop!",
-    "welcome-p": "Ontdek onze collectie games, consoles en accessoires.",
-    "collection": "Bekijk Collectie",
-    "games": "Games",
-    "games-p": "Bekijk ons uitgebreide aanbod aan games.",
-    "consoles": "Consoles",
-    "consoles-p": "De nieuwste en beste consoles vind je hier.",
-    "accessories": "Accessoires",
-    "accessories-p": "Maak je setup compleet met accessoires."
-  },
-  "category": {
-    "all": "Alle categorieën",
-    "horloges": "Horloges",
-    "armbanden": "Armbanden",
-    "tassen": "Tassen",
-    "brillen": "Brillen",
-    "cadeaubonnen": "Cadeaubonnen"
-  },
-  "cart": {
-    "title": "Winkelwagen",
-    "noCart": "Je winkelwagen is leeg.",
-    "warning": "Je moet ingelogd zijn om een bestelling te plaatsen."
+    "user": {
+      "id": "ID",
+      "email": "E-mail",
+      "role": "Rol",
+      "actions": "Acties",
+      "view-details": "Details Bekijken",
+      "delete": "Verwijderen",
+      "roles": {
+        "user": "Gebruiker",
+        "admin": "Administrator"
+      }
+    },
+    "manage-product-variants": "Beheer Productvarianten",
+    "manage-giftcards": "Beheer Cadeaukaarten",
+    "manage-promocodes": "Beheer Promotiecodes",
+    "giftcard": {
+      "back": "Terug",
+      "tabs": {
+        "purchased": "Aangeschafte Kaarten",
+        "products": "Cadeaukaart Producten"
+      },
+      "purchased": {
+        "title": "Aangeschafte Cadeaukaarten",
+        "id": "ID",
+        "code": "Code",
+        "value": "Waarde",
+        "used": "Gebruikt",
+        "category": "Categorie",
+        "actions": "Acties",
+        "yes": "Ja",
+        "no": "Nee",
+        "edit": "Bewerken",
+        "delete": "Verwijderen"
+      }
+    },
+    "promocode": {
+      "back-to-admin": "Terug naar admin overzicht",
+      "manage": "Hier kunt u promotiecodes beheren."
+    },
+    "returns": {
+      "manage": "Beheer Retouren",
+      "id": "ID",
+      "user": "Gebruiker",
+      "date": "Datum",
+      "status": "Status",
+      "total": "Totaal",
+      "actions": "Acties",
+      "view-details": "Details bekijken",
+      "approve": "Goedkeuren",
+      "reject": "Afwijzen",
+      "details": "Retourdetails",
+      "photos": "Foto's"
+    },
+    "tabs": {
+      "returns": "Retouren",
+      "products": "Producten",
+      "orders": "Bestellingen",
+      "users": "Gebruikers"
+    }
   }
-} 
+}

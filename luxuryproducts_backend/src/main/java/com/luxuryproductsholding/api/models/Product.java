@@ -1,6 +1,5 @@
 package com.luxuryproductsholding.api.models;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -19,7 +18,6 @@ public class Product {
     private int stock;
 
     @ManyToOne(cascade = CascadeType.MERGE)
-    @JsonBackReference
     private Category category;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)

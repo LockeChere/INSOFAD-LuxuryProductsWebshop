@@ -9,10 +9,10 @@
     <p class="order-label"><strong>Email:</strong> {{ user.email }}</p>
   </div>
 
-  <div class="order-list scrollable-order-list" *ngIf="userOrders()?.length">
+  <div class="order-list scrollable-order-list" *ngIf="getUserOrders()?.length">
     <h3 class="order-subtitle">{{ 'orders.your-orders' | translate }}</h3>
     <ul>
-      <li class="order-item" *ngFor="let order of userOrders()">
+      <li class="order-item" *ngFor="let order of getUserOrders()">
         <div class="order-header">
           <span class="order-id">{{ 'orders.order' | translate }}{{ order.id }}</span>
           <span class="order-address">{{ order.shippingAddress }}</span>
@@ -29,12 +29,13 @@
             </div>
             <div class="order-item-bottom">
               <span class="order-item-price">${{ item.price }}</span>
+              <span *ngIf="item.giftCardCode" class="order-item-giftcard">{{ 'orders.gift-card-code' | translate }}: {{ item.giftCardCode }}</span>
             </div>
           </li>
         </ul>
-        <button *ngIf="!order.returnStatus && isOrderEligibleForReturn(order)" 
+        <button *ngIf="!order.returnStatus && isOrderEligibleForReturn(order) && order.user" 
                 class="return-button" 
-                [routerLink]="['/user', order.user.id, 'return', order.id]">
+                [routerLink]="['/user', order.user?.id, 'return', order.id]">
           {{ 'orders.return' | translate }}
         </button>
         <button *ngIf="order.returnStatus === 'PENDING'"

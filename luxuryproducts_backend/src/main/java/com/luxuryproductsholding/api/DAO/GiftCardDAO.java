@@ -13,22 +13,43 @@ import java.util.UUID;
 public class GiftCardDAO {
 
     private GiftCardRepository giftCardRepository;
+    private ProductRepository productRepository;
 
-    public GiftCardDAO(GiftCardRepository giftCardRepository) {
+    public GiftCardDAO(GiftCardRepository giftCardRepository, ProductRepository productRepository) {
         this.giftCardRepository = giftCardRepository;
+        this.productRepository = productRepository;
     }
 
     public List<GiftCard> findAll() {
         return giftCardRepository.findAll();
     }
 
-    // for admin if its needed???
+    // Create a gift card and a corresponding product
     public GiftCard createGiftCard(int value, Category category) {
+        // Create gift card
         GiftCard card = new GiftCard();
         card.setValue(value);
         card.setCategory(category);
         card.setCode(UUID.randomUUID().toString());
-        return giftCardRepository.save(card);
+        GiftCard savedCard = giftCardRepository.save(card);
+
+        // Create product for the gift card
+        String productName = "Cadeaubon €" + value;
+        String productDescription = "Cadeaubon ter waarde van €" + value;
+        String imageUrl = "https://cdn-icons-png.flaticon.com/512/679/679720.png";
+
+        Product giftCardProduct = new Product(
+            productName, 
+            productDescription, 
+            value, 
+            imageUrl, 
+            category,
+            100  // Default stock value
+        );
+
+        productRepository.save(giftCardProduct);
+
+        return savedCard;
     }
     //remains unused prolly delete later
     public boolean redeemGiftCard(Long id) {
@@ -61,5 +82,13 @@ public class GiftCardDAO {
 
     public GiftCard save(GiftCard giftCard) {
         return giftCardRepository.save(giftCard);
+    }
+
+    public void delete(GiftCard giftCard) {
+        giftCardRepository.delete(giftCard);
+    }
+
+    public void deleteById(Long id) {
+        giftCardRepository.deleteById(id);
     }
 }
