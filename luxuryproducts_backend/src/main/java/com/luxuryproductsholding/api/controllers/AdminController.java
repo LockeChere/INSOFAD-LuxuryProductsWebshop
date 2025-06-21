@@ -3,39 +3,64 @@ package com.luxuryproductsholding.api.controllers;
 import com.luxuryproductsholding.api.DAO.CategoryRepository;
 import com.luxuryproductsholding.api.DAO.GiftCardDAO;
 import com.luxuryproductsholding.api.DAO.ProductRepository;
+import com.luxuryproductsholding.api.DAO.UserRepository;
 import com.luxuryproductsholding.api.admin.AdminLogin;
 import com.luxuryproductsholding.api.models.Category;
 import com.luxuryproductsholding.api.models.GiftCard;
 import com.luxuryproductsholding.api.models.Product;
+import com.luxuryproductsholding.api.models.CustomUser;
+import com.luxuryproductsholding.api.models.Order;
+import com.luxuryproductsholding.api.services.OrderService;
+import com.luxuryproductsholding.api.services.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.HashMap;
 
 
 @RestController
 @RequestMapping("/admin")
-@PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
 
     private final GiftCardDAO giftCardDAO;
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
+    private final UserRepository userRepository;
+    private final OrderService orderService;
+    private final UserService userService;
 
-    public AdminController(GiftCardDAO giftCardDAO, CategoryRepository categoryRepository, ProductRepository productRepository) {
+    public AdminController(GiftCardDAO giftCardDAO, CategoryRepository categoryRepository, 
+                         ProductRepository productRepository, UserRepository userRepository,
+                         OrderService orderService, UserService userService) {
         this.giftCardDAO = giftCardDAO;
         this.categoryRepository = categoryRepository;
         this.productRepository = productRepository;
+        this.userRepository = userRepository;
+        this.orderService = orderService;
+        this.userService = userService;
     }
-
 
     @GetMapping("/dashboard")
     public ResponseEntity<String> getDashboard() {
         return ResponseEntity.ok("Welcome to the Admin Dashboard!");
+    }
+
+    @GetMapping("/debug")
+    public ResponseEntity<Map<String, Object>> debugAuth() {
+        org.springframework.security.core.Authentication auth = 
+            org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        
+        Map<String, Object> debugInfo = new HashMap<>();
+        debugInfo.put("authenticated", auth != null && auth.isAuthenticated());
+        debugInfo.put("principal", auth != null ? auth.getPrincipal() : null);
+        debugInfo.put("authorities", auth != null ? auth.getAuthorities() : null);
+        debugInfo.put("name", auth != null ? auth.getName() : null);
+        
+        return ResponseEntity.ok(debugInfo);
     }
 
     // Purchased Gift Card Management Endpoints
@@ -308,6 +333,104 @@ public class AdminController {
 
             productRepository.deleteById(id);
             return ResponseEntity.noContent().build();
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    // Admin endpoints for orders
+    @GetMapping("/orders")
+    public ResponseEntity<List<Order>> getAllOrders() {
+        return ResponseEntity.ok(orderService.getAllOrders());
+    }
+
+    // Admin endpoints for users
+    @GetMapping("/users")
+    public ResponseEntity<List<CustomUser>> getAllUsers() {
+        return ResponseEntity.ok(userService.getAllUsers());
+    }
+
+    // Admin endpoints for returns
+    @GetMapping("/returns")
+    public ResponseEntity<List<Order>> getReturnOrders() {
+        List<Order> allOrders = orderService.getAllOrders();
+        List<Order> returnOrders = allOrders.stream()
+                .filter(order -> order.getReturnReason() != null)
+                .toList();
+        return ResponseEntity.ok(returnOrders);
+    }
+
+    @PutMapping("/returns/{orderId}/status")
+    public ResponseEntity<Order> updateReturnStatus(
+            @PathVariable long orderId,
+            @RequestParam boolean approve) {
+        try {
+            if (approve) {
+                return orderService.processReturn(orderId, true);
+            } else {
+                return orderService.processReturn(orderId, false);
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    // Admin endpoints for specific order management
+    @GetMapping("/orders/{orderId}")
+    public ResponseEntity<Order> getOrderById(@PathVariable long orderId) {
+        Optional<Order> orderOpt = orderService.getOrderById(orderId);
+        return orderOpt.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/orders/{orderId}/status")
+    public ResponseEntity<Order> updateOrderStatus(
+            @PathVariable long orderId,
+            @RequestBody Map<String, String> statusUpdate) {
+        String status = statusUpdate.get("status");
+        if (status == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        
+        Optional<Order> updatedOrder = orderService.updateOrderStatus(orderId, status);
+        return updatedOrder.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/orders/{orderId}")
+    public ResponseEntity<Void> cancelOrder(@PathVariable long orderId) {
+        try {
+            orderService.cancelOrder(orderId);
+            return ResponseEntity.noContent().build();
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    // Admin endpoints for user management
+    @PatchMapping("/users/{userId}/role")
+    public ResponseEntity<CustomUser> updateUserRole(
+            @PathVariable long userId,
+            @RequestBody Map<String, String> roleUpdate) {
+        String role = roleUpdate.get("role");
+        if (role == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        
+        Optional<CustomUser> updatedUser = userService.updateUserRole(userId, role);
+        return updatedUser.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/users/{userId}")
+    public ResponseEntity<Void> deleteUser(@PathVariable long userId) {
+        try {
+            Optional<CustomUser> deletedUser = userService.deleteUser(userId);
+            if (deletedUser.isPresent()) {
+                return ResponseEntity.noContent().build();
+            } else {
+                return ResponseEntity.notFound().build();
+            }
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }

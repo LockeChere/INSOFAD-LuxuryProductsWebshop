@@ -10,7 +10,12 @@
     "empty": "Warenkorb leeren",
     "checkout": "Zur Kasse",
     "noCart": "Ihr Warenkorb ist leer.",
-    "warning": "Sie müssen eingeloggt sein, um eine Bestellung aufzugeben."
+    "warning": "Sie müssen eingeloggt sein, um eine Bestellung aufzugeben.",
+    "giftCard": "Geschenkkarte",
+    "enterGiftCard": "Code eingeben",
+    "applyGiftCard": "Anwenden",
+    "giftCardApplied": "Geschenkkarte angewendet",
+    "removeGiftCard": "Code entfernen"
   },
   "product": {
     "name": "Name",
@@ -248,6 +253,53 @@
         "approve-error": "Rücksendung konnte nicht genehmigt werden",
         "reject-error": "Rücksendung konnte nicht abgelehnt werden"
       }
+    },
+    "manage-product-variants": "Produktvarianten verwalten",
+    "manage-giftcards": "Geschenkkarten verwalten",
+    "manage-promocodes": "Promo-Codes verwalten",
+    "giftcard": {
+      "back": "Zurück",
+      "tabs": {
+        "purchased": "Gekaufte Karten",
+        "products": "Geschenkkartenprodukte"
+      },
+      "purchased": {
+        "title": "Gekaufte Geschenkkarten",
+        "id": "ID",
+        "code": "Code",
+        "value": "Wert",
+        "used": "Verwendet",
+        "category": "Kategorie",
+        "actions": "Aktionen",
+        "yes": "Ja",
+        "no": "Nein",
+        "edit": "Bearbeiten",
+        "delete": "Löschen"
+      }
+    },
+    "promocode": {
+      "back-to-admin": "Zurück zur Admin-Übersicht",
+      "manage": "Hier können Sie Promo-Codes verwalten."
+    },
+    "returns": {
+      "manage": "Rücksendungen verwalten",
+      "id": "ID",
+      "user": "Benutzer",
+      "date": "Datum",
+      "status": "Status",
+      "total": "Gesamt",
+      "actions": "Aktionen",
+      "view-details": "Details anzeigen",
+      "approve": "Genehmigen",
+      "reject": "Ablehnen",
+      "details": "Rücksendedetails",
+      "photos": "Fotos"
+    },
+    "tabs": {
+      "returns": "Rücksendungen",
+      "products": "Produkte",
+      "orders": "Bestellungen",
+      "users": "Benutzer"
     }
   }
 }

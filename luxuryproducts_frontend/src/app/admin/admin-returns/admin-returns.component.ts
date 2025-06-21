@@ -40,14 +40,16 @@ export class AdminReturnsComponent implements OnInit {
     private toastrService: ToastrService,
     private translateService: TranslateService
   ) {
-    const role = localStorage.getItem('role');
-    if (role !== 'ROLE_ADMIN') {
-      this.router.navigate(['/']);
-    }
   }
 
   ngOnInit(): void {
-    this.loadReturnOrders();
+    this.userService.getIsAdmin().subscribe(isAdmin => {
+      if (!isAdmin) {
+        this.errorMessage = 'You do not have access to this page. Please check if you are logged in as an admin.';
+        return;
+      }
+      this.loadReturnOrders();
+    });
   }
 
   loadReturnOrders(): void {
@@ -60,7 +62,11 @@ export class AdminReturnsComponent implements OnInit {
         }));
       },
       error: (err) => {
-        this.errorMessage = 'Failed to load return orders';
+        if (err.status === 403) {
+          this.errorMessage = 'You do not have access to this page. Please check if you are logged in as an admin.';
+        } else {
+          this.errorMessage = 'Failed to load return orders';
+        }
       }
     });
   }
