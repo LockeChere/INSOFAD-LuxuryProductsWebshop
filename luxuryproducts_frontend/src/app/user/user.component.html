@@ -14,14 +14,11 @@
     <ul>
       <li class="order-item" *ngFor="let order of userOrders()">
         <div class="order-header">
-          <span class="order-id">{{ 'orders.order' | translate }}</span>
+          <span class="order-id">{{ 'orders.order' | translate }}{{ order.id }}</span>
           <span class="order-address">{{ order.shippingAddress }}</span>
-          <span class="order-total">
-            {{ 'orders.total' | translate }}
-            <ng-container *ngIf="hasDiscount(order)">
-              <del>€{{ formatPrice(getOriginalOrderTotal(order)) }}</del>
-            </ng-container>
-            €{{ formatPrice(order.totalPrice) }}
+          <span class="order-total">{{ 'orders.total' | translate }}{{ order.totalPrice }}</span>
+          <span *ngIf="order.returnStatus" class="return-status" [ngClass]="order.returnStatus.toLowerCase()">
+            {{ 'orders.return-status.' + order.returnStatus.toLowerCase() | translate }}
           </span>
         </div>
         <ul class="order-items-list">
@@ -31,24 +28,23 @@
               <span class="order-item-quantity">x{{ item.quantity }}</span>
             </div>
             <div class="order-item-bottom">
-              <span class="order-item-price">
-                <ng-container *ngIf="item.price && item.price !== item.price">
-                  <del>€{{ formatPrice(getOriginalItemTotal(item)) }}</del>
-                  €{{ formatPrice(getItemTotal(item)) }}
-                  <span class="discount-badge">
-                    -{{ formatPrice(calculateDiscount(item)) }}%
-                  </span>
-                </ng-container>
-                <ng-container *ngIf="!item.price || item.price === item.price">
-                  €{{ formatPrice(getItemTotal(item)) }}
-                </ng-container>
-              </span>
-              <div *ngIf="item.giftCardCode" class="order-giftcard-code">
-                <strong data-cy="purchased-giftcard-code">Giftcard code:</strong> {{ item.giftCardCode }}
-              </div>
+              <span class="order-item-price">${{ item.price }}</span>
             </div>
           </li>
         </ul>
+        <button *ngIf="!order.returnStatus && isOrderEligibleForReturn(order)" 
+                class="return-button" 
+                [routerLink]="['/user', order.user.id, 'return', order.id]">
+          {{ 'orders.return' | translate }}
+        </button>
+        <button *ngIf="order.returnStatus === 'PENDING'"
+                class="cancel-return-button"
+                (click)="onCancelReturn(order.id)">
+          {{ 'orders.cancel-return' | translate }}
+        </button>
+        <span *ngIf="!isOrderEligibleForReturn(order)" class="return-ineligible">
+          {{ 'orders.return-ineligible' | translate }}
+        </span>
       </li>
     </ul>
   </div>

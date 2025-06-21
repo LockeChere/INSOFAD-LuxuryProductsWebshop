@@ -9,7 +9,7 @@ import {SwitchLanguageComponent} from '../switch-language/switch-language.compon
     SwitchLanguageComponent
   ],
   templateUrl: './footer.component.html',
-  styleUrl: './footer.component.scss'
+  styleUrls: ['./footer.component.scss']
 })
 export class FooterComponent {
 

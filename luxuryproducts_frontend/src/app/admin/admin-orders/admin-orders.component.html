@@ -1,0 +1,16 @@
+              <td>{{order.id}}</td>
+              <td>{{order.user.email}}</td>
+              <td>{{order.orderDate | date}}</td>
+              <td>
+                <select [(ngModel)]="order.status" 
+                        (change)="onStatusChange(order)"
+                        [ngClass]="order.status.toLowerCase()"
+                        class="status-select">
+                  <option value="PENDING">{{ 'admin.order.statuses.pending' | translate }}</option>
+                  <option value="PROCESSING">{{ 'admin.order.statuses.processing' | translate }}</option>
+                  <option value="SHIPPED">{{ 'admin.order.statuses.shipped' | translate }}</option>
+                  <option value="DELIVERED">{{ 'admin.order.statuses.delivered' | translate }}</option>
+                  <option value="CANCELLED">{{ 'admin.order.statuses.cancelled' | translate }}</option>
+                </select>
+              </td>
+              <td>{{calculateTotal(order) | currency}}</td> 

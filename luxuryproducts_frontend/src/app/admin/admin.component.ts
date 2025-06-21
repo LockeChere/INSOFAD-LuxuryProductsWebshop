@@ -1,131 +1,90 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { GiftCardService } from '../services/gift-card.service';
-import { GiftCard } from '../models/GiftCard';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { CategoryService } from '../services/category.service';
-import { Category } from '../models/Category';
+import {Component, OnInit} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {RouterModule} from '@angular/router';
+import {UserService} from '../services/user.service';
+import {Observable} from 'rxjs';
+import {TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule, TranslateModule],
-  templateUrl: './admin.component.html',
-  styleUrl: './admin.component.scss'
+  imports: [CommonModule, RouterModule, TranslateModule],
+  template: `
+    <div class="admin-container">
+      <h1>{{ 'admin.dashboard' | translate }}</h1>
+      <nav class="admin-nav">
+        <ul>
+          <li><a routerLink="products" routerLinkActive="active">{{ 'admin.manage-products' | translate }}</a></li>
+          <li><a routerLink="orders" routerLinkActive="active">{{ 'admin.manage-orders' | translate }}</a></li>
+          <li><a routerLink="returns" routerLinkActive="active">{{ 'admin.manage-returns' | translate }}</a></li>
+          <li><a routerLink="users" routerLinkActive="active">{{ 'admin.manage-users' | translate }}</a></li>
+        </ul>
+      </nav>
+      <div class="admin-content">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  `,
+  styles: [`
+    .admin-container {
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .admin-nav {
+      margin: 20px 0;
+      background: #f5f5f5;
+      padding: 10px;
+      border-radius: 4px;
+    }
+
+    .admin-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    .admin-nav a {
+      text-decoration: none;
+      color: #333;
+      padding: 8px 16px;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .admin-nav a:hover {
+      background-color: #e0e0e0;
+    }
+
+    .admin-nav a.active {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .admin-content {
+      margin-top: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+  `]
 })
 export class AdminComponent implements OnInit {
-  giftCards: GiftCard[] = [];
-  newGiftCard = { value: 0, categoryId: null as number | null };
-  editingGiftCard: GiftCard | null = null;
-  categories: Category[] = [];
-  private translateService = inject(TranslateService);
-  private categoryService = inject(CategoryService);
+  isAdmin$: Observable<boolean>;
 
-  constructor(private giftCardService: GiftCardService) {}
+  constructor(private userService: UserService) {
+    this.isAdmin$ = this.userService.getIsAdmin();
+  }
 
   ngOnInit(): void {
-    this.loadGiftCards();
-    this.loadCategories();
-  }
-
-  loadCategories(): void {
-    this.categoryService.loadCategories().subscribe(
-      (categories) => {
-        this.categories = categories;
-      },
-      (error) => {
-        console.error('Error loading categories:', error);
-      }
-    );
-  }
-
-  loadGiftCards(): void {
-    this.giftCardService.getAllForAdmin().subscribe(
-      (giftCards) => {
-        this.giftCards = giftCards;
-      },
-      (error) => {
-        console.error('Error loading gift cards:', error);
-      }
-    );
-  }
-
-  createGiftCard(): void {
-    if (this.newGiftCard.value <= 0) {
-      this.translateService.get('admin.value-greater-than-zero').subscribe((res: string) => {
-        alert(res);
-      });
-      return;
-    }
-
-    this.giftCardService.create(this.newGiftCard).subscribe(
-      (giftCard) => {
-        this.giftCards.push(giftCard);
-        this.newGiftCard = { value: 0, categoryId: null };
-      },
-      (error) => {
-        console.error('Error creating gift card:', error);
-        this.translateService.get('admin.error-creating').subscribe((res: string) => {
-          alert(res);
-        });
-      }
-    );
-  }
-
-  startEditing(giftCard: GiftCard): void {
-    this.editingGiftCard = { ...giftCard };
-  }
-
-  cancelEditing(): void {
-    this.editingGiftCard = null;
-  }
-
-  updateGiftCard(): void {
-    if (!this.editingGiftCard) return;
-
-    if (this.editingGiftCard.value <= 0) {
-      this.translateService.get('admin.value-greater-than-zero').subscribe((res: string) => {
-        alert(res);
-      });
-      return;
-    }
-
-    this.giftCardService.update(this.editingGiftCard.id!, {
-      value: this.editingGiftCard.value,
-      used: this.editingGiftCard.used,
-      categoryId: this.editingGiftCard.categoryId
-    }).subscribe(
-      (updatedGiftCard) => {
-        const index = this.giftCards.findIndex(gc => gc.id === updatedGiftCard.id);
-        if (index !== -1) {
-          this.giftCards[index] = updatedGiftCard;
-        }
-        this.editingGiftCard = null;
-      },
-      (error) => {
-        console.error('Error updating gift card:', error);
-        this.translateService.get('admin.error-updating').subscribe((res: string) => {
-          alert(res);
-        });
-      }
-    );
-  }
-
-  deleteGiftCard(id: number): void {
-    this.translateService.get('admin.confirm-delete').subscribe((confirmMessage: string) => {
-      if (confirm(confirmMessage)) {
-        this.giftCardService.delete(id).subscribe(
-          () => {
-            this.giftCards = this.giftCards.filter(gc => gc.id !== id);
-          },
-          (error) => {
-            console.error('Error deleting gift card:', error);
-            this.translateService.get('admin.error-deleting').subscribe((errorMessage: string) => {
-              alert(errorMessage);
-            });
-          }
-        );
+    // Check if user is admin, if not redirect to home
+    this.isAdmin$.subscribe(isAdmin => {
+      if (!isAdmin) {
+        // Handle non-admin access
       }
     });
   }

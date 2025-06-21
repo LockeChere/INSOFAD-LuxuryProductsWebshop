@@ -2,14 +2,13 @@ import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {HeaderComponent} from './header/header.component';
 import {FooterComponent} from './footer/footer.component';
-import {NgIf} from '@angular/common';
 import {TranslateService} from "@ngx-translate/core";
 import {TranslateModule} from "@ngx-translate/core";
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterModule, HeaderComponent, FooterComponent, NgIf, TranslateModule],
+  imports: [RouterModule, HeaderComponent, FooterComponent, TranslateModule],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })

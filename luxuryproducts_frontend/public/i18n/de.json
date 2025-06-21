@@ -1,16 +1,16 @@
 {
   "user": {
-    "info": "Ihr konto"
+    "info": "Ihr Konto"
   },
   "cart": {
     "title": "Warenkorb",
     "amount": "Menge: ",
-    "total": "Total: ",
+    "total": "Gesamt: €",
     "del": "Löschen",
     "empty": "Warenkorb leeren",
     "checkout": "Zur Kasse",
     "noCart": "Ihr Warenkorb ist leer.",
-    "warning": "Stelle sicher, dass du ein Konto erstellst, um deinen Warenkorb zu speichern."
+    "warning": "Stellen Sie sicher, dass Sie ein Konto erstellen, um Ihren Warenkorb zu speichern."
   },
   "product": {
     "buy": "Kaufen",
@@ -19,6 +19,8 @@
     "loading": "Produkt wird geladen...",
     "stock": "Lagerbestand: ",
     "out-of-stock": "Produkt nicht auf Lager",
+    "low-stock": "Niedriger Lagerbestand",
+    "in-stock": "Auf Lager",
     "unavailable": "Nicht verfügbar"
   },
   "orders": {
@@ -30,13 +32,50 @@
     "order": "Bestellung #",
     "total": "Gesamt: €",
     "no-user": "Sie sind nicht angemeldet",
-    "login": "Login",
-    "register": "Registrieren"
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "return": "Bestellung zurücksenden",
+    "return-ineligible": "Diese Bestellung ist nicht für eine Rücksendung geeignet (muss innerhalb von 30 Tagen nach dem Kauf sein)",
+    "return-form": {
+      "title": "Rücksendung anfordern",
+      "reason-placeholder": "Grund auswählen",
+      "reasons": {
+        "wrong_size": "Falsche Größe",
+        "damaged_or_defective": "Beschädigt oder defekt",
+        "not_satisfied": "Nicht zufrieden",
+        "differs_from_description": "Weicht von der Beschreibung ab",
+        "wrong_delivery": "Falsche Lieferung",
+        "wrong_color": "Falsche Farbe",
+        "damaged_packaging": "Beschädigte Verpackung",
+        "not_home_pickup": "Keine Abholung möglich"
+      },
+      "additional-info": "Zusätzliche Informationen",
+      "additional-info-placeholder": "Fügen Sie hier zusätzliche Informationen zu Ihrer Rücksendung hinzu...",
+      "photo-upload": "Foto des Schadens hochladen",
+      "photo-help": "Laden Sie ein klares Foto des Schadens oder Defekts hoch. Maximal 5MB. Erlaubte Formate: JPG, PNG, GIF",
+      "submit": "Rücksendeanfrage einreichen",
+      "cancel": "Abbrechen",
+      "errors": {
+        "not-an-image": "Bitte wählen Sie eine Bilddatei aus",
+        "file-too-large": "Die Dateigröße darf 5MB nicht überschreiten",
+        "submission-failed": "Rücksendeanfrage konnte nicht eingereicht werden"
+      },
+      "success": "Rücksendeanfrage erfolgreich eingereicht"
+    },
+    "return-error": "Rücksendegrund ist erforderlich",
+    "return-success": "Rücksendeanfrage erfolgreich eingereicht",
+    "return-status": {
+      "pending": "Rücksendung in Bearbeitung",
+      "approved": "Rücksendung genehmigt",
+      "rejected": "Rücksendung abgelehnt",
+      "completed": "Rücksendung abgeschlossen"
+    },
+    "items": "Bestellte Artikel"
   },
   "homepage": {
     "welcome": "Willkommen bei Luxury Products",
     "welcome-p": "Ihr Ziel für exquisite und hochwertige Luxusartikel.",
-    "collection": "Entdecken Sie Unsere Kollektion",
+    "collection": "Entdecken Sie unsere Kollektion",
     "games": "Exklusive Kollektionen",
     "games-p": "Entdecken Sie unsere sorgfältig ausgewählten Selektionen von weltbekannten Designern.",
     "consoles": "Zeitlose Eleganz",
@@ -49,8 +88,14 @@
     "products": "Produkte",
     "cart": "Warenkorb",
     "reg": "Registrieren",
-    "admin-pan": "Admin-Panel",
-    "user": "Mein Konto"
+    "admin": "Admin-Panel",
+    "user": "Mein Konto",
+    "logout": "Abmelden",
+    "login": "Anmelden",
+    "send": "Senden",
+    "cancel": "Abbrechen",
+    "reason-of-return": "Rücksendegrund",
+    "close": "Schließen"
   },
   "footer": {
     "copyright": "© 2025 Luxury Products"
@@ -62,6 +107,8 @@
     "wristbands": "Armbänder",
     "bags": "Taschen",
     "glasses": "Gläser"
+    "selector": "Kategorie auswählen: ",
+    "all": "Alle"
   },
   "auth": {
     "register": "Registrieren",
@@ -70,13 +117,13 @@
     "register-button": "Registrieren",
     "password": "Passwort",
     "password_confirm": "Passwort bestätigen",
-    "password_mismatch": "Passwörter stimmen nicht überein",
     "verification": "Bestätigungscode",
-    "new-admin": "Einen neuen Admin registrieren",
+    "new-admin": "Neuen Admin registrieren",
     "hasAccount": "Bereits ein Konto? ",
     "login-link": "Hier anmelden",
     "noAccount": "Noch kein Konto? ",
-    "register-link": "Hier registrieren"
+    "register-link": "Hier registrieren",
+    "login": "Anmelden"
   },
   "blog": {
     "header": "Sprache wechseln",
@@ -85,33 +132,120 @@
   "switch-language": {
     "switchToNL": "Sprache auf Niederländisch setzen",
     "switchToEN": "Sprache auf Englisch setzen",
-    "switchToDE": "Sprache auf Deutch setzen"
+    "switchToDE": "Sprache auf Deutsch setzen"
   },
+  "manage-returns": "Rücksendungen Verwalten",
+  "id": "ID",
+  "user": "Benutzer",
+  "date": "Datum",
+  "status": "Status",
+  "total": "Gesamtbetrag",
+  "actions": "Aktionen",
+  "view-details": "Details Anzeigen",
+  "approve": "Genehmigen",
+  "reject": "Ablehnen",
+  "details": "Details",
+  "photos": "Fotos",
+  "status-pending": "Ausstehend",
+  "status-approved": "Genehmigt",
+  "status-rejected": "Abgelehnt",
+  "status-completed": "Abgeschlossen",
+  "confirm-approve": "Sind Sie sicher, dass Sie diese Rücksendung genehmigen möchten?",
+  "confirm-reject": "Sind Sie sicher, dass Sie diese Rücksendung ablehnen möchten?",
+  "approve-success": "Rücksendung erfolgreich genehmigt",
+  "reject-success": "Rücksendung erfolgreich abgelehnt",
+  "approve-error": "Rücksendung konnte nicht genehmigt werden",
+  "reject-error": "Rücksendung konnte nicht abgelehnt werden",
   "admin": {
-    "dashboard": "Admin-Dashboard",
-    "gift-card-management": "Geschenkkarten-Verwaltung",
-    "create-new": "Neue Geschenkkarte erstellen",
-    "value": "Wert",
-    "category": "Kategorie",
-    "select-category": "Wählen Sie eine Kategorie",
-    "create-button": "Geschenkkarte erstellen",
-    "gift-cards": "Geschenkkarten",
-    "id": "ID",
-    "code": "Code",
-    "value-column": "Wert",
-    "used": "Verwendet",
-    "actions": "Aktionen",
-    "edit": "Bearbeiten",
-    "delete": "Löschen",
-    "save": "Speichern",
-    "cancel": "Abbrechen",
-    "no-gift-cards": "Keine Geschenkkarten gefunden.",
-    "yes": "Ja",
-    "no": "Nein",
-    "confirm-delete": "Sind Sie sicher, dass Sie diese Geschenkkarte löschen möchten?",
-    "error-creating": "Fehler beim Erstellen der Geschenkkarte",
-    "error-updating": "Fehler beim Aktualisieren der Geschenkkarte",
-    "error-deleting": "Fehler beim Löschen der Geschenkkarte",
-    "value-greater-than-zero": "Wert muss größer als 0 sein"
+    "dashboard": "Verwaltungs-Dashboard",
+    "manage-users": "Benutzer Verwalten",
+    "manage-orders": "Bestellungen Verwalten",
+    "manage-returns": "Rücksendungen Verwalten",
+    "manage-products": "Produkte Verwalten",
+    "add-product": "Neues Produkt hinzufügen",
+    "existing-products": "Vorhandene Produkte",
+    "product": {
+      "name": "Name",
+      "description": "Beschreibung",
+      "price": "Preis",
+      "stock": "Lagerbestand",
+      "category": "Kategorie",
+      "actions": "Aktionen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "add": "Produkt hinzufügen"
+    },
+    "order": {
+      "id": "Bestell-ID",
+      "user": "Benutzer",
+      "date": "Bestelldatum",
+      "status": "Status",
+      "total": "Gesamtbetrag",
+      "actions": "Aktionen",
+      "view-details": "Details Anzeigen",
+      "cancel": "Bestellung Stornieren",
+      "statuses": {
+        "pending": "Ausstehend",
+        "processing": "In Bearbeitung",
+        "shipped": "Versendet",
+        "delivered": "Geliefert",
+        "cancelled": "Storniert"
+      }
+    },
+    "user": {
+      "id": "Benutzer-ID",
+      "email": "E-Mail",
+      "role": "Rolle",
+      "actions": "Aktionen",
+      "view-details": "Details Anzeigen",
+      "delete": "Benutzer Löschen",
+      "roles": {
+        "user": "Benutzer",
+        "admin": "Administrator"
+      }
+    },
+    "return": {
+      "id": "Rücksende ID",
+      "order-id": "Bestellungs ID",
+      "user": "Benutzer",
+      "date": "Rücksendedatum",
+      "reason": "Rücksendegrund",
+      "status": "Status",
+      "total": "Gesamt",
+      "actions": "Aktionen",
+      "view-details": "Details anzeigen",
+      "approve": "Rücksendung genehmigen",
+      "reject": "Rücksendung ablehnen",
+      "statuses": {
+        "pending": "Ausstehend",
+        "approved": "Genehmigt",
+        "rejected": "Abgelehnt",
+        "completed": "Abgeschlossen"
+      },
+      "reasons": {
+        "wrong_size": "Falsche Größe",
+        "damaged_or_defective": "Beschädigt oder defekt",
+        "not_satisfied": "Nicht zufrieden",
+        "differs_from_description": "Weicht von der Beschreibung ab",
+        "wrong_delivery": "Falsche Lieferung",
+        "wrong_color": "Falsche Farbe",
+        "damaged_packaging": "Beschädigte Verpackung",
+        "not_home_pickup": "Keine Abholung möglich"
+      },
+      "details": {
+        "title": "Rücksende Details",
+        "order-info": "Bestellungsinformationen",
+        "return-info": "Rücksendeinformationen",
+        "additional-info": "Zusätzliche Informationen",
+        "photos": "Rücksende Fotos",
+        "no-photos": "Keine Fotos hochgeladen",
+        "confirm-approve": "Sind Sie sicher, dass Sie diese Rücksendung genehmigen möchten?",
+        "confirm-reject": "Sind Sie sicher, dass Sie diese Rücksendung ablehnen möchten?",
+        "approve-success": "Rücksendung erfolgreich genehmigt",
+        "reject-success": "Rücksendung erfolgreich abgelehnt",
+        "approve-error": "Rücksendung konnte nicht genehmigt werden",
+        "reject-error": "Rücksendung konnte nicht abgelehnt werden"
+      }
+    }
   }
 }
