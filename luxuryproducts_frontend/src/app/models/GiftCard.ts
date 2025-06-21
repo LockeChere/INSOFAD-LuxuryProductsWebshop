@@ -3,6 +3,6 @@ export interface GiftCard {
   value: number;
   used: boolean;
   code: string;
-  category?: string;
+  category?: any;
   categoryId?: number | null;
 }

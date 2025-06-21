@@ -15,6 +15,9 @@ import {AdminProductsComponent} from './admin/admin-products/admin-products.comp
 import {AdminOrdersComponent} from './admin/admin-orders/admin-orders.component';
 import {AdminUsersComponent} from './admin/admin-users/admin-users.component';
 import {AdminReturnsComponent} from './admin/admin-returns/admin-returns.component';
+import {ProductVariantAdminComponent} from './admin/product-variant-admin/product-variant-admin.component';
+import {GiftcardAdminComponent} from './admin/giftcard-admin/giftcard-admin.component';
+import {PromocodeAdminComponent} from './admin/promocode-admin/promocode-admin.component';
 
 export const routes: Routes = [
   {
@@ -43,10 +46,6 @@ export const routes: Routes = [
     component: RegisterComponent
   },
   {
-    path:"admin",
-    component: AdminComponent
-  },
-  {
     path: 'products/:productId',
     component: ProductDetailsComponent,
   },
@@ -63,28 +62,25 @@ export const routes: Routes = [
     path: 'admin',
     component: AdminComponent,
     canActivate: [adminGuard],
-    children: [
-      {
-        path: 'products',
-        component: AdminProductsComponent
-      },
-      {
-        path: 'orders',
-        component: AdminOrdersComponent
-      },
-      {
-        path: 'returns',
-        component: AdminReturnsComponent
-      },
-      {
-        path: 'users',
-        component: AdminUsersComponent
-      },
-      {
-        path: '',
-        redirectTo: 'products',
-        pathMatch: 'full'
-      }
-    ]
+  },
+  {
+    path: 'admin/returns',
+    component: AdminReturnsComponent,
+    canActivate: [adminGuard]
+  },
+  {
+    path: 'admin/product-variants',
+    component: ProductVariantAdminComponent,
+    canActivate: [adminGuard]
+  },
+  {
+    path: 'admin/giftcards',
+    component: GiftcardAdminComponent,
+    canActivate: [adminGuard]
+  },
+  {
+    path: 'admin/promocodes',
+    component: PromocodeAdminComponent,
+    canActivate: [adminGuard]
   }
 ];

@@ -43,7 +43,8 @@ public class GiftCardDAO {
             productDescription, 
             value, 
             imageUrl, 
-            category
+            category,
+            100  // Default stock value
         );
 
         productRepository.save(giftCardProduct);

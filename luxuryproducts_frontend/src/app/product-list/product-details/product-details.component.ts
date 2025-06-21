@@ -117,13 +117,13 @@ export class ProductDetailsComponent implements OnInit {
 
   addToCart(): void {
     if (this.product && this.product.stock > 0) {
-    const productWithVariants = {
-      ...this.product,
-      selectedOptions: this.selectedOptions,
-      price: this.getTotalPrice()
-    };
-    this.cartService.addToCart(productWithVariants);
-    this.showSuccess('Product added successfully!');
+      const productWithVariants = {
+        ...this.product,
+        selectedOptions: this.selectedOptions,
+        price: this.getTotalPrice()
+      };
+      this.cartService.addToCart(productWithVariants);
+      this.showSuccess('Product added successfully!');
     } else {
       this.toastrService.error('Product is out of stock', 'Error');
     }
@@ -136,4 +136,3 @@ export class ProductDetailsComponent implements OnInit {
     });
   }
 }
-
