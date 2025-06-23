@@ -53,4 +53,8 @@ export class ProductService {
     console.error('An error occurred:', error);
     return throwError(() => error);
   }
+
+  public updateProduct(product: Product) {
+    return this.http.put<Product>(`/api/products/${product.id}`, product);
+  }
 }

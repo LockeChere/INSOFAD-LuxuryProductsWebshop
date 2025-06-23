@@ -1,5 +1,5 @@
 import { Component, inject, Input, OnInit, SimpleChanges} from '@angular/core';
-import { Product } from '../../models/Product';
+import { Product, Variant } from '../../models/Product';
 import { ShoppingCartService } from '../../services/shopping-cart.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ProductService } from '../../services/product.service';
@@ -27,10 +27,23 @@ export class ProductComponent implements OnInit {
   private toastrService = inject(ToastrService);
   private userService = inject(UserService);
   private translateService = inject(TranslateService);
+  public selectedVariantId: number | null = null;
 
   ngOnInit(): void {
     this.isAdmin = this.userService.hasValidToken() && this.userService.isAdmin();
     this.updateStockStatus();
+  }
+
+  get selectedVariant(): Variant | null {
+    if (!this.product || this.selectedVariantId === null) return null;
+    return this.product.variants.find(v => v.id === this.selectedVariantId) ?? null;
+  }
+
+  get displayStock(): number {
+    if (this.selectedVariant) {
+      return this.selectedVariant.stock;
+    }
+    return this.product?.stock ?? 0;
   }
 
   private updateStockStatus(): void {
@@ -65,15 +78,19 @@ export class ProductComponent implements OnInit {
     }
   }
 
-  protected addToCart(event: Event): void {
-    event.stopPropagation();
-    if (this.product.stock > 0) {
-      this.cartService.addToCart(this.product);
-      this.showSuccess('Product added successfully.');
-    } else {
-      this.toastrService.error('Product is out of stock', 'Error');
-    }
+  addToCart(): void {
+  if (this.product && this.displayStock > 0 && this.selectedVariant) {
+    const cartItem = {
+      product: this.product,
+      variant: this.selectedVariant,
+      quantity: 1
+    };
+    this.cartService.addToCart(cartItem);
+    this.showSuccess('Product added successfully!');
+  } else {
+    this.toastrService.error('Product is out of stock or variant not selected', 'Error');
   }
+}
 
   protected goToProduct(productId: number): void {
     this.router.navigate(['/products/' + productId]);

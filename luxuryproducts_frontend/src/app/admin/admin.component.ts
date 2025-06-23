@@ -15,7 +15,7 @@ import {TranslateModule} from '@ngx-translate/core';
 
       <div class="admin-menu">
         <button class="menu-button" routerLink="/admin/returns">{{ 'admin.manage-returns' | translate }}</button>
-        <button class="menu-button" routerLink="/admin/product-variants">{{ 'admin.manage-product-variants' | translate }}</button>
+        <button class="menu-button" routerLink="/admin/variants">{{ 'admin.manage-product-variants' | translate }}</button>
         <button class="menu-button" routerLink="/admin/giftcards">{{ 'admin.manage-giftcards' | translate }}</button>
         <button class="menu-button" routerLink="/admin/promocodes">{{ 'admin.manage-promocodes' | translate }}</button>
       </div>

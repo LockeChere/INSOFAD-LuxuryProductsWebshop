@@ -1,13 +1,10 @@
-export interface VariantOption {
-  id: number;
-  name: string;
-  price: number;
-}
-
 export interface Variant {
   id: number;
-  name: string;
-  options: VariantOption[];
+  sku: string;
+  color: string;
+  price: number;
+  stock: number;
+  type: string;
 }
 
 export interface Product {
@@ -18,16 +15,11 @@ export interface Product {
   imageUrl: string;
   stock: number;
   stockStatus?: 'OUT_OF_STOCK' | 'LOW_STOCK' | 'IN_STOCK';
-  category: any;
+  category: any;  
   brand?: string;
   createdAt?: string;
   updatedAt?: string;
   categoryId?: number;
   variants: Variant[];
-  selectedOptions?: {
-    [variantId: number]: {
-      name: string;
-      price: number;
-    };
-  };
+  selectedVariantId?: number;  
 }

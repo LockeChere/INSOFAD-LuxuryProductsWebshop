@@ -1,6 +1,7 @@
 package com.luxuryproductsholding.api.models;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
@@ -13,15 +14,23 @@ public class Product {
 
     private String name;
     private String description;
-    private double price;
+    private double price; // Optional: can set this to average/default of variants
     private String imageUrl;
-    private int stock;
+    private int stock;     // Optional: can be sum of all variant stock
 
     @ManyToOne(cascade = CascadeType.MERGE)
     private Category category;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private List<Variant> variants;
+    private List<Variant> variants = new java.util.ArrayList<>();
+
+    @Transient
+    @JsonProperty("image_urls")
+    private List<String> imageUrls;
+
+    @Transient
+    @JsonProperty("one_size")
+    private boolean oneSize;
 
     public Product() {}
 
@@ -34,67 +43,92 @@ public class Product {
         this.stock = stock;
     }
 
+    public void setImageUrls(List<String> imageUrls) {
+        this.imageUrls = imageUrls;
+        if (imageUrls != null && !imageUrls.isEmpty()) {
+            this.imageUrl = imageUrls.get(0);
+        }
+    }
+
+    public void setVariants(List<Variant> variants) {
+        this.variants = variants;
+
+        // Set price and stock based on first variant or calculated values
+        if (variants != null && !variants.isEmpty()) {
+            this.price = variants.get(0).getPrice();
+            this.stock = variants.stream().mapToInt(Variant::getStock).sum();
+        }
+    }
+
     public Long getId() {
         return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public String getImageUrl() {
-        return imageUrl;
-    }
-
-    public Category getCategory() {
-        return category;
-    }
-
-    public int getStock() {
-        return stock;
     }
 
     public void setId(Long id) {
         this.id = id;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
     }
 
     public void setDescription(String description) {
         this.description = description;
     }
 
+    public double getPrice() {
+        return price;
+    }
+
     public void setPrice(double price) {
         this.price = price;
     }
 
-    public void setCategory(Category category) {
-        this.category = category;
+    public String getImageUrl() {
+        return imageUrl;
     }
 
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
     }
 
+    public int getStock() {
+        return stock;
+    }
+
     public void setStock(int stock) {
         this.stock = stock;
     }
 
-    public List<Variant> getVariants() {
-        return variants != null ? variants : java.util.Collections.emptyList();
+    public Category getCategory() {
+        return category;
     }
 
-    public void setVariants(List<Variant> variants) {
-        this.variants = variants;
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public List<Variant> getVariants() {
+        return variants;
+    }
+
+    public List<String> getImageUrls() {
+        return imageUrls;
+    }
+
+    public boolean isOneSize() {
+        return oneSize;
+    }
+
+    public void setOneSize(boolean oneSize) {
+        this.oneSize = oneSize;
     }
 }

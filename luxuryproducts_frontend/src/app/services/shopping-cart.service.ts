@@ -1,5 +1,5 @@
 import {Injectable, signal, effect, inject} from '@angular/core';
-import {Product} from '../models/Product';
+import {Product, Variant} from '../models/Product';
 import {CartItem} from '../models/CartItem';
 import { GiftCard } from '../models/GiftCard';
 import { HttpClient } from '@angular/common/http';
@@ -64,20 +64,28 @@ export class ShoppingCartService {
     return this.cart;
   }
 
-  public addToCart(product: Product): void {
-    const existingItem = this.cart().find(item => item.product.id === product.id);
+  public addToCart(item: CartItem): void {
+    const existingItem = this.cart().find(
+      cartItem =>
+        cartItem.product.id === item.product.id &&
+        cartItem.variant.id === item.variant.id
+    );
 
     if (existingItem) {
-      existingItem.quantity += 1;
+      existingItem.quantity += item.quantity;
     } else {
-      this.cart.set([...this.cart(), { product, quantity: 1 }]);
+      this.cart.set([...this.cart(), item]);
     }
 
     this.saveCartToLocalStorage();
   }
 
-  public removeFromCart(productId: number): void {
-    this.cart.set(this.cart().filter(item => item.product.id !== productId));
+  public removeFromCart(productId: number, variantId: number): void {
+    this.cart.set(
+      this.cart().filter(
+        item => !(item.product.id === productId && item.variant.id === variantId)
+      )
+    );
     this.saveCartToLocalStorage();
   }
 
@@ -149,7 +157,7 @@ export class ShoppingCartService {
 // shopping-cart.service.ts
 public getTotalPrice(): number {
   return this.cart().reduce((total, item) => 
-    total + (item.product.price * item.quantity), 0);
+    total + (item.variant.price * item.quantity), 0);
 }
 
 public getFinalPrice(): number {
