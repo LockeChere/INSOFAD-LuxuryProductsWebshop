@@ -14,7 +14,7 @@ export class ShoppingCartService {
 
   private cart = signal<CartItem[]>([]);
 
-  private apiUrl = 'http://localhost:8080/api/giftcards'; // adjust URL as needed
+  private apiUrl = `${environment.baseApiUrl}/giftcards`;
   private appliedGiftCard = signal<GiftCard | null>(null);
 
 
@@ -147,49 +147,18 @@ export class ShoppingCartService {
 
 
 // shopping-cart.service.ts
-public calculateItemPrice(item: CartItem): number {
-  const originalPrice = item.product.price * item.quantity;
-  const giftCard = this.appliedGiftCard();
-  
-  if (!giftCard) {
-    return originalPrice;
-  }
-
-  const cartTotal = this.getTotalPrice();
-  if (cartTotal <= 0) {
-    return originalPrice;
-  }
-
-  // Bereken hoeveel korting dit item krijgt gebaseerd op zijn aandeel in het totaal
-  const discountShare = (originalPrice / cartTotal) * giftCard.value;
-  return Math.max(0, originalPrice - discountShare);
-}
-
 public getTotalPrice(): number {
   return this.cart().reduce((total, item) => 
     total + (item.product.price * item.quantity), 0);
 }
 
 public getFinalPrice(): number {
-  // Gebruik de nieuwe calculateItemPrice voor elk item
-  return this.cart().reduce((total, item) => 
-    total + this.calculateItemPrice(item), 0);
-}
+  const total = this.getTotalPrice();
+  const giftCardValue = this.appliedGiftCard()?.value ?? 0;
 
-// Helper methode om de prijs per stuk te krijgen met korting
-public getDiscountedUnitPrice(productPrice: number): number {
-  const giftCard = this.appliedGiftCard();
-  if (!giftCard) {
-    return productPrice;
-  }
+  const finalPrice = total - giftCardValue;
 
-  const cartTotal = this.getTotalPrice();
-  if (cartTotal <= 0) {
-    return productPrice;
-  }
-
-  const discountPercentage = giftCard.value / cartTotal;
-  return Math.max(0, productPrice * (1 - discountPercentage));
+  return finalPrice > 0 ? finalPrice : 0;
 }
 
 }

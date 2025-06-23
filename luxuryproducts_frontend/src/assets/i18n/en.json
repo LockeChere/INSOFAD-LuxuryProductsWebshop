@@ -1,39 +1,200 @@
 {
+  "user": {
+    "info": "Your Account"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "amount": "Quantity: ",
+    "total": "Total: $",
+    "del": "Delete",
+    "empty": "Empty Cart",
+    "checkout": "Checkout",
+    "noCart": "Your cart is empty.",
+    "warning": "Make sure to create an account to save your cart.",
+    "giftCard": "Gift card",
+    "enterGiftCard": "Enter Code",
+    "applyGiftCard": "Apply",
+    "giftCardApplied": "Gift card applied",
+    "removeGiftCard": "Remove Code"
+  },
+  "product": {
+    "buy": "Buy",
+    "price": "Price: $",
+    "add": "Add to Cart",
+    "loading": "Product is loading...",
+    "stock": "Stock: ",
+    "out-of-stock": "Product not in stock",
+    "low-stock": "Low stock",
+    "in-stock": "In stock",
+    "unavailable": "Not available"
+  },
+  "orders": {
+    "title": "Place Your Order",
+    "address": "Shipping Address:",
+    "place": "Place Order",
+    "view": "View My Orders",
+    "your-orders": "Your Orders",
+    "order": "Order #",
+    "total": "Total: $",
+    "no-user": "You are not logged in",
+    "login": "Login",
+    "register": "Register",
+    "return": "Return Order",
+    "return-form": {
+      "title": "Return Form",
+      "reason-placeholder": "Select a return reason",
+      "additional-info": "Additional Information for Return",
+      "additional-info-placeholder": "Enter any additional information about your return here",
+      "photo-upload": "Upload photo of damage",
+      "photo-help": "Upload a clear photo of the damage or defect. Maximum 5MB. Allowed formats: JPG, PNG, GIF",
+      "submit": "Submit Return Request",
+      "errors": {
+        "not-an-image": "Please select an image file",
+        "file-too-large": "File size should not exceed 5MB",
+        "submission-failed": "Failed to submit return request",
+        "not-authorized": "You are not authorized to return this order",
+        "order-not-found": "Order not found",
+        "session-expired": "Your session has expired. Please log in again",
+        "not-eligible": "This order is not eligible for return (must be within 30 days of purchase)",
+        "invalid-request": "Invalid return request. Please check your input",
+        "reason-required": "Please provide a reason for the return",
+        "reason-too-short": "Return reason must be at least 10 characters long"
+      },
+      "reasons": {
+        "wrong_size": "Incorrect size",
+        "damaged_or_defective": "Product damaged or defective",
+        "not_satisfied": "I don't like the product",
+        "differs_from_description": "Product differs from description",
+        "wrong_delivery": "Wrong delivery",
+        "wrong_color": "Wrong color",
+        "damaged_packaging": "Damaged packaging",
+        "not_home_pickup": "Not home during pickup"
+      }
+    },
+    "return-error": "Return reason is required",
+    "return-success": "Return request submitted successfully",
+    "return-status": {
+      "pending": "Return Pending",
+      "approved": "Return Approved",
+      "rejected": "Return Rejected",
+      "completed": "Return Completed"
+    }
+  },
+  "homepage": {
+    "welcome": "Welcome to Luxury Products",
+    "welcome-p": "Your destination for exquisite and high-end luxury items.",
+    "collection": "Explore Our Collection",
+    "games": "Exclusive Collections",
+    "games-p": "Discover our carefully curated selections from world-renowned designers.",
+    "consoles": "Timeless Elegance",
+    "consoles-p": "Experience the pinnacle of craftsmanship and sophisticated design.",
+    "accessories": "Premium Quality",
+    "accessories-p": "Indulge in products made from the finest materials and with meticulous attention to detail."
+  },
   "header": {
     "homepage": "Home",
     "products": "Products",
-    "cart": "Cart",
+    "cart": "Shopping Cart",
     "reg": "Register",
-    "user": "My Account",
     "admin": "Admin Panel",
-    "Send": "Send",
-    "Reason of return": "Reden van retourneren",
+    "user": "My Account",
     "logout": "Logout",
+    "login": "Login",
+    "send": "Send",
+    "cancel": "Cancel",
+    "reason-of-return": "Reason for Return",
     "close": "Close"
   },
+  "footer": {
+    "copyright": "© 2025 Luxury Products"
+  },
+  "category": {
+    "selector": "Select Category: ",
+    "all": "All",
+    "watches": "Watches",
+    "wristbands": "Bracelets",
+    "bags": "Bags",
+    "glasses": "Glasses"
+  },
   "auth": {
-    "login": "Login",
-    "logout": "Logout",
     "register": "Register",
+    "span-message-email": "Invalid email provided",
+    "span-message-password": "Password not secure enough",
+    "register-button": "Register",
     "password": "Password",
-    "password_confirm": "Confirm password",
-    "hasAccount": "Already have an account?",
-    "login-link": "Log in here"
+    "password_confirm": "Confirm Password",
+    "verification": "Verification Code",
+    "new-admin": "Register a new admin",
+    "hasAccount": "Already have an account? ",
+    "login-link": "Login here",
+    "noAccount": "Don't have an account? ",
+    "register-link": "Register here",
+    "login": "Login"
+  },
+  "blog": {
+    "header": "Swapping language",
+    "text": "This is a small begin test for how i can change the language with two buttons. :)"
+  },
+  "switch-language": {
+    "switchToNL": "Set language to Dutch",
+    "switchToEN": "Set language to English",
+    "switchToDE": "Set language to German"
   },
   "admin": {
-    "dashboard": "Management Dashboard",
-    "manage-users": "Manage Users",
-    "manage-orders": "Manage Orders",
-    "manage-returns": "Manage Returns",
+    "dashboard": "Admin Dashboard",
     "manage-products": "Manage Products",
+    "manage-orders": "Manage Orders",
+    "manage-users": "Manage Users",
+    "manage-returns": "Manage Returns",
+    "add-product": "Add New Product",
+    "existing-products": "Existing Products",
+    "product": {
+      "name": "Name",
+      "description": "Description",
+      "price": "Price",
+      "stock": "Stock",
+      "category": "Category",
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "add": "Add Product"
+    },
+    "order": {
+      "id": "Order ID",
+      "user-id": "User ID",
+      "date": "Date",
+      "status": "Status",
+      "total": "Total",
+      "actions": "Actions",
+      "view-details": "View Details",
+      "cancel": "Cancel",
+      "statuses": {
+        "pending": "Pending",
+        "processing": "Processing",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      }
+    },
+    "user": {
+      "id": "ID",
+      "email": "Email",
+      "role": "Role",
+      "actions": "Actions",
+      "view-details": "View Details",
+      "delete": "Delete",
+      "roles": {
+        "user": "User",
+        "admin": "Administrator"
+      }
+    },
     "manage-product-variants": "Manage Product Variants",
-    "manage-giftcards": "Manage Giftcards",
-    "manage-promocodes": "Manage Promocodes",
+    "manage-giftcards": "Manage Gift Cards",
+    "manage-promocodes": "Manage Promo Codes",
     "giftcard": {
-      "back": "Back to admin overview",
-      "loading": "Loading...",
+      "back": "Back",
       "tabs": {
-        "purchased": "Purchased Gift Cards",
+        "purchased": "Purchased Cards",
         "products": "Gift Card Products"
       },
       "purchased": {
@@ -44,190 +205,35 @@
         "used": "Used",
         "category": "Category",
         "actions": "Actions",
-        "edit": "Edit",
-        "delete": "Delete",
-        "save": "Save",
-        "cancel": "Cancel",
         "yes": "Yes",
         "no": "No",
-        "no-category": "No Category",
-        "empty": "No purchased gift cards found."
-      },
-      "products": {
-        "title": "Gift Card Products",
-        "create-title": "Create New Gift Card Product",
-        "value-label": "Value (€):",
-        "category-label": "Category:",
-        "image-url-label": "Image URL:",
-        "stock-label": "Stock:",
-        "create-button": "Create Gift Card Product",
-        "id": "ID",
-        "name": "Name",
-        "price": "Price",
-        "stock": "Stock",
-        "category": "Category",
-        "actions": "Actions",
         "edit": "Edit",
-        "delete": "Delete",
-        "save": "Save",
-        "cancel": "Cancel",
-        "no-category": "No Category",
-        "empty": "No gift card products found."
+        "delete": "Delete"
       }
     },
-    "user": {
-      "id": "User ID",
-      "email": "Email",
-      "role": "Role",
-      "actions": "Actions",
-      "view-details": "View Details",
-      "delete": "Delete User",
-      "roles": {
-        "user": "User",
-        "admin": "Administrator"
-      }
+    "promocode": {
+      "back-to-admin": "Back to admin overview",
+      "manage": "Here you can manage promo codes."
     },
-    "order": {
-      "id": "Order ID",
+    "returns": {
+      "manage": "Manage Returns",
+      "id": "ID",
       "user": "User",
-      "date": "Order Date",
+      "date": "Date",
       "status": "Status",
       "total": "Total",
       "actions": "Actions",
       "view-details": "View Details",
-      "cancel": "Cancel Order",
-      "statuses": {
-        "pending": "Pending",
-        "processing": "Processing",
-        "shipped": "Shipped",
-        "delivered": "Delivered",
-        "cancelled": "Cancelled"
-      }
+      "approve": "Approve",
+      "reject": "Reject",
+      "details": "Return Details",
+      "photos": "Photos"
+    },
+    "tabs": {
+      "returns": "Returns",
+      "products": "Products",
+      "orders": "Orders",
+      "users": "Users"
     }
-  },
-  "orders": {
-    "items": "Ordered Items",
-    "address": "Shipping Address",
-    "return": "Return Order",
-    "gift-card-code": "Gift Card Code",
-    "your-orders": "Your Orders",
-    "order": "Order #",
-    "total": "Total: $",
-    "return-status": {
-      "pending": "Pending",
-      "approved": "Approved",
-      "rejected": "Rejected",
-      "completed": "Completed"
-    },
-    "return-form": {
-      "title": "Request Return",
-      "reason-placeholder": "Select a reason",
-      "reasons": {
-        "wrong_size": "Wrong size",
-        "damaged_or_defective": "Damaged or defective",
-        "not_satisfied": "Not satisfied",
-        "differs_from_description": "Differs from description",
-        "wrong_delivery": "Wrong delivery",
-        "wrong_color": "Wrong color",
-        "damaged_packaging": "Damaged packaging",
-        "not_home_pickup": "No home pickup available"
-      },
-      "additional-info": "Additional information",
-      "additional-info-placeholder": "Add any additional information about your return here...",
-      "photo-upload": "Upload damage photo",
-      "photo-help": "Upload a clear photo of the damage or defect. Maximum 5MB. Allowed formats: JPG, PNG, GIF",
-      "submit": "Submit Return Request",
-      "cancel": "Cancel",
-      "errors": {
-        "not-an-image": "Please select an image file",
-        "file-too-large": "File size should not exceed 5MB",
-        "submission-failed": "Failed to submit return request"
-      },
-      "success": "Return request submitted successfully"
-    },
-    "return-error": "Please select a reason for your return",
-    "return-success": "Return request submitted successfully",
-    "return-ineligible": "This order is not eligible for return (must be within 30 days of purchase)",
-    "cancel-return": "Cancel Return",
-    "return-cancelled": "Return request successfully cancelled",
-    "return-cancel-error": "An error occurred while cancelling the return",
-    "session-expired": "Your session has expired. Please log in again.",
-    "no-permission": "You do not have permission to perform this action"
-  },
-  "buttons": {
-    "logout": "Logout"
-  },
-  "returns": {
-    "manage": "Manage Returns",
-    "id": "ID",
-    "user": "User",
-    "date": "Date",
-    "status": "Status",
-    "total": "Total",
-    "actions": "Actions",
-    "view-details": "View Details",
-    "approve": "Approve",
-    "reject": "Reject",
-    "details": "Details",
-    "photos": "Photos",
-    "status-pending": "Pending",
-    "status-approved": "Approved",
-    "status-rejected": "Rejected",
-    "status-completed": "Completed",
-    "confirm-approve": "Are you sure you want to approve this return request?",
-    "confirm-reject": "Are you sure you want to reject this return request?",
-    "approve-success": "Return request approved successfully",
-    "reject-success": "Return request rejected successfully",
-    "approve-error": "Failed to approve return request",
-    "reject-error": "Failed to reject return request"
-  },
-  "user": {
-    "info": "My account"
-  },
-  "cart": {
-    "title": "Shopping Cart",
-    "noCart": "Your cart is empty.",
-    "warning": "You must be logged in to place an order.",
-    "enterGiftCard": "Enter Code",
-    "applyGiftCard": "Apply",
-    "empty": "Empty",
-    "checkout": "Checkout",
-    "removeGiftCard": "Remove Code",
-    "giftCard": "Gift card",
-    "del": "Delete",
-    "amount": "Amount"
-  },
-  "homepage": {
-    "welcome": "Welcome to our webshop!",
-    "welcome-p": "Discover our collection of games, consoles and accessories.",
-    "collection": "View Collection",
-    "games": "Games",
-    "games-p": "Check out our wide range of games.",
-    "consoles": "Consoles",
-    "consoles-p": "Find the latest and greatest consoles here.",
-    "accessories": "Accessories",
-    "accessories-p": "Complete your setup with accessories."
-  },
-  "category": {
-    "all": "All categories",
-    "horloges": "Watches",
-    "armbanden": "Bracelets",
-    "tassen": "Bags",
-    "brillen": "Glasses",
-    "cadeaubonnen": "Giftcards",
-    "selector": "Category"
-  },
-  "product": {
-    "add": "Add to cart",
-    "name": "Name",
-    "description": "Description",
-    "price": "Price",
-    "stock": "Stock",
-    "category": "Category",
-    "buy": "Buy now",
-    "in-stock": "In stock",
-    "out-of-stock": "Out of stock",
-    "low-stock": "Low stock",
-    "unavailable": "Unavailable"
   }
-} 
+}

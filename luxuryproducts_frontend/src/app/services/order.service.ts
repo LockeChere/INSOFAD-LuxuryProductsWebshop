@@ -33,19 +33,6 @@ export class OrderService {
 
   constructor() {}
 
-  private getAuthHeaders(isMultipart: boolean = false): HttpHeaders {
-    const token = this.userService.getToken();
-    if (isMultipart) {
-      return new HttpHeaders({
-        'Authorization': `Bearer ${token}`
-      });
-    }
-    return new HttpHeaders({
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`
-    });
-  }
-
   private handleError(error: HttpErrorResponse, operation: string): Observable<never> {
     console.error(`Error during ${operation}:`, {
       error,
@@ -72,10 +59,7 @@ export class OrderService {
       return throwError(() => new Error('No user ID provided'));
     }
 
-    return this.http.get<Order[]>(`${this.apiUrl}/${userId}`, {
-      headers: this.getAuthHeaders(),
-      withCredentials: true
-    }).pipe(
+    return this.http.get<Order[]>(`${this.apiUrl}/${userId}`).pipe(
       tap(orders => console.log('Successfully fetched orders:', orders)),
       catchError(error => this.handleError(error, 'fetching orders'))
     );
@@ -93,18 +77,13 @@ export class OrderService {
       return throwError(() => new Error('No authentication token found'));
     }
 
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-
     console.log('Attempting to return order:', {
       orderId,
       reason: formData.get('reason'),
       hasPhoto: formData.has('photo')
     });
 
-    return this.http.post<ReturnResponse>(`${this.apiUrl}/${orderId}/return`, formData, { 
-      headers,
+    return this.http.post<ReturnResponse>(`${this.apiUrl}/${orderId}/return`, formData, {
       observe: 'response'  // Get the full response
     }).pipe(
       tap(response => {
@@ -132,10 +111,7 @@ export class OrderService {
    * @returns Observable met een array van bestellingen met retour status
    */
   getReturnOrders(): Observable<Order[]> {
-    return this.http.get<Order[]>(`${this.adminApiUrl}/returns`, {
-      headers: this.getAuthHeaders(),
-      withCredentials: true
-    });
+    return this.http.get<Order[]>(`${this.adminApiUrl}/returns`);
   }
 
   /**
@@ -147,11 +123,7 @@ export class OrderService {
   updateReturnStatus(orderId: number, approve: boolean): Observable<Order> {
     return this.http.put<Order>(
       `${this.adminApiUrl}/returns/${orderId}/status?approve=${approve}`,
-      {},
-      {
-        headers: this.getAuthHeaders(),
-        withCredentials: true
-      }
+      {}
     );
   }
 
@@ -161,10 +133,7 @@ export class OrderService {
    * @returns Observable met de bestelling
    */
   getOrderById(orderId: number): Observable<Order> {
-    return this.http.get<Order>(`${this.adminApiUrl}/orders/${orderId}`, {
-      headers: this.getAuthHeaders(),
-      withCredentials: true
-    });
+    return this.http.get<Order>(`${this.adminApiUrl}/orders/${orderId}`);
   }
 
   /**
@@ -190,11 +159,7 @@ export class OrderService {
 
     return this.http.post<ResponseOrderData>(
       `${this.apiUrl}/create`,
-      orderData,
-      {
-        headers: this.getAuthHeaders(),
-        withCredentials: true
-      }
+      orderData
     ).pipe(
       tap(response => console.log('Order created successfully:', response)),
       catchError(error => this.handleError(error, 'creating order'))
@@ -202,28 +167,18 @@ export class OrderService {
   }
 
   getAllOrders(): Observable<Order[]> {
-    return this.http.get<Order[]>(`${this.adminApiUrl}/orders`, {
-      headers: this.getAuthHeaders(),
-      withCredentials: true
-    });
+    return this.http.get<Order[]>(`${this.adminApiUrl}/orders`);
   }
 
   updateOrderStatus(orderId: number, status: string): Observable<Order> {
     return this.http.put<Order>(
       `${this.adminApiUrl}/orders/${orderId}/status`,
-      { status },
-      {
-        headers: this.getAuthHeaders(),
-        withCredentials: true
-      }
+      { status }
     );
   }
 
   cancelOrder(orderId: number): Observable<void> {
-    return this.http.delete<void>(`${this.adminApiUrl}/orders/${orderId}`, {
-      headers: this.getAuthHeaders(),
-      withCredentials: true
-    });
+    return this.http.delete<void>(`${this.adminApiUrl}/orders/${orderId}`);
   }
 
   private isValidOrderStatus(status: string): status is OrderStatus {
@@ -241,10 +196,7 @@ export class OrderService {
    * @returns Observable met de bijgewerkte bestelling
    */
   cancelReturn(orderId: number): Observable<Order> {
-    return this.http.delete<Order>(`${this.apiUrl}/${orderId}/return`, {
-      headers: this.getAuthHeaders(),
-      withCredentials: true
-    }).pipe(
+    return this.http.delete<Order>(`${this.apiUrl}/${orderId}/return`).pipe(
       tap(response => console.log('Return cancelled successfully:', response)),
       catchError(error => this.handleError(error, 'cancelling return'))
     );

@@ -12,7 +12,7 @@ import {NgIf, NgFor} from '@angular/common';
 @Component({
   selector: 'app-order',
   standalone: true,
-  imports: [NgIf, NgFor, TranslateModule, ReactiveFormsModule],
+  imports: [NgIf, NgFor, TranslateModule, ReactiveFormsModule, RouterModule],
   templateUrl: './order.component.html',
   styleUrls: ['./order.component.scss']
 })
@@ -20,7 +20,16 @@ export class OrderComponent {
   private orderService = inject(OrderService);
   private cartService = inject(ShoppingCartService);
   private userService = inject(UserService);
+  private loginService = inject(LoginService);
   private router = inject(Router);
+
+  isLoggedIn: boolean = false;
+
+  constructor() {
+    this.loginService.loggedIn$.subscribe((isLoggedIn: boolean) => {
+      this.isLoggedIn = isLoggedIn;
+    });
+  }
 
   protected orderForm = new FormGroup({
     "street": new FormControl("", [Validators.required]),
