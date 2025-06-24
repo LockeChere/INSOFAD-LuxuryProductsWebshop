@@ -15,7 +15,13 @@
     "enterGiftCard": "Enter Code",
     "applyGiftCard": "Apply",
     "giftCardApplied": "Gift card applied",
-    "removeGiftCard": "Remove Code"
+    "removeGiftCard": "Remove Code",
+    "promoCode": "Promo Code",
+    "enterPromoCode": "Enter promo code",
+    "applyPromoCode": "Apply",
+    "promoCodeApplied": "Promo code applied",
+    "removePromoCode": "Remove promo code",
+    "promoDiscount": "Promo Discount"
   },
   "product": {
     "buy": "Buy",
@@ -148,49 +154,40 @@
     "manage-returns": "Manage Returns",
     "add-product": "Add New Product",
     "existing-products": "Existing Products",
-    "product": {
-      "name": "Name",
-      "description": "Description",
-      "price": "Price",
-      "stock": "Stock",
-      "category": "Category",
-      "actions": "Actions",
-      "edit": "Edit",
-      "delete": "Delete",
-      "add": "Add Product"
-    },
-    "order": {
-      "id": "Order ID",
-      "user-id": "User ID",
-      "date": "Date",
-      "status": "Status",
-      "total": "Total",
-      "actions": "Actions",
-      "view-details": "View Details",
-      "cancel": "Cancel",
-      "statuses": {
-        "pending": "Pending",
-        "processing": "Processing",
-        "shipped": "Shipped",
-        "delivered": "Delivered",
-        "cancelled": "Cancelled"
-      }
-    },
-    "user": {
-      "id": "ID",
-      "email": "Email",
-      "role": "Role",
-      "actions": "Actions",
-      "view-details": "View Details",
-      "delete": "Delete",
-      "roles": {
-        "user": "User",
-        "admin": "Administrator"
-      }
-    },
     "manage-product-variants": "Manage Product Variants",
     "manage-giftcards": "Manage Gift Cards",
     "manage-promocodes": "Manage Promo Codes",
+    "promocode": {
+      "back-to-admin": "Back to admin overview",
+      "manage": "Here you can manage promo codes.",
+      "back": "Back",
+      "title": "Promo Codes",
+      "create-button": "Create New Promo Code",
+      "hide-form": "Hide Form",
+      "code": "Code",
+      "limit": "Limit",
+      "type": "Type",
+      "discount": "Discount",
+      "expiration": "Expiration Date",
+      "usage": "Usage",
+      "last-used": "Last Used",
+      "actions": "Actions",
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save",
+      "cancel": "Cancel",
+      "usage-table-title": "Used Promo Codes",
+      "user": "User",
+      "date": "Date",
+      "products": "Products",
+      "create-failed": "Failed to create promo code",
+      "update-failed": "Failed to update promo code",
+      "delete-failed": "Failed to delete promo code",
+      "code-too-short": "Code must be at least 6 characters long",
+      "code-duplicate": "This code already exists",
+      "limit-negative": "Limit cannot be negative",
+      "discount-negative": "Discount cannot be negative"
+    },
     "giftcard": {
       "back": "Back",
       "tabs": {
@@ -210,10 +207,6 @@
         "edit": "Edit",
         "delete": "Delete"
       }
-    },
-    "promocode": {
-      "back-to-admin": "Back to admin overview",
-      "manage": "Here you can manage promo codes."
     },
     "returns": {
       "manage": "Manage Returns",

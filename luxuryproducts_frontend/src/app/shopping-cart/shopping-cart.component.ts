@@ -1,10 +1,10 @@
-import {Component, inject} from '@angular/core';
-import {ShoppingCartService} from '../services/shopping-cart.service';
+import { Component, inject } from '@angular/core';
+import { ShoppingCartService } from '../services/shopping-cart.service';
 import { NgIf, NgFor } from '@angular/common';
-import {RouterModule} from '@angular/router';
-import {ToastrService} from 'ngx-toastr';
-import {TranslateModule} from '@ngx-translate/core';
-import {FormControl, ReactiveFormsModule} from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+import { TranslateModule } from '@ngx-translate/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-shopping-cart',
@@ -19,9 +19,12 @@ export class ShoppingCartComponent {
 
   cart = this.cartService.getCart();
   appliedGiftCard = this.cartService.getAppliedGiftCard();
-  giftCardCode = new FormControl('');
+  appliedPromoCode = this.cartService.getAppliedPromoCode();
 
-  protected removeProduct(productId: number): void{
+  giftCardCode = new FormControl('');
+  promoCode = new FormControl('');
+
+  protected removeProduct(productId: number): void {
     this.cartService.removeFromCart(productId);
     this.showSuccess("Product removed");
   }
@@ -41,12 +44,9 @@ export class ShoppingCartComponent {
 
   protected getOptionsPrice(selectedOptions?: { [variantId: number]: any } | any[]): number {
     if (!selectedOptions) return 0;
-
-    if (Array.isArray(selectedOptions)) {
-      return selectedOptions.reduce((sum, option) => sum + (option.price || 0), 0);
-    }
-
-    return Object.values(selectedOptions).reduce((sum: number, option: any) => sum + (option.price || 0), 0);
+    return Array.isArray(selectedOptions)
+        ? selectedOptions.reduce((sum, option) => sum + (option.price || 0), 0)
+        : Object.values(selectedOptions).reduce((sum: number, option: any) => sum + (option.price || 0), 0);
   }
 
   protected getTotalPrice(): number {
@@ -78,7 +78,28 @@ export class ShoppingCartComponent {
     this.showSuccess('Gift card removed');
   }
 
-  protected getSelectedOptionsArray(selectedOptions: {[variantId: number]: any}): any[] {
+  protected async validatePromoCode(): Promise<void> {
+    const code = this.promoCode.value;
+    if (!code) {
+      this.showError('Please enter a promo code');
+      return;
+    }
+
+    const success = await this.cartService.applyPromoCode(code);
+    if (success) {
+      this.showSuccess('Promocode applied successfully');
+      this.promoCode.reset();
+    } else {
+      this.showError('Invalid or expired promocode');
+    }
+  }
+
+  protected removePromoCode(): void {
+    this.cartService.removePromoCode();
+    this.showSuccess('Promocode removed');
+  }
+
+  protected getSelectedOptionsArray(selectedOptions: { [variantId: number]: any }): any[] {
     return Object.values(selectedOptions || {});
   }
 

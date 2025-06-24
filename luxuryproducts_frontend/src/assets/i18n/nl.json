@@ -155,16 +155,80 @@
     "manage-returns": "Retouren beheren",
     "add-product": "Nieuw Product Toevoegen",
     "existing-products": "Bestaande Producten",
-    "product": {
-      "name": "Naam",
-      "description": "Beschrijving",
-      "price": "Prijs",
-      "stock": "Voorraad",
-      "category": "Categorie",
+    "manage-product-variants": "Beheer Productvarianten",
+    "manage-giftcards": "Beheer Cadeaukaarten",
+    "manage-promocodes": "Beheer Promotiecodes",
+    "promocode": {
+      "back-to-admin": "Terug naar admin overzicht",
+      "manage": "Hier kunt u promotiecodes beheren.",
+      "back": "Terug",
+      "title": "Promotiecodes",
+      "create-button": "Nieuwe promotiecode",
+      "hide-form": "Formulier verbergen",
+      "code": "Code",
+      "limit": "Gebruik limiet",
+      "type": "Korting type",
+      "discount": "Korting",
+      "expiration": "Vervaldatum",
+      "usage": "Gebruik",
+      "last-used": "Laatst gebruikt",
       "actions": "Acties",
       "edit": "Bewerken",
       "delete": "Verwijderen",
-      "add": "Product Toevoegen"
+      "edit-title": "Promocode bewerken",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "usage-table-title": "Gebruikte promotiecodes",
+      "user": "Gebruiker",
+      "date": "Datum",
+      "products": "Producten",
+      "create-failed": "Aanmaken van promotiecode mislukt",
+      "update-failed": "Bijwerken van promotiecode mislukt",
+      "delete-failed": "Verwijderen van promotiecode mislukt",
+      "code-too-short": "Code moet minstens 6 tekens lang zijn",
+      "code-duplicate": "Deze code bestaat al",
+      "limit-negative": "Limiet mag niet negatief zijn",
+      "discount-negative": "Korting mag niet negatief zijn"
+    },
+    "giftcard": {
+      "back": "Terug",
+      "tabs": {
+        "purchased": "Aangeschafte Kaarten",
+        "products": "Cadeaukaart Producten"
+      },
+      "purchased": {
+        "title": "Aangeschafte Cadeaukaarten",
+        "id": "ID",
+        "code": "Code",
+        "value": "Waarde",
+        "used": "Gebruikt",
+        "category": "Categorie",
+        "actions": "Acties",
+        "yes": "Ja",
+        "no": "Nee",
+        "edit": "Bewerken",
+        "delete": "Verwijderen"
+      }
+    },
+    "returns": {
+      "manage": "Beheer Retouren",
+      "id": "ID",
+      "user": "Gebruiker",
+      "date": "Datum",
+      "status": "Status",
+      "total": "Totaal",
+      "actions": "Acties",
+      "view-details": "Details bekijken",
+      "approve": "Goedkeuren",
+      "reject": "Afwijzen",
+      "details": "Retourdetails",
+      "photos": "Foto's"
+    },
+    "tabs": {
+      "returns": "Retouren",
+      "products": "Producten",
+      "orders": "Bestellingen",
+      "users": "Gebruikers"
     },
     "order": {
       "id": "Bestelling ID",
@@ -194,53 +258,6 @@
         "user": "Gebruiker",
         "admin": "Administrator"
       }
-    },
-    "manage-product-variants": "Beheer Productvarianten",
-    "manage-giftcards": "Beheer Cadeaukaarten",
-    "manage-promocodes": "Beheer Promotiecodes",
-    "giftcard": {
-      "back": "Terug",
-      "tabs": {
-        "purchased": "Aangeschafte Kaarten",
-        "products": "Cadeaukaart Producten"
-      },
-      "purchased": {
-        "title": "Aangeschafte Cadeaukaarten",
-        "id": "ID",
-        "code": "Code",
-        "value": "Waarde",
-        "used": "Gebruikt",
-        "category": "Categorie",
-        "actions": "Acties",
-        "yes": "Ja",
-        "no": "Nee",
-        "edit": "Bewerken",
-        "delete": "Verwijderen"
-      }
-    },
-    "promocode": {
-      "back-to-admin": "Terug naar admin overzicht",
-      "manage": "Hier kunt u promotiecodes beheren."
-    },
-    "returns": {
-      "manage": "Beheer Retouren",
-      "id": "ID",
-      "user": "Gebruiker",
-      "date": "Datum",
-      "status": "Status",
-      "total": "Totaal",
-      "actions": "Acties",
-      "view-details": "Details bekijken",
-      "approve": "Goedkeuren",
-      "reject": "Afwijzen",
-      "details": "Retourdetails",
-      "photos": "Foto's"
-    },
-    "tabs": {
-      "returns": "Retouren",
-      "products": "Producten",
-      "orders": "Bestellingen",
-      "users": "Gebruikers"
     }
   }
 }
