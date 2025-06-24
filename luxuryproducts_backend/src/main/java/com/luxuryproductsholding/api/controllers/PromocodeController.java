@@ -14,7 +14,6 @@ public class PromocodeController {
 
     private final PromocodeDAO promocodeDAO;
 
-    // Constructor (zonder Lombok)
     public PromocodeController(PromocodeDAO promocodeDAO) {
         this.promocodeDAO = promocodeDAO;
     }
@@ -32,20 +31,20 @@ public class PromocodeController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createPromocode(@RequestBody PromocodeDTO promocodeDTO) {
+    public ResponseEntity<Void> createPromocode(@RequestBody PromocodeDTO promocodeDTO) {
         promocodeDAO.createPromocode(promocodeDTO);
-        return ResponseEntity.ok("Promocode created successfully");
+        return ResponseEntity.status(201).build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteById(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteById(@PathVariable Long id) {
         promocodeDAO.deleteById(id);
-        return ResponseEntity.ok("Promocode deleted successfully");
+        return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<String> updatePromocode(@PathVariable Long id, @RequestBody PromocodeDTO promocodeDTO) {
+    public ResponseEntity<Void> updatePromocode(@PathVariable Long id, @RequestBody PromocodeDTO promocodeDTO) {
         promocodeDAO.updatePromocode(promocodeDTO, id);
-        return ResponseEntity.ok("Updated promocode with id: " + id);
+        return ResponseEntity.noContent().build();
     }
 }
