@@ -5,6 +5,8 @@ import com.luxuryproductsholding.api.DTO.VariantDTO;
 import com.luxuryproductsholding.api.models.Variant;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class VariantService {
 
@@ -27,6 +29,11 @@ public class VariantService {
                 variantDTO.getStock(),
                 variantDTO.getType());
         this.variantRepository.save(variant);
+    }
+
+    public List<Variant> getAllVariants() {
+        List<Variant> variants = this.variantRepository.findAll();
+        return variants;
     }
 }
 

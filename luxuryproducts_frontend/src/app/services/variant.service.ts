@@ -10,8 +10,8 @@ export class VariantService {
   private apiUrl = 'http://localhost:8080/api/variants';
   constructor(private http: HttpClient) {}
 
-  deleteVariant(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  deleteVariant(productId: number, variantId: number): Observable<void> {
+    return this.http.delete<void>(`/api/products/${productId}/variants/${variantId}`);
   }
 
 
@@ -23,11 +23,11 @@ export class VariantService {
     return this.http.get<Variant[]>(this.apiUrl);
   }
 
-  createVariant(variant: Variant): Observable<Variant> {
-    return this.http.post<Variant>(this.apiUrl, variant);
+  createVariant(productId: number, variant: any): Observable<any> {
+    return this.http.post<any>(`http://localhost:8080/api/products/${productId}/variants`, variant);
   }
 
-  updateVariants(productId: number, variants: Variant[]): Observable<void> {
-    return this.http.put<void>(`http://localhost:8080/api/products/${productId}/variants`, variants);
+  updateVariants(productId: number, variants: any[]): Observable<any> {
+    return this.http.put<any>(`http://localhost:8080/api/products/${productId}/variants`, variants);
   }
 }

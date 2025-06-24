@@ -77,40 +77,46 @@ export class ProductEditComponent implements OnInit {
 }
 
   addVariant(): void {
-  const newVariant: Variant = {
-    id: 0, 
-    sku: '',
-    color: '',
-    price: 0,
-    stock: 0,
-    type: '',
-  };
-  this.product.variants.push(newVariant);
-}
+    const newVariant = {
+      sku: '',
+      color: '',
+      type: '',
+      price: 0,
+      currency: 'EUR',
+      stock: 0,
+      id: 0
+    };
+
+    this.product.variants.push(newVariant);
+  }
 
   deleteVariant(variantId: number, index: number): void {
-  if (!confirm('Are you sure you want to delete this variant?')) return;
+    if (!confirm('Are you sure you want to delete this variant?')) return;
 
-  this.variantService.deleteVariant(variantId).subscribe({
-    next: () => {
-      this.product.variants.splice(index, 1);
-    },
-    error: (err: any) => {
-      console.error('Failed to delete variant', err);
-    }
-  });
-}
+    const productId = this.product.id;
+
+    this.variantService.deleteVariant(productId, variantId).subscribe({
+      next: () => {
+        this.product.variants.splice(index, 1);
+      },
+      error: (err: any) => {
+        console.error('Failed to delete variant', err);
+      }
+    });
+  }
 
   saveVariants(): void {
-  this.variantService.updateVariants(this.product.id, this.product.variants).subscribe({
-    next: () => {
-      console.log('Variants saved successfully');
-      this.closeEditModal();
-      this.loadProduct(this.product.id);
-    },
-    error: (err: any) => {
-      console.error('Failed to save variants', err);
-    }
-  });
-}
+    const cleanedVariants = this.product.variants
+      .filter(v => v && v.sku && v.sku.trim() !== '');
+
+    this.variantService.updateVariants(this.product.id, cleanedVariants).subscribe({
+      next: () => {
+        console.log('Variants updated successfully');
+        this.closeEditModal();
+      },
+      error: (error) => {
+        console.error('Failed to update variants', error);
+      }
+    });
+  }
 }
