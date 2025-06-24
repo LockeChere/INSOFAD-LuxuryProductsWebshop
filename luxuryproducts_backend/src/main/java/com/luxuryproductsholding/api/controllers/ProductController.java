@@ -1,10 +1,15 @@
 package com.luxuryproductsholding.api.controllers;
 
 import com.luxuryproductsholding.api.DAO.ProductDAO;
+import com.luxuryproductsholding.api.DTO.VariantDTO;
 import com.luxuryproductsholding.api.models.Category;
 import com.luxuryproductsholding.api.models.Product;
+import com.luxuryproductsholding.api.models.Variant;
+import com.luxuryproductsholding.api.services.VariantService;
+import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -16,6 +21,7 @@ import java.util.Optional;
 public class ProductController {
 
     private ProductDAO productDAO;
+    private VariantService variantService;
 
     public ProductController(ProductDAO productDAO) {
         this.productDAO = productDAO;
@@ -30,5 +36,29 @@ public class ProductController {
     @GetMapping("/{id}")
     public ResponseEntity<Product> getProductById(@PathVariable long id) {
         return ResponseEntity.ok(productDAO.getProductById(id));
+    }
+
+    @GetMapping("/{id}/variants")
+    public ResponseEntity<List<Variant>> getAllVariantsByProduct(@PathVariable long id) {
+        List<Variant> variants = this.productDAO.getAllVariantsByProductId(id);
+        return ResponseEntity.ok(variants);
+    }
+
+    @DeleteMapping("/{id}/variants/{variantId}")
+    public ResponseEntity<Void> deleteVariantById(@PathVariable long id, @PathVariable long variantId) {
+        this.productDAO.deleteVariantById(id, variantId);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{id}/variants")
+    public ResponseEntity<Void> createVariant(@PathVariable long id, @RequestBody VariantDTO variantDTO) {
+        this.productDAO.createVariant(id, variantDTO);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}/variants")
+    public ResponseEntity<String> updateProductVariants(@PathVariable long id, @RequestBody List<VariantDTO> variantDTOs) {
+        productDAO.updateProductVariantsById(id, variantDTOs);
+        return ResponseEntity.noContent().build();
     }
 }
