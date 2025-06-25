@@ -39,7 +39,6 @@ public class SecurityConfig {
                         .requestMatchers("/admin/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers("/variants/**").permitAll()
                         .requestMatchers("/api/variants/**").hasAuthority("ROLE_ADMIN")
-                        .requestMatchers("/products/**/variants").hasAuthority("ROLE_ADMIN")
                         .requestMatchers("/orders/**").authenticated()
                         .anyRequest().authenticated()
                 )
