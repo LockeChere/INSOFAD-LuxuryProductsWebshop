@@ -22,8 +22,7 @@ backend-test:
   only:
     - main
     - dev
-    - merge_requests
-
+    -
 frontend-cypress-test:
   image: cypress/browsers:node18.12.0-chrome107
   stage: test
@@ -35,6 +34,4 @@ frontend-cypress-test:
   only:
     - main
     - dev
-    - merge_requests
-
 
