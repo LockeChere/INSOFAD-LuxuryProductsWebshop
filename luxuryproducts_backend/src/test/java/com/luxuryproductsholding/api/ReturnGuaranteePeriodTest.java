@@ -85,7 +85,7 @@ class ReturnGuaranteePeriodTest {
         Order result = response.getBody();
         assertNotNull(result);
         assertEquals(Order.ReturnStatus.PENDING, result.getReturnStatus());
-        assertEquals(ReturnReason.DAMAGED_ON_ARRIVAL.getDescription(), result.getReturnReason());
+        assertEquals(ReturnReason.DAMAGED_ON_ARRIVAL.name(), result.getReturnReason());
         verify(orderRepository).save(any(Order.class));
     }
 

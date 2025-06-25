@@ -367,7 +367,9 @@ public class OrderService {
 
         // Set return status and reason
         order.setReturnStatus(Order.ReturnStatus.PENDING);
-        order.setReturnReason(reason); // Store the enum value
+        // Sla altijd de enum naam op als return reason
+        ReturnReason returnReason = ReturnReason.fromString(reason);
+        order.setReturnReason(returnReason != null ? returnReason.name() : reason);
         orderRepository.save(order);
 
         return ResponseEntity.ok(order);

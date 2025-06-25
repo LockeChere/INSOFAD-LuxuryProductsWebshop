@@ -47,8 +47,7 @@ frontend-cypress-test:
   stage: test
   image: cypress/included:13.7.3
   script:
-    - cd luxuryproducts_frontend
-    - npx cypress run
+    - npx cypress run --project luxuryproducts_frontend
   only:
     - main
     - dev
