@@ -50,10 +50,9 @@ backend-test:
 # Frontend Cypress Tests
 frontend-cypress-test:
   stage: test
-  image: cypress/browsers:node18.12.0-chrome107-ff107
+  image: cypress/included:13.7.3
   script:
     - cd luxuryproducts_frontend
-    - npm ci
     - npx cypress run
   artifacts:
     when: always
