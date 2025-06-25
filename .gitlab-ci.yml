@@ -37,11 +37,6 @@ backend-test:
   script:
     - cd luxuryproducts_backend
     - mvn clean test
-  artifacts:
-    reports:
-      junit: luxuryproducts_backend/target/surefire-reports/TEST-*.xml
-    paths:
-      - luxuryproducts_backend/target/surefire-reports/
   only:
     - main
     - dev
@@ -54,11 +49,6 @@ frontend-cypress-test:
   script:
     - cd luxuryproducts_frontend
     - npx cypress run
-  artifacts:
-    when: always
-    paths:
-      - luxuryproducts_frontend/cypress/videos/
-      - luxuryproducts_frontend/cypress/screenshots/
   only:
     - main
     - dev
