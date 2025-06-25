@@ -28,6 +28,7 @@ frontend-cypress-test:
   stage: test
   before_script:
     - cd luxuryproducts_frontend
+    - npm install -g wait-on
     - npm install
   script:
     - npm ci
