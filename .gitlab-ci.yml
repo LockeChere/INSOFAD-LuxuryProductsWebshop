@@ -25,7 +25,7 @@ backend-test:
     - merge_requests
 
 frontend-cypress-test:
-  image: cypress/browsers:22.1.0-firefox-122.0
+  image: cypress/browsers:node20.8.3-chrome120-ff120
   stage: test
   script:
     - cd luxuryproducts_frontend
