@@ -25,13 +25,13 @@ backend-test:
     - merge_requests
 
 frontend-cypress-test:
-  image: cypress/browsers:node18.16.0-chrome113-ff113
+  image: cypress/included:13.7.3
   stage: test
   script:
     - cd luxuryproducts_frontend
     - npm ci
     - npm start &
-    - npx cypress run --browser firefox
+    - npx cypress run
   only:
     - main
     - dev
