@@ -27,15 +27,11 @@ backend-test:
 frontend-cypress-test:
   image: cypress/browsers:node18.12.0-chrome107
   stage: test
-  before_script:
-    - cd luxuryproducts_frontend
-    - npm install
-
   script:
-    - npm run start &
-    - wait-on http://localhost:4200/
     - cd luxuryproducts_frontend
-    - cypress run
+    - npm run start &
+    - npx wait-on http://localhost:4200/
+    - npx cypress run
   only:
     - main
     - dev
