@@ -76,11 +76,9 @@ public class Seeder {
                 product.setName(dto.getName());
                 product.setDescription(dto.getDescription());
 
-                // Fix image URL: set prefix "/images/" + just filename (no folders)
                 String imageUrl = null;
                 if (dto.getImageUrls() != null && !dto.getImageUrls().isEmpty()) {
                     String originalImageUrl = dto.getImageUrls().get(0);
-                    // Extract filename from originalImageUrl (assuming it's a full or relative path)
                     String fileName = originalImageUrl.substring(originalImageUrl.lastIndexOf('/') + 1);
                     imageUrl = "/images/" + fileName;
                 }
@@ -97,7 +95,6 @@ public class Seeder {
                 product.setPrice(price);
                 product.setStock(totalStock);
 
-                // Important: initialize variants list before adding variants
                 product.setVariants(new java.util.ArrayList<>());
 
                 if (dto.getVariants() != null) {
@@ -120,7 +117,6 @@ public class Seeder {
             e.printStackTrace();
         }
 
-        // Seed admin user and gift cards as before
         String encodedPassword = passwordEncoder.encode("Robbertbob1!");
         CustomUser adminUser = new CustomUser("admin@bob.nl", encodedPassword, "ROLE_ADMIN");
         userRepository.save(adminUser);
