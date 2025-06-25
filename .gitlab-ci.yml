@@ -33,7 +33,7 @@ cache:
 # Backend JUnit Tests
 backend-test:
   stage: test
-  image: maven:3.9.6-openjdk-17
+  image: maven:3.9.6-eclipse-temurin-17
   script:
     - cd luxuryproducts_backend
     - mvn clean test
