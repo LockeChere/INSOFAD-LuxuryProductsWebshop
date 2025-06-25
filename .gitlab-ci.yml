@@ -25,13 +25,17 @@ backend-test:
     - merge_requests
 
 frontend-cypress-test:
-  image: cypress/included:13.7.3
+  image: cypress:latest
   stage: test
-  script:
+  before_script:
     - cd luxuryproducts_frontend
-    - npm ci
-    - npm start &
-    - npx cypress run
+    - npm install
+
+  script:
+    - npm run start &
+    - wait-on http://localhost:4200/
+    - cd luxuryproducts_frontend
+    - cypress run
   only:
     - main
     - dev
