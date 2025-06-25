@@ -24,16 +24,17 @@ backend-test:
     - dev
     - merge_requests
 
-# Frontend Cypress Tests
 frontend-cypress-test:
+  image: cypress/browsers:22.1.0-firefox-122.0
   stage: test
-  image: cypress/included:13.7.3
   script:
-    - ls -l luxuryproducts_frontend
-    - cat luxuryproducts_frontend/cypress.config.js || echo "No cypress.config.js"
-    - cat luxuryproducts_frontend/cypress.json || echo "No cypress.json"
-    - npx cypress run --project luxuryproducts_frontend
+    - cd luxuryproducts_frontend
+    - npm ci
+    - npm start &
+    - npx cypress run --browser firefox
   only:
     - main
     - dev
-    - merge_requests 
+    - merge_requests
+
+
