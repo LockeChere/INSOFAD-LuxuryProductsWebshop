@@ -1,7 +1,8 @@
-import {Injectable, signal, effect, inject} from '@angular/core';
-import {Product} from '../models/Product';
-import {CartItem} from '../models/CartItem';
+import { Injectable, signal, effect, inject } from '@angular/core';
+import { Product } from '../models/Product';
+import { CartItem } from '../models/CartItem';
 import { GiftCard } from '../models/GiftCard';
+import { Promocode } from '../models/Promocode';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 
@@ -10,13 +11,14 @@ import { environment } from '../../environments/environment';
 })
 export class ShoppingCartService {
   private httpClient = inject(HttpClient);
-    private userId: string | null = null;
+  private userId: string | null = null;
 
   private cart = signal<CartItem[]>([]);
-
-  private apiUrl = `${environment.baseApiUrl}/giftcards`;
   private appliedGiftCard = signal<GiftCard | null>(null);
+  private appliedPromoCode = signal<Promocode | null>(null);
 
+  private giftCardApiUrl = `${environment.baseApiUrl}/giftcards`;
+  private promoCodeApiUrl = `${environment.baseApiUrl}/promocode`;
 
   constructor(private http: HttpClient) {
     const savedUserId = localStorage.getItem('loggedInUserId');
@@ -35,9 +37,9 @@ export class ShoppingCartService {
     return this.appliedGiftCard;
   }
 
-   public async applyGiftCard(code: string): Promise<boolean> {
+  public async applyGiftCard(code: string): Promise<boolean> {
     try {
-      const response = await this.http.post<GiftCard>(`${this.apiUrl}/redeem`, { code }).toPromise();
+      const response = await this.http.post<GiftCard>(`${this.giftCardApiUrl}/redeem`, { code }).toPromise();
       if (response) {
         this.appliedGiftCard.set(response);
         return true;
@@ -53,7 +55,38 @@ export class ShoppingCartService {
     this.appliedGiftCard.set(null);
   }
 
+  // Promocode
+  public getAppliedPromoCode() {
+    return this.appliedPromoCode;
+  }
 
+  public async applyPromoCode(code: string): Promise<boolean> {
+    try {
+      const promo = await this.http.get<Promocode>(`${this.promoCodeApiUrl}/${code}`).toPromise();
+
+      if (promo) {
+        const today = new Date();
+        const expirationDate = new Date(promo.expirationDate);
+
+        if (promo.limit > 0 && expirationDate >= today) {
+          this.appliedPromoCode.set(promo);
+          return true;
+        }
+      }
+
+      return false;
+    } catch (error) {
+      console.error('Error validating promocode:', error);
+      return false;
+    }
+  }
+
+
+  public removePromoCode(): void {
+    this.appliedPromoCode.set(null);
+  }
+
+  // Gebruiker
   public setUser(userId: string): void {
     this.userId = userId;
     localStorage.setItem('loggedInUserId', userId);
@@ -64,6 +97,7 @@ export class ShoppingCartService {
     return this.cart;
   }
 
+  // Cart functionaliteit
   public addToCart(product: Product): void {
     const existingItem = this.cart().find(item => item.product.id === product.id);
 
@@ -102,7 +136,6 @@ export class ShoppingCartService {
   }
 
   public clearCart(): void {
-
     const currentGiftCard = this.appliedGiftCard();
     if (currentGiftCard) {
       this.httpClient.post(`${environment.baseApiUrl}/giftcards/unreserve`, { code: currentGiftCard.code })
@@ -117,11 +150,33 @@ export class ShoppingCartService {
     }
     this.cart.set([]);
     this.saveCartToLocalStorage();
-    this.appliedGiftCard.set(null);
-    this.removeGiftCard();
-    
   }
 
+  // Berekeningen
+  public getTotalPrice(): number {
+    return this.cart().reduce((total, item) =>
+        total + (item.product.price * item.quantity), 0);
+  }
+
+  public getFinalPrice(): number {
+    let total = this.getTotalPrice();
+
+    const giftCardValue = this.appliedGiftCard()?.value ?? 0;
+    total -= giftCardValue;
+
+    const promo = this.appliedPromoCode();
+    if (promo) {
+      if (promo.type === 'percentage') {
+        total -= total * (promo.discount / 100);
+      } else {
+        total -= promo.discount;
+      }
+    }
+
+    return total > 0 ? parseFloat(total.toFixed(2)) : 0;
+  }
+
+  // Local Storage
   private saveCartToLocalStorage(): void {
     if (this.userId) {
       const key = this.getCartKey();
@@ -141,24 +196,4 @@ export class ShoppingCartService {
   private getCartKey(): string {
     return `shoppingCart_${this.userId}`;
   }
-
-
-
-
-
-// shopping-cart.service.ts
-public getTotalPrice(): number {
-  return this.cart().reduce((total, item) => 
-    total + (item.product.price * item.quantity), 0);
-}
-
-public getFinalPrice(): number {
-  const total = this.getTotalPrice();
-  const giftCardValue = this.appliedGiftCard()?.value ?? 0;
-
-  const finalPrice = total - giftCardValue;
-
-  return finalPrice > 0 ? finalPrice : 0;
-}
-
 }
