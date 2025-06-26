@@ -187,7 +187,7 @@ describe('Invalid Gift Card Test', () => {
     cy.log('Looking for gift card or discount code section');
 
     // Try to find the input field directly without relying on specific text
-    cy.get('[data-cy="giftcard-input"], input[placeholder*="gift"], input[placeholder*="code"], input[placeholder*="discount"], input[placeholder*="coupon"]')
+    cy.get('[data-cy="giftcard-input"]')
       .should('be.visible')
       .clear()
       .then($input => {
