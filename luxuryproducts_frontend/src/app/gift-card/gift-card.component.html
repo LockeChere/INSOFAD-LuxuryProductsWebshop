@@ -5,6 +5,7 @@
     <p>ID: {{ card.id }}</p>
     <p>Waarde: €{{ card.value }}</p>
     <p>Status: {{ card.used ? 'Gebruikt' : 'Beschikbaar' }}</p>
+    <button (click)="addToCart(card)" data-cy="giftcard-add-to-cart-btn">Toevoegen aan winkelwagen</button>
   </div>
 </div>
 
