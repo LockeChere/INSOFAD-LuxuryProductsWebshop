@@ -130,7 +130,7 @@ describe('Invalid Gift Card Test', () => {
     cy.wait('@login');
     cy.wait('@getUserDetails');
 
-    // Check if we're on the products page
+    // Check if we're on the products pages
     cy.url().should('include', '/products');
     cy.wait('@getProducts');
   }

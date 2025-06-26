@@ -3,7 +3,7 @@
     {
       "id": 10,
       "name": "Gift Card €50",
-      "description": "Gift card with a value of €50",
+      "description": "Gift cards with a value of €50",
       "price": 50.00,
       "stock": 10,
       "category": "Gift Cards",

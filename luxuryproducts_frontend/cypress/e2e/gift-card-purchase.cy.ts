@@ -13,7 +13,7 @@ describe('Gift Card Purchase Test', () => {
   it('should login, purchase a gift card, and complete checkout', () => {
     setupMockResponses();
 
-    // Visit login page
+    // Visit login pages
     cy.visit('/login');
 
     // Perform login

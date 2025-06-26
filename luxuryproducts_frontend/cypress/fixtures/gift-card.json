@@ -7,6 +7,6 @@
     "categoryId": 1
   },
   "invalidGiftCard": {
-    "error": "Invalid gift card code or gift card already used"
+    "error": "Invalid gift card code"
   }
 }
