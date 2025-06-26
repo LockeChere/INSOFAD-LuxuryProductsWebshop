@@ -1,4 +1,5 @@
 import {OrderItem} from './OrderItem';
+import {Promocode} from "./Promocode";
 
 export type ReturnStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'COMPLETED';
 
@@ -25,6 +26,7 @@ export interface Order {
   returnReason?: string;
   totalAmount?: number;
   userEmail?: string;
+  promocode?: Promocode | null;
 }
 
 export type OrderStatus = 'PENDING' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
