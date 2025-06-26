@@ -19,23 +19,16 @@ backend-test:
   script:
     - cd luxuryproducts_backend
     - mvn clean test
-  only:
-    - main
-    - dev
-    
+
 frontend-cypress-test:
-  image: cypress/browsers:node18.19.0-chrome119
+  image: cypress/browsers:latest
   stage: test
   before_script:
     - cd luxuryproducts_frontend
-    - npm install -g wait-on
     - npm install
+    - npm install -g wait-on
   script:
-    - npm ci
-    - npm run start &
-    - npx wait-on http://localhost:4200/
+    - npm run start -- --host 0.0.0.0 --port 4200 &
+    - wait-on --timeout 60000 http-get://localhost:4200
     - npx cypress run
-  only:
-    - main
-    - dev
 
