@@ -29,6 +29,7 @@
     "unavailable": "Niet beschikbaar"
   },
   "orders": {
+    "copy-success": "Code gekopieerd!",
     "title": "Plaats je bestelling",
     "address": "Verzendadres:",
     "place": "Plaats bestelling",
@@ -245,7 +246,8 @@
         "shipped": "Verzonden",
         "delivered": "Geleverd",
         "cancelled": "Geannuleerd"
-      }
+      },
+      "giftcardcode": "Cadeaubon code"
     },
     "user": {
       "id": "ID",

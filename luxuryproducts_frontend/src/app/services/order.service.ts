@@ -146,6 +146,16 @@ export class OrderService {
     const cartItems = this.cartService.getCart()();
     console.log('Creating order with token:', localStorage.getItem('authToken') ? 'Token present' : 'No token');
 
+    // Get the applied gift card if any
+    const appliedGiftCard = this.cartService.getAppliedGiftCard()();
+
+    // Log cart information
+    console.log('Cart items:');
+    cartItems.forEach(item => {
+      console.log(`Item: ${item.product.name}, Price: ${item.product.price}, Quantity: ${item.quantity}, Total: ${item.product.price * item.quantity}`);
+    });
+
+    // Create order data with original prices (no discount applied here)
     const orderData: OrderRequest = {
       userId,
       shippingAddress,
@@ -157,11 +167,35 @@ export class OrderService {
       }))
     };
 
+    // Log the prices being sent to the backend
+    console.log('Cart items being sent to backend:');
+    orderData.orderItems.forEach(item => {
+      console.log(`Item: ${item.productName}, Price: ${item.price}, Quantity: ${item.quantity}, Total: ${item.price * item.quantity}`);
+    });
+
+    // Calculate and log the total order value being sent to the backend
+    const totalOrderValue = orderData.orderItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    console.log('Total order value being sent to backend:', totalOrderValue);
+
+    // Add gift card code if one is applied
+    if (appliedGiftCard) {
+      orderData.appliedGiftCardCode = appliedGiftCard.code;
+      console.log('Applied gift card:', {
+        code: appliedGiftCard.code,
+        value: appliedGiftCard.value
+      });
+    }
+
     return this.http.post<ResponseOrderData>(
       `${this.apiUrl}/create`,
       orderData
     ).pipe(
-      tap(response => console.log('Order created successfully:', response)),
+      tap(response => {
+        console.log('Order created successfully:', response);
+        // Clear the cart and remove applied gift card after successful order
+        this.cartService.clearCart();
+        this.cartService.removeGiftCard();
+      }),
       catchError(error => this.handleError(error, 'creating order'))
     );
   }
