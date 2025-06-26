@@ -1,0 +1,34 @@
+stages:
+  - test
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: "/certs"
+
+# Cache dependencies
+cache:
+  paths:
+    - luxuryproducts_backend/.m2/repository/
+    - luxuryproducts_frontend/node_modules/
+
+# Backend JUnit Tests
+backend-test:
+  stage: test
+  image: maven:3.9.6-eclipse-temurin-17
+  script:
+    - cd luxuryproducts_backend
+    - mvn clean test
+
+frontend-cypress-test:
+  image: cypress/browsers:latest
+  stage: test
+  before_script:
+    - cd luxuryproducts_frontend
+    - npm install
+    - npm install -g wait-on
+  script:
+    - npm run start -- --host 0.0.0.0 --port 4200 &
+    - wait-on --timeout 60000 http-get://localhost:4200
+    - npx cypress run
+

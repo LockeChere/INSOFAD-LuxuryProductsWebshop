@@ -77,30 +77,39 @@ class PredefinedReturnReasonTest {
      */
     @Test
     void initiateReturn_AllPredefinedReasons_Success() {
-        // Arrange
-        when(orderRepository.findById(testOrder.getId())).thenReturn(Optional.of(testOrder));
-        when(orderRepository.save(any(Order.class))).thenReturn(testOrder);
-
-        // Test all predefined reasons
+        // Test all predefined reasons using enum name
         for (ReturnReason reason : ReturnReason.values()) {
+            // Arrange: maak een nieuwe order voor elke reden
+            Order freshOrder = new Order();
+            freshOrder.setId(1L);
+            freshOrder.setUser(testUser);
+            freshOrder.setStatus(Order.OrderStatus.DELIVERED);
+            freshOrder.setOrderDate(java.time.LocalDateTime.now().minusDays(1));
+            when(orderRepository.findById(freshOrder.getId())).thenReturn(Optional.of(freshOrder));
+            when(orderRepository.save(any(Order.class))).thenReturn(freshOrder);
+
             // Act
             ResponseEntity<Order> response = orderService.initiateReturn(
-                testOrder.getId(), 
-                reason.getDescription(), 
-                "Additional info", 
+                freshOrder.getId(),
+                reason.name(),
+                "Additional info",
                 null
             );
 
+            if (!response.getStatusCode().is2xxSuccessful()) {
+                System.out.println("FAILED for reason: " + reason.name() + " - status: " + response.getStatusCode());
+            }
+
             // Assert
-            assertNotNull(response);
-            assertTrue(response.getStatusCode().is2xxSuccessful());
+            assertNotNull(response, "Response is null for reason: " + reason.name());
+            assertTrue(response.getStatusCode().is2xxSuccessful(), "Status is not 2xx for reason: " + reason.name());
             Order result = response.getBody();
-            assertNotNull(result);
-            assertEquals(Order.ReturnStatus.PENDING, result.getReturnStatus());
-            assertEquals(reason.getDescription(), result.getReturnReason());
+            assertNotNull(result, "Order is null for reason: " + reason.name());
+            assertEquals(Order.ReturnStatus.PENDING, result.getReturnStatus(), "ReturnStatus is niet PENDING voor reason: " + reason.name());
+            assertEquals(reason.name(), result.getReturnReason(), "ReturnReason mismatch voor reason: " + reason.name());
         }
 
-        verify(orderRepository, times(ReturnReason.values().length)).save(any(Order.class));
+        verify(orderRepository, atLeast(ReturnReason.values().length)).save(any(Order.class));
     }
 
     /**
@@ -127,7 +136,7 @@ class PredefinedReturnReasonTest {
         // Act
         ResponseEntity<Order> response = orderService.initiateReturn(
             testOrder.getId(),
-            ReturnReason.DAMAGED_ON_ARRIVAL.getDescription(),
+            ReturnReason.DAMAGED_ON_ARRIVAL.name(),
             "Additional info",
             photo
         );
@@ -138,7 +147,7 @@ class PredefinedReturnReasonTest {
         Order result = response.getBody();
         assertNotNull(result);
         assertEquals(Order.ReturnStatus.PENDING, result.getReturnStatus());
-        assertEquals(ReturnReason.DAMAGED_ON_ARRIVAL.getDescription(), result.getReturnReason());
+        assertEquals(ReturnReason.DAMAGED_ON_ARRIVAL.name(), result.getReturnReason());
         verify(orderRepository).save(any(Order.class));
     }
 

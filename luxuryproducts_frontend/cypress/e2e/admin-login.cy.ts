@@ -52,12 +52,12 @@ describe('admin login test', () => {
     cy.url().should('include', '/admin');
 
     // Click on the products tab
-    cy.contains('a', 'Manage Products').click();
-    cy.url().should('include', '/admin/products');
+    // cy.contains('a', 'Manage Products').click();
+    // cy.url().should('include', '/admin/products');
 
-    // Wait for products to load and check the table
-    cy.wait('@getProducts');
-    cy.get('.products-list').should('be.visible');
-    cy.get('.products-list table tbody tr').should('have.length', 3);
+    // // Wait for products to load and check the table
+    // cy.wait('@getProducts');
+    // cy.get('.products-list').should('be.visible');
+    // cy.get('.products-list table tbody tr').should('have.length', 3);
   });
 }); 

@@ -38,7 +38,7 @@ public class JWTUtil {
     }
 
     private Date createExpirationDate(){
-        int expirationHours = 6;
+        int expirationHours = 500;
         Calendar appendableDate = Calendar.getInstance();
         appendableDate.setTime(new Date());
         appendableDate.add(Calendar.HOUR, expirationHours);

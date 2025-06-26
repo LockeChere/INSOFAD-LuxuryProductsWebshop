@@ -1,6 +1,5 @@
 {
-  "email": "user@test.com",
-  "password": "User123!",
-  "userId": 2,
+  "userId": "2",
+  "email": "test@test.com",
   "role": "ROLE_USER"
 } 

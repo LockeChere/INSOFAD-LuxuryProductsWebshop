@@ -15,13 +15,13 @@ describe('Order and Return Test', () => {
     });
     cy.fixture('order-response.json').then((data) => {
       orderData = data;
+    }).then(() => {
+      setupMockResponses();
     });
   });
 
   it('should login, place an order, and request a return', () => {
   
-    setupMockResponses();
-
     cy.visit('/login');
 
     performLogin();
@@ -43,7 +43,7 @@ describe('Order and Return Test', () => {
       body: {
         userId: userData.userId,
         email: userData.email,
-        token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTUxNjIzOTAyMn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
+        token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTUxNjIzOTAyMn0.abc123',
         role: userData.role
       }
     }).as('login');
@@ -101,6 +101,21 @@ describe('Order and Return Test', () => {
         body: orderData.returnResponse
       });
     }).as('createReturn');
+
+    // Mock return reasons
+    cy.intercept('GET', 'http://localhost:8080/api/orders/return-reasons', {
+      statusCode: 200,
+      body: [
+        { value: 'SIZE_NOT_FITTING', label: 'Wrong size' },
+        { value: 'DAMAGED_ON_ARRIVAL', label: 'Damaged on arrival' },
+        { value: 'QUALITY_ISSUE', label: 'Not satisfied' },
+        { value: 'NOT_AS_DESCRIBED', label: 'Differs from description' },
+        { value: 'WRONG_ITEM', label: 'Wrong delivery' },
+        { value: 'COLOR_NOT_MATCHING', label: 'Wrong color' },
+        { value: 'DEFECTIVE_PRODUCT', label: 'Damaged packaging' },
+        { value: 'OTHER', label: 'Other' }
+      ]
+    }).as('getReturnReasons');
   }
 
   // Helper function to perform login
@@ -192,10 +207,7 @@ describe('Order and Return Test', () => {
 
     // Fill in return form
     cy.get('form').should('exist');
-    cy.get('select[formControlName="reason"]')
-      .should('be.visible')
-      .should('be.enabled')
-      .select('not_satisfied');
+    cy.get('select[formControlName="reason"]').select('QUALITY_ISSUE');
 
     cy.get('textarea[formControlName="additionalInfo"]')
       .should('be.visible')

@@ -15,291 +15,45 @@
     "enterGiftCard": "Code eingeben",
     "applyGiftCard": "Anwenden",
     "giftCardApplied": "Geschenkkarte angewendet",
-    "removeGiftCard": "Code entfernen"
+    "removeGiftCard": "Code entfernen",
+    "promoCode": "Promo-Code",
+    "enterPromoCode": "Promo-Code eingeben",
+    "applyPromoCode": "Anwenden",
+    "promoCodeApplied": "Promo-Code angewendet",
+    "removePromoCode": "Promo-Code entfernen",
+    "promoDiscount": "Rabatt durch Promo-Code"
   },
-  "product": {
-    "name": "Name",
-    "description": "Beschreibung",
-    "price": "Preis",
-    "stock": "Lagerbestand",
-    "category": "Kategorie",
-    "buy": "Kaufen",
-    "add": "In den Warenkorb",
-    "loading": "Produkt wird geladen...",
-    "out-of-stock": "Nicht auf Lager",
-    "low-stock": "Niedriger Lagerbestand",
-    "in-stock": "Auf Lager",
-    "unavailable": "Nicht verfügbar"
-  },
-  "orders": {
-    "title": "Bestellung aufgeben",
-    "address": "Lieferadresse:",
-    "place": "Bestellung aufgeben",
-    "view": "Meine Bestellungen ansehen",
-    "your-orders": "Ihre Bestellungen",
-    "order": "Bestellung #",
-    "total": "Gesamt: €",
-    "no-user": "Sie sind nicht angemeldet",
-    "login": "Anmelden",
-    "register": "Registrieren",
-    "return": "Bestellung zurücksenden",
-    "return-ineligible": "Diese Bestellung ist nicht für eine Rücksendung geeignet (muss innerhalb von 30 Tagen nach dem Kauf sein)",
-    "return-form": {
-      "title": "Rücksendung anfordern",
-      "reason-placeholder": "Grund auswählen",
-      "reasons": {
-        "wrong_size": "Falsche Größe",
-        "damaged_or_defective": "Beschädigt oder defekt",
-        "not_satisfied": "Nicht zufrieden",
-        "differs_from_description": "Weicht von der Beschreibung ab",
-        "wrong_delivery": "Falsche Lieferung",
-        "wrong_color": "Falsche Farbe",
-        "damaged_packaging": "Beschädigte Verpackung",
-        "not_home_pickup": "Keine Abholung möglich"
-      },
-      "additional-info": "Zusätzliche Informationen",
-      "additional-info-placeholder": "Fügen Sie hier zusätzliche Informationen zu Ihrer Rücksendung hinzu...",
-      "photo-upload": "Foto des Schadens hochladen",
-      "photo-help": "Laden Sie ein klares Foto des Schadens oder Defekts hoch. Maximal 5MB. Erlaubte Formate: JPG, PNG, GIF",
-      "submit": "Rücksendeanfrage einreichen",
-      "cancel": "Abbrechen",
-      "errors": {
-        "not-an-image": "Bitte wählen Sie eine Bilddatei aus",
-        "file-too-large": "Die Dateigröße darf 5MB nicht überschreiten",
-        "submission-failed": "Rücksendeanfrage konnte nicht eingereicht werden"
-      },
-      "success": "Rücksendeanfrage erfolgreich eingereicht"
-    },
-    "return-error": "Rücksendegrund ist erforderlich",
-    "return-success": "Rücksendeanfrage erfolgreich eingereicht",
-    "return-status": {
-      "pending": "Rücksendung in Bearbeitung",
-      "approved": "Rücksendung genehmigt",
-      "rejected": "Rücksendung abgelehnt",
-      "completed": "Rücksendung abgeschlossen"
-    },
-    "items": "Bestellte Artikel"
-  },
-  "homepage": {
-    "welcome": "Willkommen in unserem Webshop!",
-    "welcome-p": "Entdecken Sie unsere Kollektion an Spielen, Konsolen und Zubehör.",
-    "collection": "Kollektion ansehen",
-    "games": "Spiele",
-    "games-p": "Entdecken Sie unser großes Angebot an Spielen.",
-    "consoles": "Konsolen",
-    "consoles-p": "Hier finden Sie die neuesten und besten Konsolen.",
-    "accessories": "Zubehör",
-    "accessories-p": "Vervollständigen Sie Ihr Setup mit Zubehör."
-  },
-  "header": {
-    "homepage": "Startseite",
-    "products": "Produkte",
-    "cart": "Warenkorb",
-    "reg": "Registrieren",
-    "admin": "Admin-Panel",
-    "user": "Mein Konto",
-    "logout": "Abmelden",
-    "login": "Anmelden",
-    "send": "Senden",
-    "cancel": "Abbrechen",
-    "reason-of-return": "Rücksendegrund",
-    "close": "Schließen"
-  },
-  "footer": {
-    "copyright": "© 2025 Luxury Products"
-  },
-  "category": {
-    "selector": "Kategorie wählen: ",
-    "all": "Alle Kategorien",
-    "horloges": "Uhren",
-    "armbanden": "Armbänder",
-    "tassen": "Taschen",
-    "brillen": "Brillen",
-    "cadeaubonnen": "Geschenkgutscheine"
-  },
-  "auth": {
-    "register": "Registrieren",
-    "span-message-email": "Ungültige E-Mail-Adresse angegeben",
-    "span-message-password": "Passwort nicht sicher genug",
-    "register-button": "Registrieren",
-    "password": "Passwort",
-    "password_confirm": "Passwort bestätigen",
-    "verification": "Bestätigungscode",
-    "new-admin": "Neuen Admin registrieren",
-    "hasAccount": "Haben Sie bereits ein Konto?",
-    "login-link": "Hier einloggen",
-    "noAccount": "Noch kein Konto? ",
-    "register-link": "Hier registrieren",
-    "login": "Anmelden"
-  },
-  "blog": {
-    "header": "Sprache wechseln",
-    "text": "Dies ist ein kleiner Test, wie ich die Sprache mit zwei Tasten ändern kann. :)"
-  },
-  "switch-language": {
-    "switchToNL": "Sprache auf Niederländisch setzen",
-    "switchToEN": "Sprache auf Englisch setzen",
-    "switchToDE": "Sprache auf Deutsch setzen"
-  },
-  "manage-returns": "Rücksendungen Verwalten",
-  "id": "ID",
-  "user": "Benutzer",
-  "date": "Datum",
-  "status": "Status",
-  "total": "Gesamtbetrag",
-  "actions": "Aktionen",
-  "view-details": "Details Anzeigen",
-  "approve": "Genehmigen",
-  "reject": "Ablehnen",
-  "details": "Details",
-  "photos": "Fotos",
-  "status-pending": "Ausstehend",
-  "status-approved": "Genehmigt",
-  "status-rejected": "Abgelehnt",
-  "status-completed": "Abgeschlossen",
-  "confirm-approve": "Sind Sie sicher, dass Sie diese Rücksendung genehmigen möchten?",
-  "confirm-reject": "Sind Sie sicher, dass Sie diese Rücksendung ablehnen möchten?",
-  "approve-success": "Rücksendung erfolgreich genehmigt",
-  "reject-success": "Rücksendung erfolgreich abgelehnt",
-  "approve-error": "Rücksendung konnte nicht genehmigt werden",
-  "reject-error": "Rücksendung konnte nicht abgelehnt werden",
   "admin": {
-    "dashboard": "Verwaltungs-Dashboard",
-    "manage-users": "Benutzer Verwalten",
-    "manage-orders": "Bestellungen Verwalten",
-    "manage-returns": "Rücksendungen Verwalten",
-    "manage-products": "Produkte Verwalten",
-    "add-product": "Neues Produkt hinzufügen",
-    "existing-products": "Vorhandene Produkte",
-    "product": {
-      "name": "Name",
-      "description": "Beschreibung",
-      "price": "Preis",
-      "stock": "Lagerbestand",
-      "category": "Kategorie",
+    "promocode": {
+      "back-to-admin": "Zurück zur Admin-Übersicht",
+      "manage": "Hier können Sie Promo-Codes verwalten.",
+      "back": "Zurück",
+      "title": "Promo-Codes",
+      "create-button": "Neuen Promo-Code erstellen",
+      "hide-form": "Formular ausblenden",
+      "code": "Code",
+      "limit": "Limit",
+      "type": "Typ",
+      "discount": "Rabatt",
+      "expiration": "Ablaufdatum",
+      "usage": "Verwendung",
+      "last-used": "Zuletzt verwendet",
       "actions": "Aktionen",
       "edit": "Bearbeiten",
       "delete": "Löschen",
-      "add": "Produkt hinzufügen"
-    },
-    "order": {
-      "id": "Bestell-ID",
-      "user": "Benutzer",
-      "date": "Bestelldatum",
-      "status": "Status",
-      "total": "Gesamtbetrag",
-      "actions": "Aktionen",
-      "view-details": "Details Anzeigen",
-      "cancel": "Bestellung Stornieren",
-      "statuses": {
-        "pending": "Ausstehend",
-        "processing": "In Bearbeitung",
-        "shipped": "Versendet",
-        "delivered": "Geliefert",
-        "cancelled": "Storniert"
-      }
-    },
-    "user": {
-      "id": "Benutzer-ID",
-      "email": "E-Mail",
-      "role": "Rolle",
-      "actions": "Aktionen",
-      "view-details": "Details Anzeigen",
-      "delete": "Benutzer Löschen",
-      "roles": {
-        "user": "Benutzer",
-        "admin": "Administrator"
-      }
-    },
-    "return": {
-      "id": "Rücksende ID",
-      "order-id": "Bestellungs ID",
-      "user": "Benutzer",
-      "date": "Rücksendedatum",
-      "reason": "Rücksendegrund",
-      "status": "Status",
-      "total": "Gesamt",
-      "actions": "Aktionen",
-      "view-details": "Details anzeigen",
-      "approve": "Rücksendung genehmigen",
-      "reject": "Rücksendung ablehnen",
-      "statuses": {
-        "pending": "Ausstehend",
-        "approved": "Genehmigt",
-        "rejected": "Abgelehnt",
-        "completed": "Abgeschlossen"
-      },
-      "reasons": {
-        "wrong_size": "Falsche Größe",
-        "damaged_or_defective": "Beschädigt oder defekt",
-        "not_satisfied": "Nicht zufrieden",
-        "differs_from_description": "Weicht von der Beschreibung ab",
-        "wrong_delivery": "Falsche Lieferung",
-        "wrong_color": "Falsche Farbe",
-        "damaged_packaging": "Beschädigte Verpackung",
-        "not_home_pickup": "Keine Abholung möglich"
-      },
-      "details": {
-        "title": "Rücksende Details",
-        "order-info": "Bestellungsinformationen",
-        "return-info": "Rücksendeinformationen",
-        "additional-info": "Zusätzliche Informationen",
-        "photos": "Rücksende Fotos",
-        "no-photos": "Keine Fotos hochgeladen",
-        "confirm-approve": "Sind Sie sicher, dass Sie diese Rücksendung genehmigen möchten?",
-        "confirm-reject": "Sind Sie sicher, dass Sie diese Rücksendung ablehnen möchten?",
-        "approve-success": "Rücksendung erfolgreich genehmigt",
-        "reject-success": "Rücksendung erfolgreich abgelehnt",
-        "approve-error": "Rücksendung konnte nicht genehmigt werden",
-        "reject-error": "Rücksendung konnte nicht abgelehnt werden"
-      }
-    },
-    "manage-product-variants": "Produktvarianten verwalten",
-    "manage-giftcards": "Geschenkkarten verwalten",
-    "manage-promocodes": "Promo-Codes verwalten",
-    "giftcard": {
-      "back": "Zurück",
-      "tabs": {
-        "purchased": "Gekaufte Karten",
-        "products": "Geschenkkartenprodukte"
-      },
-      "purchased": {
-        "title": "Gekaufte Geschenkkarten",
-        "id": "ID",
-        "code": "Code",
-        "value": "Wert",
-        "used": "Verwendet",
-        "category": "Kategorie",
-        "actions": "Aktionen",
-        "yes": "Ja",
-        "no": "Nein",
-        "edit": "Bearbeiten",
-        "delete": "Löschen"
-      }
-    },
-    "promocode": {
-      "back-to-admin": "Zurück zur Admin-Übersicht",
-      "manage": "Hier können Sie Promo-Codes verwalten."
-    },
-    "returns": {
-      "manage": "Rücksendungen verwalten",
-      "id": "ID",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "usage-table-title": "Verwendete Promo-Codes",
       "user": "Benutzer",
       "date": "Datum",
-      "status": "Status",
-      "total": "Gesamt",
-      "actions": "Aktionen",
-      "view-details": "Details anzeigen",
-      "approve": "Genehmigen",
-      "reject": "Ablehnen",
-      "details": "Rücksendedetails",
-      "photos": "Fotos"
-    },
-    "tabs": {
-      "returns": "Rücksendungen",
       "products": "Produkte",
-      "orders": "Bestellungen",
-      "users": "Benutzer"
+      "create-failed": "Promo-Code konnte nicht erstellt werden",
+      "update-failed": "Promo-Code konnte nicht aktualisiert werden",
+      "delete-failed": "Promo-Code konnte nicht gelöscht werden",
+      "code-too-short": "Code muss mindestens 6 Zeichen lang sein",
+      "code-duplicate": "Dieser Code existiert bereits",
+      "limit-negative": "Limit darf nicht negativ sein",
+      "discount-negative": "Rabatt darf nicht negativ sein"
     }
   }
 }
