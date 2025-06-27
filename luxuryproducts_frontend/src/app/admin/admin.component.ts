@@ -10,50 +10,17 @@ import {TranslateModule} from '@ngx-translate/core';
   standalone: true,
   imports: [CommonModule, RouterModule, TranslateModule],
   template: `
-    <div class="admin-container">
-      <h1>{{ 'admin.dashboard' | translate }}</h1>
-
-      <div class="admin-menu">
-        <button class="menu-button" routerLink="/admin/returns">{{ 'admin.manage-returns' | translate }}</button>
-        <button class="menu-button" routerLink="/admin/product-variants">{{ 'admin.manage-product-variants' | translate }}</button>
-        <button class="menu-button" routerLink="/admin/giftcards">{{ 'admin.manage-giftcards' | translate }}</button>
-        <button class="menu-button" routerLink="/admin/promocodes">{{ 'admin.manage-promocodes' | translate }}</button>
+    <div class="admin-dashboard-retro">
+      <h1 class="retro-title">{{ 'admin.dashboard' | translate }}</h1>
+      <div class="retro-admin-menu">
+        <button class="retro-menu-btn" routerLink="/admin/returns">{{ 'admin.manage-returns' | translate }}</button>
+        <button class="retro-menu-btn" routerLink="/admin/product-variants">{{ 'admin.manage-product-variants' | translate }}</button>
+        <button class="retro-menu-btn" routerLink="/admin/giftcards">{{ 'admin.manage-giftcards' | translate }}</button>
+        <button class="retro-menu-btn" routerLink="/admin/promocodes">{{ 'admin.manage-promocodes' | translate }}</button>
       </div>
     </div>
   `,
-  styles: [`
-    .admin-container {
-      padding: 20px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .admin-menu {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin: 20px 0;
-      justify-content: center;
-    }
-
-    .menu-button {
-      background-color: #007bff;
-      color: white;
-      border: none;
-      padding: 20px;
-      border-radius: 8px;
-      font-size: 1.1em;
-      cursor: pointer;
-      transition: background-color 0.3s;
-      text-align: center;
-      flex: 1 1 200px;
-      max-width: 300px;
-    }
-
-    .menu-button:hover {
-      background-color: #0056b3;
-    }
-  `]
+  styleUrls: ['./admin.component.scss']
 })
 export class AdminComponent implements OnInit {
   isAdmin$: Observable<boolean>;
