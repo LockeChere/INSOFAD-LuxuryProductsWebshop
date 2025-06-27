@@ -9,6 +9,7 @@ variables:
 # Cache dependencies
 cache:
   paths:
+    - .cache/Cypress/
     - luxuryproducts_backend/.m2/repository/
     - luxuryproducts_frontend/node_modules/
 
@@ -25,6 +26,7 @@ frontend-cypress-test:
   stage: test
   before_script:
     - cd luxuryproducts_frontend
+    - npx cypress install
     - npm install
     - npm install -g wait-on
   script:
