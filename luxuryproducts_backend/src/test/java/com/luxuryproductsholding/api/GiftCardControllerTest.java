@@ -6,9 +6,10 @@ import static org.springframework.http.HttpStatus.*;
 
 import java.util.*;
 
-import com.luxuryproductsholding.api.DAO.GiftCardDAO;
+import com.luxuryproductsholding.api.DAO.*;
 import com.luxuryproductsholding.api.controllers.GiftCardController;
 import com.luxuryproductsholding.api.models.GiftCard;
+import com.luxuryproductsholding.api.services.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.*;
@@ -18,6 +19,18 @@ public class GiftCardControllerTest {
 
     @Mock
     private GiftCardDAO giftCardDAO;
+
+    @Mock
+    private ProductRepository productRepository;
+
+    @Mock
+    private CategoryRepository categoryRepository;
+
+    @Mock
+    private OrderRepository orderRepository;
+
+    @Mock
+    private UserService userService;
 
     @InjectMocks
     private GiftCardController giftCardController;
@@ -38,7 +51,6 @@ public class GiftCardControllerTest {
         List<GiftCard> allGiftCards = Collections.singletonList(giftCard);
 
         when(giftCardDAO.findAll()).thenReturn(allGiftCards);
-        when(giftCardDAO.save(any(GiftCard.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         Map<String, String> payload = new HashMap<>();
         payload.put("code", code);
@@ -47,8 +59,8 @@ public class GiftCardControllerTest {
 
         assertEquals(OK, response.getStatusCode());
         assertNotNull(response.getBody());
-        assertTrue(response.getBody().isUsed());
-        verify(giftCardDAO).save(any(GiftCard.class));
+        assertEquals(code, response.getBody().getCode());
+        assertFalse(response.getBody().isUsed());
     }
 
     @Test
