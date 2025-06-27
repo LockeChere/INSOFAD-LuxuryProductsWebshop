@@ -35,6 +35,7 @@
     "unavailable": "Not available"
   },
   "orders": {
+    "copy-success": "Code was copied!",
     "title": "Place Your Order",
     "address": "Shipping Address:",
     "place": "Place Order",
@@ -84,7 +85,8 @@
       "approved": "Return Approved",
       "rejected": "Return Rejected",
       "completed": "Return Completed"
-    }
+    },
+    
   },
   "homepage": {
     "welcome": "Welcome to Luxury Products",
@@ -145,6 +147,9 @@
     "switchToNL": "Set language to Dutch",
     "switchToEN": "Set language to English",
     "switchToDE": "Set language to German"
+  },
+  "order":{
+    "giftcardcode": "Giftcard Code"
   },
   "admin": {
     "dashboard": "Admin Dashboard",
