@@ -1,9 +1,9 @@
 import {Component, inject} from '@angular/core';
-import {TranslatePipe, TranslateService} from '@ngx-translate/core';
+import {TranslatePipe, TranslateService, TranslateModule} from '@ngx-translate/core';
 
 @Component({
   selector: 'app-switch-language',
-  imports: [],
+  imports: [TranslateModule],
   templateUrl: './switch-language.component.html',
   styleUrls: ['./switch-language.component.scss']
 })

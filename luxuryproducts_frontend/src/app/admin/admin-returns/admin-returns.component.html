@@ -1,6 +1,5 @@
 <div class="admin-tabs">
   <button [class.active]="activeTab === 'returns'" (click)="setActiveTab('returns')">{{ 'admin.tabs.returns' | translate }}</button>
-  <button [class.active]="activeTab === 'products'" (click)="setActiveTab('products')">{{ 'admin.tabs.products' | translate }}</button>
   <button [class.active]="activeTab === 'orders'" (click)="setActiveTab('orders')">{{ 'admin.tabs.orders' | translate }}</button>
   <button [class.active]="activeTab === 'users'" (click)="setActiveTab('users')">{{ 'admin.tabs.users' | translate }}</button>
 </div>
@@ -73,10 +72,6 @@
       </div>
     </div>
   </div>
-</div>
-<div *ngIf="activeTab === 'products'">
-  <a class="back-btn" (click)="goToAdmin()">&larr; Terug naar admin overzicht</a>
-  <app-admin-products></app-admin-products>
 </div>
 <div *ngIf="activeTab === 'orders'">
   <a class="back-btn" (click)="goToAdmin()">&larr; Terug naar admin overzicht</a>

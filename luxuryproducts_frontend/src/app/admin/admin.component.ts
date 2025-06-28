@@ -21,39 +21,7 @@ import {TranslateModule} from '@ngx-translate/core';
       </div>
     </div>
   `,
-  styles: [`
-    .admin-container {
-      padding: 20px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .admin-menu {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin: 20px 0;
-      justify-content: center;
-    }
-
-    .menu-button {
-      background-color: #007bff;
-      color: white;
-      border: none;
-      padding: 20px;
-      border-radius: 8px;
-      font-size: 1.1em;
-      cursor: pointer;
-      transition: background-color 0.3s;
-      text-align: center;
-      flex: 1 1 200px;
-      max-width: 300px;
-    }
-
-    .menu-button:hover {
-      background-color: #0056b3;
-    }
-  `]
+  styleUrls: ['./admin.component.scss']
 })
 export class AdminComponent implements OnInit {
   isAdmin$: Observable<boolean>;

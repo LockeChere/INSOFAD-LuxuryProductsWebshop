@@ -6,6 +6,7 @@ import com.luxuryproductsholding.api.DAO.ProductRepository;
 import com.luxuryproductsholding.api.DAO.UserRepository;
 import com.luxuryproductsholding.api.DAO.ReturnPhotoRepository;
 import com.luxuryproductsholding.api.DAO.GiftCardDAO;
+import com.luxuryproductsholding.api.DAO.PromocodeRepository;
 import com.luxuryproductsholding.api.DTO.OrderItemDTO;
 import com.luxuryproductsholding.api.DTO.OrderRequest;
 import com.luxuryproductsholding.api.models.CustomUser;
@@ -15,6 +16,7 @@ import com.luxuryproductsholding.api.models.Product;
 import com.luxuryproductsholding.api.models.GiftCard;
 import com.luxuryproductsholding.api.models.ReturnReason;
 import com.luxuryproductsholding.api.models.ReturnPhoto;
+import com.luxuryproductsholding.api.models.Promocode;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,6 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,15 +45,17 @@ public class OrderService {
     private final ProductRepository productRepository;
     private final GiftCardDAO giftCardRepository;
     private final ReturnPhotoRepository returnPhotoRepository;
+    private final PromocodeRepository promocodeRepository;
     private final String uploadDir = "uploads/returns";
 
-    public OrderService(UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ProductRepository productRepository, GiftCardDAO giftCardDAO, ReturnPhotoRepository returnPhotoRepository) {
+    public OrderService(UserRepository userRepository, OrderRepository orderRepository, OrderItemRepository orderItemRepository, ProductRepository productRepository, GiftCardDAO giftCardDAO, ReturnPhotoRepository returnPhotoRepository, PromocodeRepository promocodeRepository) {
         this.userRepository = userRepository;
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
         this.productRepository = productRepository;
         this.giftCardRepository = giftCardDAO;
         this.returnPhotoRepository = returnPhotoRepository;
+        this.promocodeRepository = promocodeRepository;
 
         // Create upload directory if it doesn't exist
         try {
@@ -124,34 +129,45 @@ public class OrderService {
                     orderRequest.getAppliedGiftCardCode().trim());
 
             if (giftCard.isPresent()) {
-                BigDecimal discount = BigDecimal.valueOf(giftCard.get().getValue());
+                GiftCard usedCard = giftCard.get();
+                BigDecimal giftCardValue = BigDecimal.valueOf(usedCard.getValue());
 
-                // Bereken het kortingspercentage
-                BigDecimal discountPercentage = discount.divide(totalPrice, 4, RoundingMode.HALF_UP);
-
-                // Pas de korting toe op elk item
+                // Store original prices for reference
                 for (OrderItem item : orderItems) {
-                    BigDecimal originalPrice = BigDecimal.valueOf(item.getPrice());
-                    BigDecimal discountedPrice = originalPrice.subtract(
-                        originalPrice.multiply(discountPercentage)
-                    );
-                    item.setPrice(discountedPrice.doubleValue());
-                    item.setOriginalPrice(originalPrice.doubleValue()); // Voeg deze regel toe als je de originele prijs wilt bewaren
+                    item.setOriginalPrice(item.getPrice());
                 }
 
-                totalPrice = totalPrice.subtract(discount);
+                System.out.println("Original total price: " + totalPrice);
+                System.out.println("Gift card value: " + giftCardValue);
+
+                // Apply gift card discount to total price
+                totalPrice = totalPrice.subtract(giftCardValue);
+
+                // Ensure total price is not negative
                 totalPrice = totalPrice.max(BigDecimal.ZERO);
 
-                GiftCard usedCard = giftCard.get();
+                System.out.println("New total price after applying gift card discount: " + totalPrice);
                 usedCard.setUsed(true);
                 giftCardRepository.save(usedCard);
+
+                // Create a Promocode from the GiftCard and associate it with the order
+                Promocode giftCardPromocode = new Promocode();
+                giftCardPromocode.setCode(usedCard.getCode());
+                giftCardPromocode.setDiscount(usedCard.getValue());
+                giftCardPromocode.setType(Promocode.DiscountType.price);
+                giftCardPromocode.setLimit(1);
+                giftCardPromocode.setExpirationDate(LocalDate.now().plusYears(1));
+                giftCardPromocode.setUsageCount(1);
+                giftCardPromocode.setLastUsed(LocalDate.now());
+                Promocode savedPromocode = promocodeRepository.save(giftCardPromocode);
+
+                // Associate the Promocode with the order
+                order.setPromocode(savedPromocode);
             }
         }
 
         order.setOrderItems(orderItems);
         order.setTotalPrice(totalPrice);
-
-        orderRepository.save(order);
 
         Order savedOrder = orderRepository.save(order);
         orderItemRepository.saveAll(orderItems);
@@ -367,7 +383,9 @@ public class OrderService {
 
         // Set return status and reason
         order.setReturnStatus(Order.ReturnStatus.PENDING);
-        order.setReturnReason(reason); // Store the enum value
+        // Sla altijd de enum naam op als return reason
+        ReturnReason returnReason = ReturnReason.fromString(reason);
+        order.setReturnReason(returnReason != null ? returnReason.name() : reason);
         orderRepository.save(order);
 
         return ResponseEntity.ok(order);

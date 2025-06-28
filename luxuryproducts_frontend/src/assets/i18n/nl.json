@@ -29,6 +29,7 @@
     "unavailable": "Niet beschikbaar"
   },
   "orders": {
+    "copy-success": "Code gekopieerd!",
     "title": "Plaats je bestelling",
     "address": "Verzendadres:",
     "place": "Plaats bestelling",
@@ -155,49 +156,41 @@
     "manage-returns": "Retouren beheren",
     "add-product": "Nieuw Product Toevoegen",
     "existing-products": "Bestaande Producten",
-    "product": {
-      "name": "Naam",
-      "description": "Beschrijving",
-      "price": "Prijs",
-      "stock": "Voorraad",
-      "category": "Categorie",
-      "actions": "Acties",
-      "edit": "Bewerken",
-      "delete": "Verwijderen",
-      "add": "Product Toevoegen"
-    },
-    "order": {
-      "id": "Bestelling ID",
-      "user-id": "Gebruiker ID",
-      "date": "Datum",
-      "status": "Status",
-      "total": "Totaal",
-      "actions": "Acties",
-      "view-details": "Details Bekijken",
-      "cancel": "Annuleren",
-      "statuses": {
-        "pending": "In behandeling",
-        "processing": "Wordt verwerkt",
-        "shipped": "Verzonden",
-        "delivered": "Geleverd",
-        "cancelled": "Geannuleerd"
-      }
-    },
-    "user": {
-      "id": "ID",
-      "email": "E-mail",
-      "role": "Rol",
-      "actions": "Acties",
-      "view-details": "Details Bekijken",
-      "delete": "Verwijderen",
-      "roles": {
-        "user": "Gebruiker",
-        "admin": "Administrator"
-      }
-    },
     "manage-product-variants": "Beheer Productvarianten",
     "manage-giftcards": "Beheer Cadeaukaarten",
     "manage-promocodes": "Beheer Promotiecodes",
+    "promocode": {
+      "back-to-admin": "Terug naar admin overzicht",
+      "manage": "Hier kunt u promotiecodes beheren.",
+      "back": "Terug",
+      "title": "Promotiecodes",
+      "create-button": "Nieuwe promotiecode",
+      "hide-form": "Formulier verbergen",
+      "code": "Code",
+      "limit": "Gebruik limiet",
+      "type": "Korting type",
+      "discount": "Korting",
+      "expiration": "Vervaldatum",
+      "usage": "Gebruik",
+      "last-used": "Laatst gebruikt",
+      "actions": "Acties",
+      "edit": "Bewerken",
+      "delete": "Verwijderen",
+      "edit-title": "Promocode bewerken",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "usage-table-title": "Gebruikte promotiecodes",
+      "user": "Gebruiker",
+      "date": "Datum",
+      "products": "Producten",
+      "create-failed": "Aanmaken van promotiecode mislukt",
+      "update-failed": "Bijwerken van promotiecode mislukt",
+      "delete-failed": "Verwijderen van promotiecode mislukt",
+      "code-too-short": "Code moet minstens 6 tekens lang zijn",
+      "code-duplicate": "Deze code bestaat al",
+      "limit-negative": "Limiet mag niet negatief zijn",
+      "discount-negative": "Korting mag niet negatief zijn"
+    },
     "giftcard": {
       "back": "Terug",
       "tabs": {
@@ -218,10 +211,6 @@
         "delete": "Verwijderen"
       }
     },
-    "promocode": {
-      "back-to-admin": "Terug naar admin overzicht",
-      "manage": "Hier kunt u promotiecodes beheren."
-    },
     "returns": {
       "manage": "Beheer Retouren",
       "id": "ID",
@@ -241,6 +230,36 @@
       "products": "Producten",
       "orders": "Bestellingen",
       "users": "Gebruikers"
+    },
+    "order": {
+      "id": "Bestelling ID",
+      "user-id": "Gebruiker ID",
+      "date": "Datum",
+      "status": "Status",
+      "total": "Totaal",
+      "actions": "Acties",
+      "view-details": "Details Bekijken",
+      "cancel": "Annuleren",
+      "statuses": {
+        "pending": "In behandeling",
+        "processing": "Wordt verwerkt",
+        "shipped": "Verzonden",
+        "delivered": "Geleverd",
+        "cancelled": "Geannuleerd"
+      },
+      "giftcardcode": "Cadeaubon code"
+    },
+    "user": {
+      "id": "ID",
+      "email": "E-mail",
+      "role": "Rol",
+      "actions": "Acties",
+      "view-details": "Details Bekijken",
+      "delete": "Verwijderen",
+      "roles": {
+        "user": "Gebruiker",
+        "admin": "Administrator"
+      }
     }
   }
 }

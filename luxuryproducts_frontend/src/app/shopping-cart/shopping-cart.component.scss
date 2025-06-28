@@ -33,27 +33,27 @@ h2 {
   border-radius: 12px;
   box-shadow: 4px 4px 0px #3a3a3a;
   border: 3px solid #3a3a3a;
-}
 
-.cart-items ul {
-  list-style: none;
-  padding: 0;
-}
+  ul {
+    list-style: none;
+    padding: 0;
+  }
 
-.cart-items li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px;
-  border-bottom: 2px solid #3a3a3a;
-}
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 2px solid #3a3a3a;
+  }
 
-.cart-items img {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  border-radius: 5px;
-  border: 3px solid #3a3a3a;
+  img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 3px solid #3a3a3a;
+  }
 }
 
 .cart-details {
@@ -105,20 +105,23 @@ h2 {
   flex-direction: column;
   gap: 10px;
 
-  .gift-card-section{
+  .gift-card-section,
+  .promocode-section {
     background: #f4f1de;
     padding: 15px;
     border-radius: 8px;
     border: 3px solid #3a3a3a;
     box-shadow: 3px 3px 0px #3a3a3a;
+    margin-bottom: 10px;
 
-    h3{
+    h3 {
       font-size: 1rem;
       color: #d62828;
       text-shadow: 1px 1px 0px #3a3a3a;
       margin-bottom: 10px;
     }
-    .gift-card-input {
+
+    .input-row {
       display: flex;
       gap: 10px;
       margin-bottom: 10px;
@@ -138,8 +141,20 @@ h2 {
         }
       }
     }
-}
-.price-summary {
+
+    .error-text {
+      color: #d62828;
+      font-size: 0.8rem;
+      margin-top: -5px;
+    }
+
+    .applied-code {
+      font-size: 0.8rem;
+      color: #218380;
+    }
+  }
+
+  .price-summary {
     margin-top: 10px;
     padding: 15px;
     background: #f4f1de;
@@ -161,7 +176,6 @@ h2 {
       }
     }
   }
-
 }
 
 .cart-summary p {
@@ -180,11 +194,11 @@ h2 {
   box-shadow: 4px 4px 0px #3a3a3a;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-}
 
-.special-button:hover {
-  background: #ffaa00;
-  transform: scale(1.05);
+  &:hover {
+    background: #ffaa00;
+    transform: scale(1.05);
+  }
 }
 
 .empty-message {
@@ -192,4 +206,3 @@ h2 {
   text-align: center;
   color: #3a3a3a;
 }
-

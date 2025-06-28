@@ -1,5 +1,149 @@
-<a class="back-btn" (click)="goToAdmin()">&larr; Terug naar admin overzicht</a>
+<a class="back-btn" (click)="goToAdmin()">
+    &larr; {{ 'admin.promocode.back' | translate }}
+</a>
+
 <div class="promocode-admin-container">
-  <h1>{{ 'admin.manage-promocodes' | translate }}</h1>
-  <p>Hier kunt u promotiecodes beheren.</p>
+    <h1>{{ 'admin.promocode.title' | translate }}</h1>
+
+    <!-- Foutmelding -->
+    <div *ngIf="error" class="error-message">{{ error | translate }}</div>
+
+    <!-- Toggle formulier -->
+    <button (click)="toggleCreateForm()">
+        {{ showCreateForm ? ('admin.promocode.hide-form' | translate) : ('admin.promocode.create-button' | translate) }}
+    </button>
+
+    <!-- Formulier aanmaken -->
+    <div *ngIf="showCreateForm" class="create-section">
+        <div class="form-group">
+            <label>{{ 'admin.promocode.code' | translate }}</label>
+            <input [(ngModel)]="newPromocode.code" placeholder="{{ 'admin.promocode.code' | translate }}">
+            <div class="error" *ngIf="codeError">{{ codeError | translate }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>{{ 'admin.promocode.expiration' | translate }}</label>
+            <input type="date" [(ngModel)]="newPromocode.expirationDate">
+        </div>
+
+        <div class="form-group">
+            <label>{{ 'admin.promocode.limit' | translate }}</label>
+            <input type="number" [(ngModel)]="newPromocode.limit" placeholder="{{ 'admin.promocode.limit' | translate }}">
+            <div class="error" *ngIf="limitError">{{ limitError | translate }}</div>
+        </div>
+
+        <div class="form-group">
+            <label>{{ 'admin.promocode.type' | translate }}</label>
+            <select [(ngModel)]="newPromocode.type">
+                <option value="percentage">Percentage</option>
+                <option value="price">Price</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>{{ 'admin.promocode.discount' | translate }}</label>
+            <input type="number" [(ngModel)]="newPromocode.discount" placeholder="{{ 'admin.promocode.discount' | translate }}">
+            <div class="error" *ngIf="discountError">{{ discountError | translate }}</div>
+        </div>
+
+        <button (click)="createPromocode()">{{ 'admin.promocode.save' | translate }}</button>
+    </div>
+
+    <!-- Tabel met promotiecodes -->
+    <table *ngIf="promocodes.length > 0">
+        <thead>
+        <tr>
+            <th>{{ 'admin.promocode.code' | translate }}</th>
+            <th>{{ 'admin.promocode.expiration' | translate }}</th>
+            <th>{{ 'admin.promocode.limit' | translate }}</th>
+            <th>{{ 'admin.promocode.type' | translate }}</th>
+            <th>{{ 'admin.promocode.discount' | translate }}</th>
+            <th>{{ 'admin.promocode.usage' | translate }}</th>
+            <th>{{ 'admin.promocode.actions' | translate }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let p of promocodes">
+            <td>{{ p.code }}</td>
+            <td>{{ p.expirationDate | date }}</td>
+            <td>{{ p.limit }}</td>
+            <td>{{ p.type }}</td>
+            <td>{{ p.discount }}</td>
+            <td>{{ p.usageCount }}</td>
+            <td>
+                <button (click)="startEditingPromocode(p)">
+                    {{ 'admin.promocode.edit' | translate }}
+                </button>
+                <button *ngIf="p.usageCount <= 0" (click)="deletePromocode(p.id)">
+                    {{ 'admin.promocode.delete' | translate }}
+                </button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Modaal voor bewerken -->
+    <div class="modal-backdrop" *ngIf="editingPromocode">
+        <div class="modal">
+            <h2>{{ 'admin.promocode.edit-title' | translate }}</h2>
+
+            <div class="form-group">
+                <label>{{ 'admin.promocode.code' | translate }}</label>
+                <input [(ngModel)]="promocodeEditForm.code">
+            </div>
+
+            <div class="form-group">
+                <label>{{ 'admin.promocode.expiration' | translate }}</label>
+                <input type="date" [(ngModel)]="promocodeEditForm.expirationDate">
+            </div>
+
+            <div class="form-group">
+                <label>{{ 'admin.promocode.limit' | translate }}</label>
+                <input type="number" [(ngModel)]="promocodeEditForm.limit">
+            </div>
+
+            <div class="form-group">
+                <label>{{ 'admin.promocode.type' | translate }}</label>
+                <select [(ngModel)]="promocodeEditForm.type">
+                    <option value="percentage">Percentage</option>
+                    <option value="price">Price</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>{{ 'admin.promocode.discount' | translate }}</label>
+                <input type="number" [(ngModel)]="promocodeEditForm.discount">
+            </div>
+
+            <div class="modal-actions">
+                <button (click)="savePromocode()">{{ 'admin.promocode.save' | translate }}</button>
+                <button class="cancel" (click)="cancelEditing()">{{ 'admin.promocode.cancel' | translate }}</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promocode gebruik in bestellingen -->
+    <h2>{{ 'admin.promocode.usage' | translate }}</h2>
+    <table *ngIf="orders.length > 0">
+        <thead>
+        <tr>
+            <th>{{ 'admin.promocode.user' | translate }}</th>
+            <th>{{ 'admin.promocode.date' | translate }}</th>
+            <th>{{ 'admin.promocode.code' | translate }}</th>
+            <th>{{ 'admin.promocode.products' | translate }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let order of orders">
+            <td>{{ order.user?.email }}</td>
+            <td>{{ order.orderDate | date }}</td>
+            <td>{{ order.promocode?.code }}</td>
+            <td>
+                <ul>
+                    <li *ngFor="let item of order.orderItems">{{ item.productName }}</li>
+                </ul>
+            </td>
+        </tr>
+        </tbody>
+    </table>
 </div>

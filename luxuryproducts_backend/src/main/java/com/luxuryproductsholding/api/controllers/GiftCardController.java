@@ -59,12 +59,20 @@ public class GiftCardController {
 
         if (giftCardOpt.isPresent()) {
             GiftCard giftCard = giftCardOpt.get();
-            giftCard.setUsed(true);
-            GiftCard updatedCard = giftCardDAO.save(giftCard);
-            return ResponseEntity.ok(updatedCard);
+            // Don't mark as used here, it will be marked as used when the order is created
+            return ResponseEntity.ok(giftCard);
         } else {
             return ResponseEntity.badRequest().build();
         }
+    }
+
+    @PostMapping("/unreserve")
+    public ResponseEntity<Void> unreserveGiftCard(@RequestBody Map<String, String> payload) {
+        // This endpoint is called when a user removes a gift card from the cart
+        // or abandons the checkout process
+        // It doesn't need to do anything since we're not marking the gift card as used
+        // when it's applied to the cart
+        return ResponseEntity.ok().build();
     }
 
 }

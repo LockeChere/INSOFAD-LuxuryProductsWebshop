@@ -145,6 +145,17 @@ export class UserComponent implements OnInit {
     this.router.navigate(['/user', userId]);
   }
 
+copySuccess = false;
+
+copyToClipboard(code: string): void {
+  navigator.clipboard.writeText(code).then(() => {
+    this.copySuccess = true;
+    setTimeout(() => {
+      this.copySuccess = false;
+    }, 2000); 
+  });
+}
+
   /**
    * Annuleert een retour aanvraag
    * @param orderId ID van de bestelling waarvan de retour geannuleerd moet worden

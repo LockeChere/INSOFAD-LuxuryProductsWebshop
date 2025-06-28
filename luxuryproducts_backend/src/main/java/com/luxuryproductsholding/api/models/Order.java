@@ -91,6 +91,11 @@ public class Order {
         }
     }
 
+    @ManyToOne
+    @JoinColumn(name = "promocode_id")
+    private Promocode promocode;
+
+
     /**
      * Maakt een nieuwe bestelling aan met de huidige datum
      */
@@ -149,6 +154,10 @@ public class Order {
         return returnPhotos;
     }
 
+    public Promocode getPromocode() {
+        return promocode;
+    }
+
     public void setId(long id) {
         this.id = id;
     }
@@ -188,6 +197,10 @@ public class Order {
 
     public void setReturnPhotos(List<ReturnPhoto> returnPhotos) {
         this.returnPhotos = returnPhotos;
+    }
+
+    public void setPromocode(Promocode promocode) {
+        this.promocode = promocode;
     }
 
 }

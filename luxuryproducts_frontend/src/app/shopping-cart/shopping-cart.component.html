@@ -1,5 +1,5 @@
 <div class="shopping-cart">
-  <h2>{{ 'cart.title' | translate }}</h2>
+    <h2>{{ 'cart.title' | translate }}</h2>
 
   <div class="cart-layout">
     <div class="cart-items">
@@ -52,10 +52,9 @@
         <button routerLink="/order" class="special-button" data-cy="checkout-btn">{{ 'cart.checkout' | translate }}</button>
       </div>
     </div>
-  </div>
 
-  <ng-template #emptyCart>
-    <p class="empty-message" data-cy="empty-cart-message">{{ 'cart.noCart' | translate }}</p>
-    <p class="empty-message" data-cy="empty-cart-warning">{{ 'cart.warning' | translate }}</p>
-  </ng-template>
+    <ng-template #emptyCart>
+        <p class="empty-message" data-cy="empty-cart-message">{{ 'cart.noCart' | translate }}</p>
+        <p class="empty-message" data-cy="empty-cart-warning">{{ 'cart.warning' | translate }}</p>
+    </ng-template>
 </div>
