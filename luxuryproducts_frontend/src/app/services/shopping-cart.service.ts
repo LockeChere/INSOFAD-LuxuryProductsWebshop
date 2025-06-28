@@ -159,30 +159,6 @@ export class ShoppingCartService {
     this.saveCartToLocalStorage();
   }
 
-  // Berekeningen
-  public getTotalPrice(): number {
-    return this.cart().reduce((total, item) =>
-        total + (item.product.price * item.quantity), 0);
-  }
-
-  public getFinalPrice(): number {
-    let total = this.getTotalPrice();
-
-    const giftCardValue = this.appliedGiftCard()?.value ?? 0;
-    total -= giftCardValue;
-
-    const promo = this.appliedPromoCode();
-    if (promo) {
-      if (promo.type === 'percentage') {
-        total -= total * (promo.discount / 100);
-      } else {
-        total -= promo.discount;
-      }
-    }
-
-    return total > 0 ? parseFloat(total.toFixed(2)) : 0;
-  }
-
   // Local Storage
   private saveCartToLocalStorage(): void {
     if (this.userId) {
@@ -204,10 +180,6 @@ export class ShoppingCartService {
     return `shoppingCart_${this.userId}`;
   }
 
-
-
-
-
 // shopping-cart.service.ts
 public getTotalPrice(): number {
   return this.cart().reduce((total, item) => 
@@ -215,8 +187,17 @@ public getTotalPrice(): number {
 }
 
 public getFinalPrice(): number {
-  const total = this.getTotalPrice();
+  let total = this.getTotalPrice();
   const giftCardValue = this.appliedGiftCard()?.value ?? 0;
+
+  const promo = this.appliedPromoCode();
+    if (promo) {
+      if (promo.type === 'percentage') {
+        total -= total * (promo.discount / 100);
+      } else {
+        total -= promo.discount;
+      }
+    }
 
   const finalPrice = total - giftCardValue;
 

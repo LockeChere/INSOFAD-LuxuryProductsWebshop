@@ -63,9 +63,16 @@ public class ProductDAO {
                 variantDTO.getPrice(),
                 variantDTO.getCurrency(),
                 variantDTO.getStock());
-        Product product = productRepository.getById(productId);
-        product.getVariants().add(variant);
-        productRepository.save(product);
+        Optional<Product> optionalProduct = productRepository.findById(productId);
+        if (optionalProduct.isPresent()) {
+            System.out.println("Product found!");
+            Product product = optionalProduct.get();
+            product.getVariants().add(variant);
+            productRepository.save(product);
+        } else {
+            System.out.println("Product not found!");
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found");
+        }
     }
 
     public void updateProductVariantsById(long productId, List<VariantDTO> variantDTOs) {

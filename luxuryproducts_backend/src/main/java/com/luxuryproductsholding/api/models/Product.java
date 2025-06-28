@@ -53,7 +53,6 @@ public class Product {
     public void setVariants(List<Variant> variants) {
         this.variants = variants;
 
-        // Set price and stock based on first variant or calculated values
         if (variants != null && !variants.isEmpty()) {
             this.price = variants.get(0).getPrice();
             this.stock = variants.stream().mapToInt(Variant::getStock).sum();
