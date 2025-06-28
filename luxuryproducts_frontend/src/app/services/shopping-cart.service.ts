@@ -183,10 +183,6 @@ export class ShoppingCartService {
     return `shoppingCart_${this.userId}`;
   }
 
-
-
-
-
 // shopping-cart.service.ts
 public getTotalPrice(): number {
   return this.cart().reduce((total, item) => 
@@ -194,8 +190,17 @@ public getTotalPrice(): number {
 }
 
 public getFinalPrice(): number {
-  const total = this.getTotalPrice();
+  let total = this.getTotalPrice();
   const giftCardValue = this.appliedGiftCard()?.value ?? 0;
+
+  const promo = this.appliedPromoCode();
+    if (promo) {
+      if (promo.type === 'percentage') {
+        total -= total * (promo.discount / 100);
+      } else {
+        total -= promo.discount;
+      }
+    }
 
   const finalPrice = total - giftCardValue;
 

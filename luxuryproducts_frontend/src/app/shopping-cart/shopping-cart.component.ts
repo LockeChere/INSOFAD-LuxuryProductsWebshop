@@ -21,8 +21,8 @@ export class ShoppingCartComponent {
   appliedGiftCard = this.cartService.getAppliedGiftCard();
   appliedPromoCode = this.cartService.getAppliedPromoCode();
 
-  giftCardCode = new FormControl('');
-  promoCode = new FormControl('');
+  giftCardCode = new FormControl('')
+  promoCode = new FormControl('')
 
   protected removeProduct(productId: number, variantId: number): void {
     this.cartService.removeFromCart(productId, variantId);

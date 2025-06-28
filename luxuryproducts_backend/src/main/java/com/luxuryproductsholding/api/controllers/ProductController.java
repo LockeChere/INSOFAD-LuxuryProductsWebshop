@@ -6,6 +6,7 @@ import com.luxuryproductsholding.api.models.Category;
 import com.luxuryproductsholding.api.models.Product;
 import com.luxuryproductsholding.api.models.Variant;
 import com.luxuryproductsholding.api.services.VariantService;
+import jakarta.persistence.EntityNotFoundException;
 import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -45,15 +46,19 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}/variants/{variantId}")
-    public ResponseEntity<Void> deleteVariantById(@PathVariable long id, @PathVariable long variantId) {
-        this.productDAO.deleteVariantById(id, variantId);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<String> deleteVariantById(@PathVariable long id, @PathVariable long variantId) {
+        try {
+            productDAO.deleteVariantById(id, variantId);
+            return ResponseEntity.ok("Variant Deleted!");
+        } catch (EntityNotFoundException exception) {
+            return ResponseEntity.ok("Variant not found!");
+        }
     }
 
     @PostMapping("/{id}/variants")
-    public ResponseEntity<Void> createVariant(@PathVariable long id, @RequestBody VariantDTO variantDTO) {
+    public ResponseEntity<String> createVariant(@PathVariable long id, @RequestBody VariantDTO variantDTO) {
         this.productDAO.createVariant(id, variantDTO);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok("Variant Created!");
     }
 
     @PutMapping("/{id}/variants")
