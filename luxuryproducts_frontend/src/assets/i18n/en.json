@@ -32,7 +32,8 @@
     "out-of-stock": "Product not in stock",
     "low-stock": "Low stock",
     "in-stock": "In stock",
-    "unavailable": "Not available"
+    "unavailable": "Not available",
+    "noVariants": "No variants available"
   },
   "orders": {
     "copy-success": "Code was copied!",
@@ -241,8 +242,9 @@
       "view-details": "View Details",
       "approve": "Approve",
       "reject": "Reject",
-      "details": "Return Details",
-      "photos": "Photos"
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
     },
     "tabs": {
       "returns": "Returns",

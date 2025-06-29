@@ -26,7 +26,8 @@
     "out-of-stock": "Product niet op voorraad",
     "low-stock": "Laag op voorraad",
     "in-stock": "Op voorraad",
-    "unavailable": "Niet beschikbaar"
+    "unavailable": "Niet beschikbaar",
+    "noVariants": "Geen varianten beschikbaar"
   },
   "orders": {
     "copy-success": "Code gekopieerd!",
@@ -230,7 +231,7 @@
       }
     },
     "returns": {
-      "manage": "Beheer Retouren",
+      "manage": "Retouren beheren",
       "id": "ID",
       "user": "Gebruiker",
       "date": "Datum",
@@ -240,8 +241,9 @@
       "view-details": "Details bekijken",
       "approve": "Goedkeuren",
       "reject": "Afwijzen",
-      "details": "Retourdetails",
-      "photos": "Foto's"
+      "pending": "In behandeling",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen"
     },
     "tabs": {
       "returns": "Retouren",

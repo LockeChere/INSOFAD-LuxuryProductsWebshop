@@ -32,7 +32,8 @@
     "out-of-stock": "Produkt nicht auf Lager",
     "low-stock": "Niedriger Lagerbestand",
     "in-stock": "Auf Lager",
-    "unavailable": "Nicht verfügbar"
+    "unavailable": "Nicht verfügbar",
+    "noVariants": "Keine Varianten verfügbar"
   },
   "orders": {
     "copy-success": "Code kopiert!",
@@ -238,5 +239,20 @@
     "session_expired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
     "no_permission_orders": "Sie haben keine Berechtigung, diese Bestellungen einzusehen.",
     "no_orders": "Sie haben keine Bestellungen in Ihrem Konto."
+  },
+  "returns": {
+    "manage": "Rücksendungen verwalten",
+    "id": "ID",
+    "user": "Benutzer",
+    "date": "Datum",
+    "status": "Status",
+    "total": "Gesamt",
+    "actions": "Aktionen",
+    "view-details": "Details anzeigen",
+    "approve": "Genehmigen",
+    "reject": "Ablehnen",
+    "pending": "Ausstehend",
+    "approved": "Genehmigt",
+    "rejected": "Abgelehnt"
   }
 }
