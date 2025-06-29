@@ -1,0 +1,29 @@
+services:
+  api:
+    image: luxuryproducts_backend
+    build:
+      context: ../luxuryproducts_backend
+      dockerfile: ../luxuryproducts_backend/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+
+  frontend:
+    image: luxuryproducts_frontend
+    build:
+      context: ../luxuryproducts_frontend
+      dockerfile: ../luxuryproducts_frontend/Dockerfile
+    ports:
+      - "4200:80"
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
