@@ -163,7 +163,7 @@ export class OrderService {
         productId: item.product.id,
         productName: item.product.name,
         quantity: item.quantity,
-        price: item.variant.price
+        price: item.variant?.price ?? item.product.price
       }))
     };
 

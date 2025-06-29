@@ -125,7 +125,19 @@ public class Seeder {
 
         Product giftCard25 = new Product("Cadeaubon €25", "Cadeaubon ter waarde van €25", 25,
                 "https://cdn-icons-png.flaticon.com/512/679/679720.png", giftCardCategory, 100);
+        Product giftCard50 = new Product("Cadeaubon €50", "Cadeaubon ter waarde van €50", 50,
+                "https://cdn-icons-png.flaticon.com/512/679/679720.png", giftCardCategory, 100);
+        Product giftCard75 = new Product("Cadeaubon €75", "Cadeaubon ter waarde van €75", 75,
+                "https://cdn-icons-png.flaticon.com/512/679/679720.png", giftCardCategory, 100);
+        Product giftCard100 = new Product("Cadeaubon €100", "Cadeaubon ter waarde van €100", 100,
+                "https://cdn-icons-png.flaticon.com/512/679/679720.png", giftCardCategory, 100);
+        Product giftCard200 = new Product("Cadeaubon €200", "Cadeaubon ter waarde van €200", 200,
+                "https://cdn-icons-png.flaticon.com/512/679/679720.png", giftCardCategory, 100);
         productRepository.save(giftCard25);
+        productRepository.save(giftCard50);
+        productRepository.save(giftCard75);
+        productRepository.save(giftCard100);
+        productRepository.save(giftCard200);
 
         var validGiftCard = new com.luxuryproductsholding.api.models.GiftCard();
         validGiftCard.setCode("VALIDCODE123");

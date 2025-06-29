@@ -101,14 +101,12 @@ export class ShoppingCartService {
     const existingItem = this.cart().find(
       cartItem =>
         cartItem.product.id === item.product.id &&
-        cartItem.variant.id === item.variant.id
+        (cartItem.variant?.id ?? null) === (item.variant?.id ?? null)
     );
 
     if (existingItem) {
       existingItem.quantity += item.quantity;
-      existingItem.quantity += item.quantity;
     } else {
-      this.cart.set([...this.cart(), item]);
       this.cart.set([...this.cart(), item]);
     }
 
@@ -118,31 +116,31 @@ export class ShoppingCartService {
   public removeFromCart(productId: number, variantId: number): void {
     this.cart.set(
       this.cart().filter(
-        item => !(item.product.id === productId && item.variant.id === variantId)
+        item => !(item.product.id === productId && (item.variant?.id ?? null) === variantId)
       )
     );
     this.saveCartToLocalStorage();
   }
 
-  public increaseQuantity(productId: number): void {
-    const removedItem = this.cart().find(item => item.product.id === productId);
-    if (!removedItem) {
-      this.cart.set(this.cart().map(item =>
-        item.product.id === productId ? { ...item, quantity: item.quantity + 1 } : item,
-      ));
+public increaseQuantity(productId: number, variantId: number): void {
+  this.cart.set(this.cart().map(item => {
+    if (item.product.id === productId && (item.variant?.id ?? null) === variantId) {
+      return { ...item, quantity: item.quantity + 1 };
     }
-    this.saveCartToLocalStorage();
-  }
+    return item;
+  }));
+  this.saveCartToLocalStorage();
+}
 
-  public decreaseQuantity(productId: number): void {
-    this.cart.set(this.cart().map(item => {
-      if (item.product.id === productId) {
-        return item.quantity > 1 ? { ...item, quantity: item.quantity - 1 } : item;
-      }
-      return item;
-    }));
-    this.saveCartToLocalStorage();
-  }
+public decreaseQuantity(productId: number, variantId: number): void {
+  this.cart.set(this.cart().map(item => {
+    if (item.product.id === productId && (item.variant?.id ?? null) === variantId) {
+      return item.quantity > 1 ? { ...item, quantity: item.quantity - 1 } : item;
+    }
+    return item;
+  }));
+  this.saveCartToLocalStorage();
+}
 
   public clearCart(): void {
 
@@ -189,7 +187,7 @@ export class ShoppingCartService {
 // shopping-cart.service.ts
 public getTotalPrice(): number {
   return this.cart().reduce((total, item) => 
-    total + (item.variant.price * item.quantity), 0);
+    total + ((item.variant?.price ?? item.product.price) * item.quantity), 0);
 }
 
 public getFinalPrice(): number {

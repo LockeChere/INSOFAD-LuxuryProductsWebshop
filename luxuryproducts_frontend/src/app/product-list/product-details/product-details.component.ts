@@ -103,10 +103,10 @@ export class ProductDetailsComponent implements OnInit {
   }
 
   addToCart(): void {
-  if (this.product && this.displayStock > 0 && this.selectedVariant) {
+  if (this.product && this.displayStock > 0 && (this.product.variants?.length === 0 || this.selectedVariant)) {
     const cartItem: CartItem = {
       product: this.product,
-      variant: this.selectedVariant,
+      variant: this.selectedVariant ?? undefined,
       quantity: 1
     };
     this.cartService.addToCart(cartItem);

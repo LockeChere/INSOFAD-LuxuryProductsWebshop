@@ -2,6 +2,6 @@ import { Product, Variant } from './Product';
 
 export interface CartItem {
   product: Product;
-  variant: Variant;
+  variant?: Variant;
   quantity: number;
 }
