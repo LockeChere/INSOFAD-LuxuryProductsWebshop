@@ -66,4 +66,19 @@ public class ProductController {
         productDAO.updateProductVariantsById(id, variantDTOs);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/by-category/{categoryName}")
+    public ResponseEntity<List<Product>> getProductsByCategory(@PathVariable String categoryName) {
+        if (categoryName.equalsIgnoreCase("alle")) {
+            // Geef ALLE producten terug
+            return ResponseEntity.ok(productDAO.getAllProducts());
+        } else {
+            // Filter op echte categorie
+            List<Product> allProducts = productDAO.getAllProducts();
+            List<Product> filtered = allProducts.stream()
+                .filter(p -> p.getCategory() != null && p.getCategory().getName() != null && p.getCategory().getName().equalsIgnoreCase(categoryName))
+                .toList();
+            return ResponseEntity.ok(filtered);
+        }
+    }
 }

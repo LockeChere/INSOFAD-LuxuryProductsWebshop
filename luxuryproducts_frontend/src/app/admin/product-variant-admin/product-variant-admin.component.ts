@@ -7,6 +7,7 @@ import { ProductComponent } from '../../product-list/product/product.component';
 import { CategoryService } from '../../services/category.service';
 import { ProductService } from '../../services/product.service';
 import { AdminProductComponent } from './product/admin-product.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-variant-admin',
@@ -22,6 +23,7 @@ export class VariantAdminComponent {
   private categoryService = inject(CategoryService);
   private productService = inject(ProductService);
   private destroyRef = inject(DestroyRef);
+  private router = inject(Router);
 
   selectedCategory = computed(() => this.categoryService.selectedCategory());
 
@@ -46,5 +48,9 @@ export class VariantAdminComponent {
     this.destroyRef.onDestroy(() => {
       subscription.unsubscribe();
     })
+  }
+
+  goToAdminDashboard(): void {
+    this.router.navigate(['/admin']);
   }
 }

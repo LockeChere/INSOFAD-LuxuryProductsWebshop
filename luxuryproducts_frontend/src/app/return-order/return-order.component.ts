@@ -56,7 +56,7 @@ export class ReturnOrderComponent implements OnInit {
 
     // Watch for changes in the reason field to show/hide photo upload
     this.returnForm.get('reason')?.valueChanges.subscribe(reason => {
-      this.showPhotoUpload = reason === 'damaged_or_defective';
+      this.showPhotoUpload = reason === 'DAMAGED_ON_ARRIVAL';
       if (!this.showPhotoUpload) {
         this.returnForm.get('photo')?.setValue(null);
         this.selectedFile = null;

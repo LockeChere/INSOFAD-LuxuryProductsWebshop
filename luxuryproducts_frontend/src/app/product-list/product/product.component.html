@@ -1,5 +1,5 @@
 <li class="product" (click)="goToProduct(product.id)">
-  <img [src]="'http://localhost:8080/api' + product.imageUrl" [alt]="product.name" />
+  <img [src]="getImageUrl(product.imageUrl)" [alt]="product.name" />
   <p>{{ product.name }}</p>
   <p>{{ '€' + product.price }}</p>
 

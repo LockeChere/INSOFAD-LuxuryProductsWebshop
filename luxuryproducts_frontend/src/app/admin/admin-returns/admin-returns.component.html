@@ -58,7 +58,7 @@
         <div *ngIf="selectedOrder.returnPhotos && selectedOrder.returnPhotos.length > 0">
           <h4>{{ 'returns.photos' | translate }}</h4>
           <div class="photo-gallery">
-            <img *ngFor="let photo of selectedOrder.returnPhotos" [src]="'data:image/jpeg;base64,' + photo.photo_data" (click)="viewPhoto('data:image/jpeg;base64,' + photo.photo_data)" class="thumbnail" />
+            <img *ngFor="let photo of selectedOrder.returnPhotos" [src]="getReturnPhotoUrl(photo)" (click)="viewPhoto(getReturnPhotoUrl(photo))" class="thumbnail" />
           </div>
         </div>
         <button (click)="closeDetails()">{{ 'header.close' | translate }}</button>

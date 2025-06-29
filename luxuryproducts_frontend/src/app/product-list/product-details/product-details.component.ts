@@ -122,4 +122,12 @@ export class ProductDetailsComponent implements OnInit {
       enableHtml: true,
     });
   }
+
+  getImageUrl(imageUrl: string): string {
+    if (!imageUrl) return '';
+    if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
+      return imageUrl;
+    }
+    return 'http://localhost:8080/api' + imageUrl;
+  }
 }

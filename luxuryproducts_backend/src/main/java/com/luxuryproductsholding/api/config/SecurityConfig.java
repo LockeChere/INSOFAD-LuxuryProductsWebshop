@@ -36,6 +36,7 @@ public class SecurityConfig {
                         .requestMatchers("/categories/**").permitAll()
                         .requestMatchers("/giftcards/**").permitAll()
                         .requestMatchers("/images/**").permitAll()
+                        .requestMatchers("/returns/photo/**").permitAll()
                         .requestMatchers("/admin/**").hasAuthority("ROLE_ADMIN")
                         .requestMatchers("/variants/**").permitAll()
                         .requestMatchers("/api/variants/**").hasAuthority("ROLE_ADMIN")
