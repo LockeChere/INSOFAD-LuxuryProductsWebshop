@@ -80,7 +80,8 @@
       "approved": "Retour goedgekeurd",
       "rejected": "Retour afgewezen",
       "completed": "Retour voltooid"
-    }
+    },
+    "cancel-return": "Retour annuleren"
   },
   "homepage": {
     "welcome": "Welkom bij Luxury Products",
@@ -131,7 +132,8 @@
     "login-link": "Hier inloggen",
     "noAccount": "Nog geen account? ",
     "register-link": "Hier registreren",
-    "login": "Inloggen"
+    "login": "Inloggen",
+    "email": "E-mail"
   },
   "blog": {
     "header": "Van taal wisselen",
@@ -238,12 +240,9 @@
       "status": "Status",
       "total": "Totaal",
       "actions": "Acties",
-      "view-details": "Details bekijken",
+      "view-details": "Bekijk details",
       "approve": "Goedkeuren",
-      "reject": "Afwijzen",
-      "pending": "In behandeling",
-      "approved": "Goedgekeurd",
-      "rejected": "Afgewezen"
+      "reject": "Afkeuren"
     },
     "tabs": {
       "returns": "Retouren",
@@ -252,39 +251,50 @@
       "users": "Gebruikers"
     },
     "order": {
-      "id": "Bestelling ID",
-      "user-id": "Gebruiker ID",
+      "id": "ID",
+      "user": "Gebruiker",
       "date": "Datum",
       "status": "Status",
-      "total": "Totaal",
-      "actions": "Acties",
-      "view-details": "Details Bekijken",
-      "cancel": "Annuleren",
       "statuses": {
         "pending": "In behandeling",
-        "processing": "Wordt verwerkt",
+        "processing": "In verwerking",
         "shipped": "Verzonden",
         "delivered": "Geleverd",
         "cancelled": "Geannuleerd"
       },
-      "giftcardcode": "Cadeaubon code"
+      "total": "Totaal",
+      "actions": "Acties",
+      "view-details": "Bekijk details",
+      "cancel": "Annuleren"
     },
     "user": {
       "id": "ID",
       "email": "E-mail",
       "role": "Rol",
-      "actions": "Acties",
-      "view-details": "Details Bekijken",
-      "delete": "Verwijderen",
       "roles": {
         "user": "Gebruiker",
-        "admin": "Administrator"
-      }
+        "admin": "Admin"
+      },
+      "actions": "Acties",
+      "view-details": "Bekijk details",
+      "delete": "Verwijderen"
     }
   },
   "error": {
     "session_expired": "Uw sessie is verlopen. Log opnieuw in.",
     "no_permission_orders": "U heeft geen toestemming om deze bestellingen te bekijken.",
     "no_orders": "U heeft geen bestellingen in uw account."
+  },
+  "returns": {
+    "manage": "Retouren beheren",
+    "id": "ID",
+    "user": "Gebruiker",
+    "date": "Datum",
+    "status": "Status",
+    "total": "Totaal",
+    "actions": "Acties",
+    "view-details": "Bekijk details",
+    "approve": "Goedkeuren",
+    "reject": "Afkeuren"
   }
 }

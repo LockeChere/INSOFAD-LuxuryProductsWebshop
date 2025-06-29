@@ -83,6 +83,12 @@ export class ProductComponent implements OnInit {
       event.stopPropagation();
     }
     const hasVariants = this.product?.variants && this.product.variants.length > 0;
+    if (hasVariants && !this.selectedVariant) {
+      const firstAvailable = this.product.variants.find(v => v.stock > 0);
+      if (firstAvailable) {
+        this.selectedVariantId = firstAvailable.id;
+      }
+    }
     const variantSelected = !hasVariants || !!this.selectedVariant;
 
     if (this.product && this.displayStock > 0 && variantSelected) {
