@@ -88,7 +88,7 @@ export class UserComponent implements OnInit {
         } else if (err.status === 403) {
           this.error = 'You do not have permission to view these orders.';
         } else {
-          this.error = 'An error occurred while loading your orders. Please try again later.';
+          this.error = 'You dont have any orders in your account.';
         }
       }
     });

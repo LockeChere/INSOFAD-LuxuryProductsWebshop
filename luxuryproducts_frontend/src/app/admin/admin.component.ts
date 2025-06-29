@@ -10,13 +10,14 @@ import {TranslateModule} from '@ngx-translate/core';
   standalone: true,
   imports: [CommonModule, RouterModule, TranslateModule],
   template: `
-    <div class="admin-dashboard-retro">
-      <h1 class="retro-title">{{ 'admin.dashboard' | translate }}</h1>
-      <div class="retro-admin-menu">
-        <button class="retro-menu-btn" routerLink="/admin/returns">{{ 'admin.manage-returns' | translate }}</button>
-        <button class="retro-menu-btn" routerLink="/admin/product-variants">{{ 'admin.manage-product-variants' | translate }}</button>
-        <button class="retro-menu-btn" routerLink="/admin/giftcards">{{ 'admin.manage-giftcards' | translate }}</button>
-        <button class="retro-menu-btn" routerLink="/admin/promocodes">{{ 'admin.manage-promocodes' | translate }}</button>
+    <div class="admin-container">
+      <h1>{{ 'admin.dashboard' | translate }}</h1>
+
+      <div class="admin-menu">
+        <button class="menu-button" routerLink="/admin/returns">{{ 'admin.manage-returns' | translate }}</button>
+        <button class="menu-button" routerLink="/admin/variants">{{ 'admin.manage-product-variants' | translate }}</button>
+        <button class="menu-button" routerLink="/admin/giftcards">{{ 'admin.manage-giftcards' | translate }}</button>
+        <button class="menu-button" routerLink="/admin/promocodes">{{ 'admin.manage-promocodes' | translate }}</button>
       </div>
     </div>
   `,

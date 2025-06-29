@@ -366,7 +366,9 @@ public class OrderService {
             try {
                 String fileName = UUID.randomUUID().toString() + "_" + photo.getOriginalFilename();
                 Path filePath = Paths.get(uploadDir, fileName);
+                System.out.println("[RETURNS] Saving return photo to: " + filePath.toAbsolutePath());
                 Files.copy(photo.getInputStream(), filePath);
+                System.out.println("[RETURNS] Photo saved: " + filePath.toAbsolutePath());
 
                 ReturnPhoto returnPhoto = new ReturnPhoto(order, filePath.toString(), fileName);
                 returnPhotoRepository.save(returnPhoto);
@@ -376,6 +378,7 @@ public class OrderService {
                 }
                 order.getReturnPhotos().add(returnPhoto);
             } catch (IOException e) {
+                System.err.println("[RETURNS] Error saving return photo: " + e.getMessage());
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                         .body(null);
             }

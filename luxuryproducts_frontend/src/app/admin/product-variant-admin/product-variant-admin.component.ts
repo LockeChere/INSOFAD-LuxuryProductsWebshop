@@ -1,24 +1,56 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import {NgFor} from '@angular/common';
+import {TranslateModule} from '@ngx-translate/core';
+import { CategoryListComponent } from '../../category-list/category-list.component';
+import { Product } from '../../models/Product';
+import { ProductComponent } from '../../product-list/product/product.component';
+import { CategoryService } from '../../services/category.service';
+import { ProductService } from '../../services/product.service';
+import { AdminProductComponent } from './product/admin-product.component';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-product-variant-admin',
-  standalone: true,
-  imports: [CommonModule, TranslateModule],
+  selector: 'app-variant-admin',
+  imports: [ProductComponent, CategoryListComponent, AdminProductComponent, NgFor, TranslateModule],
   templateUrl: './product-variant-admin.component.html',
-  styleUrls: ['./product-variant-admin.component.scss']
+  styleUrl: './product-variant-admin.component.scss'
 })
-export class ProductVariantAdminComponent implements OnInit {
+export class VariantAdminComponent {
+  products = signal<Product[]>([]);
+  isFetching = signal(false);
+  error = signal('');
 
-  constructor(private router: Router) { }
+  private categoryService = inject(CategoryService);
+  private productService = inject(ProductService);
+  private destroyRef = inject(DestroyRef);
+  private router = inject(Router);
 
-  ngOnInit(): void {
+  selectedCategory = computed(() => this.categoryService.selectedCategory());
+
+  displayedProducts = computed(() =>
+    this.selectedCategory() ? this.selectedCategory()!.products : this.products()
+  );
+
+  public ngOnInit(): void {
+    this.isFetching.set(true);
+    const subscription = this.productService.loadProducts().subscribe({
+        next: (products) => {
+          this.products.set(products);
+        },
+        error: (error: Error) => {
+          this.error.set(error.message);
+        },
+        complete: () => {
+          this.isFetching.set(false);
+        }
+      });
+
+    this.destroyRef.onDestroy(() => {
+      subscription.unsubscribe();
+    })
   }
 
-  goToAdmin() {
+  goToAdminDashboard(): void {
     this.router.navigate(['/admin']);
   }
-
 }

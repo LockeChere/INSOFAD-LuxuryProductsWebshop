@@ -21,20 +21,20 @@ export class ShoppingCartComponent {
   appliedGiftCard = this.cartService.getAppliedGiftCard();
   appliedPromoCode = this.cartService.getAppliedPromoCode();
 
-  giftCardCode = new FormControl('');
-  promoCode = new FormControl('');
+  giftCardCode = new FormControl('')
+  promoCode = new FormControl('')
 
-  protected removeProduct(productId: number): void {
-    this.cartService.removeFromCart(productId);
+  protected removeProduct(productId: number, variantId: any): void {
+    this.cartService.removeFromCart(productId, variantId);
     this.showSuccess("Product removed");
   }
 
-  protected increaseQuantity(productId: number): void {
-    this.cartService.increaseQuantity(productId);
+  protected increaseQuantity(productId: number, variantId: any): void {
+    this.cartService.increaseQuantity(productId, variantId);
   }
 
-  protected decreaseQuantity(productId: number): void {
-    this.cartService.decreaseQuantity(productId);
+  protected decreaseQuantity(productId: number, variantId: any): void {
+    this.cartService.decreaseQuantity(productId, variantId);
   }
 
   protected clearCart(): void {

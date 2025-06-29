@@ -122,4 +122,8 @@ export class AdminReturnsComponent implements OnInit {
   goToAdmin() {
     this.router.navigate(['/admin']);
   }
+
+  getReturnPhotoUrl(photo: any): string {
+    return `http://localhost:8080/api/returns/photo/${photo.id}`;
+  }
 } 
