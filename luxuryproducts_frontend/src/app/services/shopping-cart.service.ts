@@ -1,6 +1,9 @@
 import {Injectable, signal, effect, inject} from '@angular/core';
 import {Product, Variant} from '../models/Product';
 import {CartItem} from '../models/CartItem';
+import {Injectable, signal, effect, inject} from '@angular/core';
+import {Product, Variant} from '../models/Product';
+import {CartItem} from '../models/CartItem';
 import { GiftCard } from '../models/GiftCard';
 import { Promocode } from '../models/Promocode';
 import { HttpClient } from '@angular/common/http';
@@ -103,16 +106,30 @@ export class ShoppingCartService {
         cartItem.product.id === item.product.id &&
         cartItem.variant.id === item.variant.id
     );
+  public addToCart(item: CartItem): void {
+    const existingItem = this.cart().find(
+      cartItem =>
+        cartItem.product.id === item.product.id &&
+        cartItem.variant.id === item.variant.id
+    );
 
     if (existingItem) {
       existingItem.quantity += item.quantity;
+      existingItem.quantity += item.quantity;
     } else {
+      this.cart.set([...this.cart(), item]);
       this.cart.set([...this.cart(), item]);
     }
 
     this.saveCartToLocalStorage();
   }
 
+  public removeFromCart(productId: number, variantId: number): void {
+    this.cart.set(
+      this.cart().filter(
+        item => !(item.product.id === productId && item.variant.id === variantId)
+      )
+    );
   public removeFromCart(productId: number, variantId: number): void {
     this.cart.set(
       this.cart().filter(
@@ -182,6 +199,31 @@ export class ShoppingCartService {
   private getCartKey(): string {
     return `shoppingCart_${this.userId}`;
   }
+
+// shopping-cart.service.ts
+public getTotalPrice(): number {
+  return this.cart().reduce((total, item) => 
+    total + (item.variant.price * item.quantity), 0);
+}
+
+public getFinalPrice(): number {
+  let total = this.getTotalPrice();
+  const giftCardValue = this.appliedGiftCard()?.value ?? 0;
+
+  const promo = this.appliedPromoCode();
+    if (promo) {
+      if (promo.type === 'percentage') {
+        total -= total * (promo.discount / 100);
+      } else {
+        total -= promo.discount;
+      }
+    }
+
+  const finalPrice = total - giftCardValue;
+
+  return finalPrice > 0 ? finalPrice : 0;
+}
+
 
 // shopping-cart.service.ts
 public getTotalPrice(): number {

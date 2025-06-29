@@ -24,6 +24,29 @@
         </li>
       </ul>
     </div>
+  <div class="cart-layout">
+    <div class="cart-items">
+      <ul *ngIf="cart().length > 0; else emptyCart">
+        <li *ngFor="let item of cart()" data-cy="cart-item">
+          <img [src]="'http://localhost:8080/api' + item.product.imageUrl" [alt]="item.product.name" />
+          <div class="cart-details">
+            <p>{{ item.product.name }}</p>
+            <p>
+              <small>{{ item.variant.color }} - {{ item.variant.sku }}</small>
+            </p>
+            <p>{{ '€' + item.variant.price.toFixed(2) }}</p>
+            <p>{{ 'cart.amount' | translate }}: {{ item.quantity }}</p>
+          </div>
+          <div class="cart-actions">
+            <button class="cart-btn remove" (click)="removeProduct(item.product.id, item.variant.id)">
+              {{ 'cart.del' | translate }}
+            </button>
+            <button class="cart-btn" (click)="decreaseQuantity(item.product.id, item.variant.id)">➖</button>
+            <button class="cart-btn" (click)="increaseQuantity(item.product.id, item.variant.id)">➕</button>
+          </div>
+        </li>
+      </ul>
+    </div>
 
     <div class="cart-summary" *ngIf="cart().length > 0">
 
@@ -34,7 +57,21 @@
           <input type="text" [formControl]="giftCardCode" placeholder="{{ 'cart.enterGiftCard' | translate }}" data-cy="giftcard-input" />
           <button class="cart-btn" (click)="applyGiftCard()" data-cy="giftcard-apply-btn">{{ 'cart.applyGiftCard' | translate }}</button>
         </div>
+    <div class="cart-summary" *ngIf="cart().length > 0">
 
+      <!-- Add Gift Card Section -->
+      <div class="gift-card-section">
+        <h3>{{ 'cart.giftCard' | translate }}</h3>
+        <div class="gift-card-input">
+          <input type="text" [formControl]="giftCardCode" placeholder="{{ 'cart.enterGiftCard' | translate }}" data-cy="giftcard-input" />
+          <button class="cart-btn" (click)="applyGiftCard()" data-cy="giftcard-apply-btn">{{ 'cart.applyGiftCard' | translate }}</button>
+        </div>
+
+        <!-- Show applied gift card if exists -->
+        <div *ngIf="appliedGiftCard()" class="applied-gift-card" data-cy="applied-giftcard-section">
+          <p>{{ 'cart.giftCardApplied' | translate }} - €{{ appliedGiftCard()!.value.toFixed(2) }}</p>
+          <button class="cart-btn remove" (click)="removeGiftCard()" data-cy="giftcard-remove-btn">{{ 'cart.removeGiftCard' | translate }}</button>
+        </div>
         <!-- Show applied gift card if exists -->
         <div *ngIf="appliedGiftCard()" class="applied-gift-card" data-cy="applied-giftcard-section">
           <p>{{ 'cart.giftCardApplied' | translate }} - €{{ appliedGiftCard()!.value.toFixed(2) }}</p>

@@ -15,9 +15,9 @@ public class Product {
 
     private String name;
     private String description;
-    private double price;
+    private double price; // Optional: can set this to average/default of variants
     private String imageUrl;
-    private int stock;
+    private int stock;     // Optional: can be sum of all variant stock
 
     @ManyToOne(cascade = CascadeType.MERGE)
     @JsonBackReference
