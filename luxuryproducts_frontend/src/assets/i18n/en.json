@@ -86,7 +86,8 @@
       "approved": "Return Approved",
       "rejected": "Return Rejected",
       "completed": "Return Completed"
-    }
+    },
+    "cancel-return": "Cancel return"
   },
   "homepage": {
     "welcome": "Welcome to Luxury Products",
@@ -137,7 +138,8 @@
     "login-link": "Login here",
     "noAccount": "Don't have an account? ",
     "register-link": "Register here",
-    "login": "Login"
+    "login": "Login",
+    "email": "Email"
   },
   "blog": {
     "header": "Swapping language",
@@ -239,23 +241,61 @@
       "status": "Status",
       "total": "Total",
       "actions": "Actions",
-      "view-details": "View Details",
+      "view-details": "View details",
       "approve": "Approve",
-      "reject": "Reject",
-      "pending": "Pending",
-      "approved": "Approved",
-      "rejected": "Rejected"
+      "reject": "Reject"
     },
     "tabs": {
       "returns": "Returns",
       "products": "Products",
       "orders": "Orders",
       "users": "Users"
+    },
+    "order": {
+      "id": "ID",
+      "user": "User",
+      "date": "Date",
+      "status": "Status",
+      "statuses": {
+        "pending": "Pending",
+        "processing": "Processing",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "total": "Total",
+      "actions": "Actions",
+      "view-details": "View details",
+      "cancel": "Cancel"
+    },
+    "user": {
+      "id": "ID",
+      "email": "Email",
+      "role": "Role",
+      "roles": {
+        "user": "User",
+        "admin": "Admin"
+      },
+      "actions": "Actions",
+      "view-details": "View details",
+      "delete": "Delete"
     }
   },
   "error": {
     "session_expired": "Your session has expired. Please log in again.",
     "no_permission_orders": "You do not have permission to view these orders.",
     "no_orders": "You don't have any orders in your account."
+  },
+  "returns": {
+    "manage": "Manage Returns",
+    "id": "ID",
+    "user": "User",
+    "date": "Date",
+    "status": "Status",
+    "total": "Total",
+    "actions": "Actions",
+    "view-details": "View details",
+    "approve": "Approve",
+    "reject": "Reject"
   }
 }
