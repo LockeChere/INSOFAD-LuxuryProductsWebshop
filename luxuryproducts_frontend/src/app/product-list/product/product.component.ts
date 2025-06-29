@@ -78,19 +78,25 @@ export class ProductComponent implements OnInit {
     }
   }
 
-  addToCart(): void {
-  if (this.product && this.displayStock > 0 && this.selectedVariant) {
-    const cartItem = {
-      product: this.product,
-      variant: this.selectedVariant,
-      quantity: 1
-    };
-    this.cartService.addToCart(cartItem);
-    this.showSuccess('Product added successfully!');
-  } else {
-    this.toastrService.error('Product is out of stock or variant not selected', 'Error');
+  addToCart(event?: Event): void {
+    if (event) {
+      event.stopPropagation();
+    }
+    const hasVariants = this.product?.variants && this.product.variants.length > 0;
+    const variantSelected = !hasVariants || !!this.selectedVariant;
+
+    if (this.product && this.displayStock > 0 && variantSelected) {
+      const cartItem = {
+        product: this.product,
+        variant: this.selectedVariant ?? undefined,
+        quantity: 1
+      };
+      this.cartService.addToCart(cartItem);
+      this.showSuccess('Product added successfully!');
+    } else {
+      this.toastrService.error('Product is out of stock or variant not selected', 'Error');
+    }
   }
-}
 
   protected goToProduct(productId: number): void {
     this.router.navigate(['/products/' + productId]);
