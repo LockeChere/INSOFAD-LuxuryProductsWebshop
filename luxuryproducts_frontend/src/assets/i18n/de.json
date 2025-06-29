@@ -215,17 +215,28 @@
         "unused": "Nicht verwendet"
       },
       "products": {
-        "title": "Geschenkkarten-Produkte",
-        "add-new": "Neue Geschenkkarte hinzufügen",
+        "create-title": "Neue Geschenkkarte erstellen",
+        "value-label": "Wert",
+        "category-label": "Kategorie",
+        "no-category": "Keine Kategorie",
+        "image-url-label": "Bild-URL",
+        "stock-label": "Lagerbestand",
+        "create-button": "Geschenkkarte erstellen",
+        "title": "Geschenkkarten Produkte",
+        "id": "ID",
         "name": "Name",
-        "description": "Beschreibung",
         "price": "Preis",
+        "stock": "Lagerbestand",
+        "category": "Kategorie",
         "actions": "Aktionen",
         "edit": "Bearbeiten",
-        "delete": "Löschen",
-        "save": "Speichern",
-        "cancel": "Abbrechen"
+        "delete": "Löschen"
       }
     }
+  },
+  "error": {
+    "session_expired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+    "no_permission_orders": "Sie haben keine Berechtigung, diese Bestellungen einzusehen.",
+    "no_orders": "Sie haben keine Bestellungen in Ihrem Konto."
   }
 }

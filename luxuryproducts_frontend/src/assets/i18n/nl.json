@@ -209,6 +209,24 @@
         "no": "Nee",
         "edit": "Bewerken",
         "delete": "Verwijderen"
+      },
+      "products": {
+        "create-title": "Nieuwe cadeaukaart aanmaken",
+        "value-label": "Waarde",
+        "category-label": "Categorie",
+        "no-category": "Geen categorie",
+        "image-url-label": "Afbeeldings-URL",
+        "stock-label": "Voorraad",
+        "create-button": "Cadeaukaart aanmaken",
+        "title": "Cadeaukaart Producten",
+        "id": "ID",
+        "name": "Naam",
+        "price": "Prijs",
+        "stock": "Voorraad",
+        "category": "Categorie",
+        "actions": "Acties",
+        "edit": "Bewerken",
+        "delete": "Verwijderen"
       }
     },
     "returns": {
@@ -261,5 +279,10 @@
         "admin": "Administrator"
       }
     }
+  },
+  "error": {
+    "session_expired": "Uw sessie is verlopen. Log opnieuw in.",
+    "no_permission_orders": "U heeft geen toestemming om deze bestellingen te bekijken.",
+    "no_orders": "U heeft geen bestellingen in uw account."
   }
 }
