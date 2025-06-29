@@ -82,13 +82,19 @@ export class UserComponent implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         if (err.status === 401) {
-          this.error = 'Your session has expired. Please log in again.';
+          this.translateService.get('error.session_expired').subscribe((res: string) => {
+            this.error = res;
+          });
           this.userService.logout();
           this.router.navigate(['/login']);
         } else if (err.status === 403) {
-          this.error = 'You do not have permission to view these orders.';
+          this.translateService.get('error.no_permission_orders').subscribe((res: string) => {
+            this.error = res;
+          });
         } else {
-          this.error = 'You dont have any orders in your account.';
+          this.translateService.get('error.no_orders').subscribe((res: string) => {
+            this.error = res;
+          });
         }
       }
     });

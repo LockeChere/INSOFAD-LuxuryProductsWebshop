@@ -32,7 +32,8 @@
     "out-of-stock": "Product not in stock",
     "low-stock": "Low stock",
     "in-stock": "In stock",
-    "unavailable": "Not available"
+    "unavailable": "Not available",
+    "noVariants": "No variants available"
   },
   "orders": {
     "copy-success": "Code was copied!",
@@ -210,6 +211,24 @@
         "no": "No",
         "edit": "Edit",
         "delete": "Delete"
+      },
+      "products": {
+        "create-title": "Create new gift card product",
+        "value-label": "Value",
+        "category-label": "Category",
+        "no-category": "No category",
+        "image-url-label": "Image URL",
+        "stock-label": "Stock",
+        "create-button": "Create Gift Card Product",
+        "title": "Gift Card Products",
+        "id": "ID",
+        "name": "Name",
+        "price": "Price",
+        "stock": "Stock",
+        "category": "Category",
+        "actions": "Actions",
+        "edit": "Edit",
+        "delete": "Delete"
       }
     },
     "returns": {
@@ -223,8 +242,9 @@
       "view-details": "View Details",
       "approve": "Approve",
       "reject": "Reject",
-      "details": "Return Details",
-      "photos": "Photos"
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
     },
     "tabs": {
       "returns": "Returns",
@@ -232,5 +252,10 @@
       "orders": "Orders",
       "users": "Users"
     }
+  },
+  "error": {
+    "session_expired": "Your session has expired. Please log in again.",
+    "no_permission_orders": "You do not have permission to view these orders.",
+    "no_orders": "You don't have any orders in your account."
   }
 }

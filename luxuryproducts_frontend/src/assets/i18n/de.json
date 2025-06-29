@@ -32,7 +32,8 @@
     "out-of-stock": "Produkt nicht auf Lager",
     "low-stock": "Niedriger Lagerbestand",
     "in-stock": "Auf Lager",
-    "unavailable": "Nicht verfügbar"
+    "unavailable": "Nicht verfügbar",
+    "noVariants": "Keine Varianten verfügbar"
   },
   "orders": {
     "copy-success": "Code kopiert!",
@@ -215,17 +216,43 @@
         "unused": "Nicht verwendet"
       },
       "products": {
-        "title": "Geschenkkarten-Produkte",
-        "add-new": "Neue Geschenkkarte hinzufügen",
+        "create-title": "Neue Geschenkkarte erstellen",
+        "value-label": "Wert",
+        "category-label": "Kategorie",
+        "no-category": "Keine Kategorie",
+        "image-url-label": "Bild-URL",
+        "stock-label": "Lagerbestand",
+        "create-button": "Geschenkkarte erstellen",
+        "title": "Geschenkkarten Produkte",
+        "id": "ID",
         "name": "Name",
-        "description": "Beschreibung",
         "price": "Preis",
+        "stock": "Lagerbestand",
+        "category": "Kategorie",
         "actions": "Aktionen",
         "edit": "Bearbeiten",
-        "delete": "Löschen",
-        "save": "Speichern",
-        "cancel": "Abbrechen"
+        "delete": "Löschen"
       }
     }
+  },
+  "error": {
+    "session_expired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+    "no_permission_orders": "Sie haben keine Berechtigung, diese Bestellungen einzusehen.",
+    "no_orders": "Sie haben keine Bestellungen in Ihrem Konto."
+  },
+  "returns": {
+    "manage": "Rücksendungen verwalten",
+    "id": "ID",
+    "user": "Benutzer",
+    "date": "Datum",
+    "status": "Status",
+    "total": "Gesamt",
+    "actions": "Aktionen",
+    "view-details": "Details anzeigen",
+    "approve": "Genehmigen",
+    "reject": "Ablehnen",
+    "pending": "Ausstehend",
+    "approved": "Genehmigt",
+    "rejected": "Abgelehnt"
   }
 }

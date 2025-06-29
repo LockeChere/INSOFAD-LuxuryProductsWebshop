@@ -26,7 +26,8 @@
     "out-of-stock": "Product niet op voorraad",
     "low-stock": "Laag op voorraad",
     "in-stock": "Op voorraad",
-    "unavailable": "Niet beschikbaar"
+    "unavailable": "Niet beschikbaar",
+    "noVariants": "Geen varianten beschikbaar"
   },
   "orders": {
     "copy-success": "Code gekopieerd!",
@@ -209,10 +210,28 @@
         "no": "Nee",
         "edit": "Bewerken",
         "delete": "Verwijderen"
+      },
+      "products": {
+        "create-title": "Nieuwe cadeaukaart aanmaken",
+        "value-label": "Waarde",
+        "category-label": "Categorie",
+        "no-category": "Geen categorie",
+        "image-url-label": "Afbeeldings-URL",
+        "stock-label": "Voorraad",
+        "create-button": "Cadeaukaart aanmaken",
+        "title": "Cadeaukaart Producten",
+        "id": "ID",
+        "name": "Naam",
+        "price": "Prijs",
+        "stock": "Voorraad",
+        "category": "Categorie",
+        "actions": "Acties",
+        "edit": "Bewerken",
+        "delete": "Verwijderen"
       }
     },
     "returns": {
-      "manage": "Beheer Retouren",
+      "manage": "Retouren beheren",
       "id": "ID",
       "user": "Gebruiker",
       "date": "Datum",
@@ -222,8 +241,9 @@
       "view-details": "Details bekijken",
       "approve": "Goedkeuren",
       "reject": "Afwijzen",
-      "details": "Retourdetails",
-      "photos": "Foto's"
+      "pending": "In behandeling",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen"
     },
     "tabs": {
       "returns": "Retouren",
@@ -261,5 +281,10 @@
         "admin": "Administrator"
       }
     }
+  },
+  "error": {
+    "session_expired": "Uw sessie is verlopen. Log opnieuw in.",
+    "no_permission_orders": "U heeft geen toestemming om deze bestellingen te bekijken.",
+    "no_orders": "U heeft geen bestellingen in uw account."
   }
 }
