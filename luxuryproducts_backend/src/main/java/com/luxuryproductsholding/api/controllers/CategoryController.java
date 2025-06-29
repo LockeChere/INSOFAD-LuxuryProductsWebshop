@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/categories")
+@CrossOrigin(origins = "http://localhost:4200")
 public class CategoryController {
 
     private CategoryDAO categoryDAO;
@@ -20,6 +21,11 @@ public class CategoryController {
     @GetMapping
     public ResponseEntity<List<Category>> getAllCategories() {
         return ResponseEntity.ok(this.categoryDAO.getAllCategories());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Category> getCategoryById(long id) {
+        return ResponseEntity.ok(this.categoryDAO.getCategoryById(id));
     }
 
 }

@@ -1,0 +1,57 @@
+<div class="return-form-container">
+  <h2 class="return-title">{{ 'orders.return-form.title' | translate }}</h2>
+  
+  <form [formGroup]="returnForm" (ngSubmit)="onSubmit()" class="return-form">
+    <div class="form-group">
+      <label for="reason">{{ 'orders.return-form.reason-placeholder' | translate }}</label>
+      <select 
+        id="reason" 
+        formControlName="reason" 
+        class="form-control" 
+        required>
+        <option value="" disabled selected>{{ 'orders.return-form.reason-placeholder' | translate }}</option>
+        <option value="SIZE_NOT_FITTING">{{ 'orders.return-form.reasons.wrong_size' | translate }}</option>
+        <option value="DAMAGED_ON_ARRIVAL">{{ 'orders.return-form.reasons.damaged_or_defective' | translate }}</option>
+        <option value="QUALITY_ISSUE">{{ 'orders.return-form.reasons.not_satisfied' | translate }}</option>
+        <option value="NOT_AS_DESCRIBED">{{ 'orders.return-form.reasons.differs_from_description' | translate }}</option>
+        <option value="WRONG_ITEM">{{ 'orders.return-form.reasons.wrong_delivery' | translate }}</option>
+        <option value="COLOR_NOT_MATCHING">{{ 'orders.return-form.reasons.wrong_color' | translate }}</option>
+        <option value="DEFECTIVE_PRODUCT">{{ 'orders.return-form.reasons.damaged_packaging' | translate }}</option>
+        <option value="OTHER">{{ 'orders.return-form.reasons.not_home_pickup' | translate }}</option>
+      </select>
+      <div *ngIf="returnForm.get('reason')?.invalid && returnForm.get('reason')?.touched" class="error-message">
+        {{ 'orders.return-error' | translate }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="additionalInfo">{{ 'orders.return-form.additional-info' | translate }}</label>
+      <textarea 
+        id="additionalInfo" 
+        formControlName="additionalInfo" 
+        class="form-control"
+        rows="3"
+        [placeholder]="'orders.return-form.additional-info-placeholder' | translate"></textarea>
+    </div>
+
+    <div class="form-group" *ngIf="showPhotoUpload">
+      <label for="photo">{{ 'orders.return-form.photo-upload' | translate }}</label>
+      <input 
+        type="file" 
+        id="photo" 
+        (change)="onFileSelected($event)"
+        accept="image/*"
+        class="form-control"
+        [required]="showPhotoUpload">
+      <small class="help-text">{{ 'orders.return-form.photo-help' | translate }}</small>
+      <div *ngIf="selectedFile" class="selected-file">
+        {{ selectedFile.name }} ({{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB)
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="submit-button">{{ 'orders.return-form.submit' | translate }}</button>
+      <button type="button" class="cancel-button" (click)="onCancel()">{{ 'header.cancel' | translate }}</button>
+    </div>
+  </form>
+</div> 

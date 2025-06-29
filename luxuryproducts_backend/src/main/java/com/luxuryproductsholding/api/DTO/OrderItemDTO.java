@@ -5,6 +5,7 @@ public class OrderItemDTO {
     private String productName;
     private int quantity;
     private double price;
+    private String giftCardCode;
 
     public Long getProductId() {
         return productId;
@@ -36,5 +37,13 @@ public class OrderItemDTO {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    public String getGiftCardCode() {
+        return giftCardCode;
+    }
+
+    public void setGiftCardCode(String giftCardCode) {
+        this.giftCardCode = giftCardCode;
     }
 }

@@ -1,58 +1,133 @@
-import {Component, inject, Input, OnInit, signal} from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Product } from '../../models/Product';
+import { Component, inject, OnInit } from '@angular/core';
+import { Variant, Product } from '../../models/Product';
+import { ShoppingCartService } from '../../services/shopping-cart.service';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ProductService } from '../../services/product.service';
-import {NgIf} from '@angular/common';
-import {ShoppingCartService} from '../../services/shopping-cart.service';
-import {TranslateModule} from '@ngx-translate/core';
-import {ToastrService} from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
+import { ToastrService } from 'ngx-toastr';
+import { UserService } from '../../services/user.service';
+import { NgIf, NgForOf, NgClass, CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
+import { CartItem } from '../../models/CartItem';
 
 @Component({
-  selector: 'app-product-detail',
-  imports: [NgIf, TranslateModule],
+  selector: 'app-product-details',
+  standalone: true,
+  imports: [CommonModule, NgIf, NgForOf, NgClass, TranslateModule],
   templateUrl: './product-details.component.html',
   styleUrls: ['./product-details.component.scss']
 })
-export class ProductDetailComponent implements OnInit {
-  @Input({required: true}) product!: Product;
+export class ProductDetailsComponent implements OnInit {
+  product: Product | null = null;
+  isAdmin = false;
+  stockStatus: string = '';
 
+  selectedVariantId: number | null = null;
+
+  private cartService = inject(ShoppingCartService);
+  private router = inject(Router);
   private route = inject(ActivatedRoute);
   private productService = inject(ProductService);
-  private cartService = inject(ShoppingCartService);
   private toastrService = inject(ToastrService);
+  private userService = inject(UserService);
+  private translateService = inject(TranslateService);
 
-  public ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      const productId = +params['productId'];
-      if (!isNaN(productId)) {
-        this.loadProduct(productId);
+  ngOnInit(): void {
+    this.isAdmin = this.userService.hasValidToken() && this.userService.isAdmin();
+
+    const productId = this.route.snapshot.paramMap.get('productId');
+    if (productId) {
+      this.productService.getProductById(+productId).subscribe({
+        next: (product: Product) => {
+          this.product = product;
+          if (this.product.variants.length > 0) {
+            this.selectedVariantId = this.product.variants[0].id;
+          }
+          this.updateStockStatus();
+        },
+        error: (error: any) => {
+          console.error('Error loading product:', error);
+        }
+      });
+    }
+  }
+
+  get selectedVariant(): Variant | null {
+    if (!this.product || this.selectedVariantId === null) return null;
+    return this.product.variants.find(v => v.id === this.selectedVariantId) ?? null;
+  }
+
+  get displayPrice(): number {
+    if (this.selectedVariant) {
+      return this.selectedVariant.price;
+    }
+    return this.product?.price ?? 0;
+  }
+
+  get displayStock(): number {
+    if (this.selectedVariant) {
+      return this.selectedVariant.stock;
+    }
+    return this.product?.stock ?? 0;
+  }
+
+  onVariantChange(event: Event): void {
+    const selectElement = event.target as HTMLSelectElement;
+    this.selectedVariantId = Number(selectElement.value);
+    this.updateStockStatus();
+  }
+
+  private updateStockStatus(): void {
+    if (!this.product) return;
+
+    let stock = this.displayStock;
+
+    if (this.isAdmin) {
+      if (stock === 0) {
+        this.translateService.get('product.out-of-stock').subscribe(status => {
+          this.stockStatus = status;
+        });
+      } else if (stock <= 5) {
+        this.translateService.get('product.low-stock').subscribe(status => {
+          this.stockStatus = `${status}: ${stock}`;
+        });
       } else {
-        console.error("Invalid product ID:", params['productId']);
+        this.translateService.get('product.in-stock').subscribe(status => {
+          this.stockStatus = `${status}: ${stock}`;
+        });
       }
-    });
+    } else {
+      // For non-admin users you might want to show something else or nothing
+      this.stockStatus = stock > 0 ? '' : this.translateService.instant('product.out-of-stock');
+    }
   }
 
-  private loadProduct(id: number): void {
-    this.productService.getProductById(id).subscribe({
-      next: (product) => {
-        this.product = product;
-      },
-      error: (err) => {
-        console.error("Error loading product:", err);
-      }
-    });
+  addToCart(): void {
+  if (this.product && this.displayStock > 0 && (this.product.variants?.length === 0 || this.selectedVariant)) {
+    const cartItem: CartItem = {
+      product: this.product,
+      variant: this.selectedVariant ?? undefined,
+      quantity: 1
+    };
+    this.cartService.addToCart(cartItem);
+    this.showSuccess('Product added successfully!');
+  } else {
+    this.toastrService.error('Product is out of stock or variant not selected', 'Error');
   }
+}
 
-  protected addToCart(): void {
-    this.cartService.addToCart(this.product);
-    this.showSuccess('product added successfully!');
-  }
-
-  protected showSuccess(message: string): void {
+  showSuccess(message: string): void {
     this.toastrService.success(`<b>${message}</b>`, 'Success!', {
       toastClass: 'custom-toast-class',
       enableHtml: true,
     });
   }
-}
 
+  getImageUrl(imageUrl: string): string {
+    if (!imageUrl) return '';
+    if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
+      return imageUrl;
+    }
+    return 'http://localhost:8080/api' + imageUrl;
+  }
+}

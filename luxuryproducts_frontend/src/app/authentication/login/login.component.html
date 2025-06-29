@@ -1,8 +1,15 @@
 <div class="form-container">
-  <h2>Login</h2>
+  <h2>{{ 'auth.login' | translate }}</h2>
+  
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage | translate }}
+    </div>
+  }
+
   <form [formGroup]="loginForm" (ngSubmit)="login()">
     <div class="form-group">
-      <label>Email:</label>
+      <label>{{ 'auth.email' | translate }}:</label>
       <input type="text" formControlName="email" required/>
       @if (email?.touched && email?.invalid){
         <span>{{ 'auth.span-message-email' | translate }}</span>
@@ -17,7 +24,7 @@
       }
     </div>
 
-    <button type="submit" class="submit-btn">Login</button>
+    <button type="submit" class="submit-btn">{{ 'auth.login' | translate }}</button>
   </form>
 
   <p>{{ 'auth.noAccount' | translate }}<a routerLink="/register">{{ 'auth.register-link' | translate }}</a></p>

@@ -14,6 +14,7 @@ export class LoginService {
   private authTokenKey = 'authToken';
 
   private loggedInSubject = new BehaviorSubject<boolean>(this.userService.hasValidToken());
+  public loggedIn$ = this.loggedInSubject.asObservable();
 
   public login(login: { email: string | null | undefined; password: string | null | undefined }) {
     return this.httpClient.post<ResponseAuthData>(
@@ -22,7 +23,10 @@ export class LoginService {
     ).pipe(
       tap(resData => {
         if (resData.token) {
-          this.saveTokenInLocalStorage(resData.token);
+          this.userService.saveTokenInLocalStorage(resData.token);
+          // Save user ID and role in localStorage
+          localStorage.setItem('loggedInUserId', resData.userId);
+          this.userService.setRole(resData.role);
           this.loggedInSubject.next(true);
         }
       })

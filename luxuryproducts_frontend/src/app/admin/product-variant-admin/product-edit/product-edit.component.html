@@ -1,0 +1,45 @@
+<div *ngIf="product; else loading" class="product-container">
+  <div class="product-image">
+    <img [src]="'http://localhost:8080/api' + product.imageUrl" [alt]="product.name" />
+  </div>
+
+  <div class="product-info">
+    <h1 class="product-title">{{ product?.name }}</h1>
+    <p class="product-description">{{ product?.description }}</p>
+
+    <button class="buy-button" (click)="openEditModal()">Edit Variants</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="editModalOpen">
+  <div class="modal">
+    <h2>Edit Variants</h2>
+
+    <form (ngSubmit)="saveVariants()">
+      <div *ngFor="let variant of product.variants; let i = index" class="variant-form-group">
+        <label>Color:</label>
+        <input [(ngModel)]="variant.color" name="color{{i}}" />
+
+        <label>SKU:</label>
+        <input [(ngModel)]="variant.sku" name="sku{{i}}" />
+
+        <label>Price (€):</label>
+        <input type="number" [(ngModel)]="variant.price" name="price{{i}}" />
+
+        <button type="button" (click)="deleteVariant(variant.id, i)" class="remove-btn">
+        Delete
+      </button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" (click)="addVariant()" class="add-btn">Add Variant</button>
+        <button type="submit" class="save-btn">Save</button>
+        <button type="button" (click)="closeEditModal()" class="cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="loading-text">{{ 'product.loading' | translate }}</p>
+</ng-template>

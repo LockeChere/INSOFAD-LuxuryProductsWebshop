@@ -1,0 +1,83 @@
+<div class="admin-tabs">
+  <button [class.active]="activeTab === 'returns'" (click)="setActiveTab('returns')">{{ 'admin.tabs.returns' | translate }}</button>
+  <button [class.active]="activeTab === 'orders'" (click)="setActiveTab('orders')">{{ 'admin.tabs.orders' | translate }}</button>
+  <button [class.active]="activeTab === 'users'" (click)="setActiveTab('users')">{{ 'admin.tabs.users' | translate }}</button>
+</div>
+
+<div *ngIf="activeTab === 'returns'">
+  <a class="back-btn" (click)="goToAdmin()">&larr; Terug naar admin overzicht</a>
+  <div class="admin-returns-container">
+    <h2>{{ 'returns.manage' | translate }}</h2>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!errorMessage && returnOrders.length > 0">
+      <table class="returns-table">
+        <thead>
+          <tr>
+            <th>{{ 'returns.id' | translate }}</th>
+            <th>{{ 'returns.user' | translate }}</th>
+            <th>{{ 'returns.date' | translate }}</th>
+            <th>{{ 'returns.status' | translate }}</th>
+            <th>{{ 'returns.total' | translate }}</th>
+            <th>{{ 'returns.actions' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of returnOrders">
+            <td>{{ order.id }}</td>
+            <td>{{ order.user.email }}</td>
+            <td>{{ order.orderDate | date }}</td>
+            <td>
+              <span class="status" [ngClass]="order.returnStatusText | lowercase">{{ order.returnStatusText | translate }}</span>
+            </td>
+            <td>{{ order.totalAmount | currency }}</td>
+            <td>
+              <button (click)="viewDetails(order)">{{ 'returns.view-details' | translate }}</button>
+              <button *ngIf="order.returnStatusText === 'PENDING'" (click)="approveReturn(order.id)">{{ 'returns.approve' | translate }}</button>
+              <button *ngIf="order.returnStatusText === 'PENDING'" (click)="rejectReturn(order.id)">{{ 'returns.reject' | translate }}</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="!errorMessage && returnOrders.length === 0">
+      <p>No return orders found.</p>
+    </div>
+
+    <!-- Details Modal -->
+    <div *ngIf="selectedOrder" class="modal">
+      <div class="modal-content">
+        <h3>{{ 'returns.details' | translate }}</h3>
+        <p><strong>{{ 'returns.id' | translate }}:</strong> {{ selectedOrder.id }}</p>
+        <p><strong>Reason:</strong> {{ selectedOrder.returnReasonText }}</p>
+        <p><strong>Status:</strong> {{ selectedOrder.returnStatusText | translate }}</p>
+        <div *ngIf="selectedOrder.returnPhotos && selectedOrder.returnPhotos.length > 0">
+          <h4>{{ 'returns.photos' | translate }}</h4>
+          <div class="photo-gallery">
+            <img *ngFor="let photo of selectedOrder.returnPhotos" [src]="getReturnPhotoUrl(photo)" (click)="viewPhoto(getReturnPhotoUrl(photo))" class="thumbnail" />
+          </div>
+        </div>
+        <button (click)="closeDetails()">{{ 'header.close' | translate }}</button>
+      </div>
+    </div>
+
+    <!-- Photo Viewer Modal -->
+    <div *ngIf="selectedPhoto" class="modal" (click)="closePhoto()">
+      <div class="modal-content photo-viewer">
+        <img [src]="selectedPhoto" />
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="activeTab === 'orders'">
+  <a class="back-btn" (click)="goToAdmin()">&larr; Terug naar admin overzicht</a>
+  <app-admin-orders></app-admin-orders>
+</div>
+<div *ngIf="activeTab === 'users'">
+  <a class="back-btn" (click)="goToAdmin()">&larr; Terug naar admin overzicht</a>
+  <app-admin-users></app-admin-users>
+</div> 

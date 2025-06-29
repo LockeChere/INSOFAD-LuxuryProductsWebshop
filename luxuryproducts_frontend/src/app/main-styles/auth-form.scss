@@ -11,6 +11,16 @@
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
   text-align: center;
 
+  .error-message {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    border: 1px solid #ef9a9a;
+    font-size: 14px;
+  }
+
   h2 {
     font-family: $retro-font;
     color: #333;

@@ -1,46 +1,60 @@
-import { HttpClient } from '@angular/common/http';
-import {inject, Injectable } from '@angular/core';
-import {Product} from '../models/Product';
-import {catchError, map, throwError } from 'rxjs';
-import {environment} from '../../environments/environment';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Product } from '../models/Product';
+import { Observable, throwError } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
+
+type StockStatus = 'OUT_OF_STOCK' | 'LOW_STOCK' | 'IN_STOCK';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-  private httpClient = inject(HttpClient);
-  private apiUrl = environment.baseApiUrl;
+  private apiUrl = `${environment.baseApiUrl}/products`;
 
-  public loadProducts() {
-    return this.fetchProducts(
-      this.apiUrl + '/products',
-      'Something went wrong fetching the products. Please try again later.'
-    )
+  constructor(private http: HttpClient) {}
+
+  getProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(this.apiUrl).pipe(
+      map(products => products.map(product => ({
+        ...product,
+        stockStatus: this.getStockStatus(product.stock)
+      }))),
+      catchError(this.handleError)
+    );
   }
 
-  public fetchProducts(url:string, errorMessage: string) {
-    return this.httpClient
-    .get<Product[]>(url)
-      .pipe(
-        map((resData) => {
-          return resData;
-        }),
-        catchError((error) => {
-          return throwError(() => new Error(errorMessage));
-        })
-      )
+  loadProducts(): Observable<Product[]> {
+    return this.getProducts();
   }
 
-  public getProductById(id: number) {
-    const url = this.apiUrl + `/products/${id}`;
-    return this.httpClient.get<Product>(url)
-      .pipe(
-        map((product) => {
-          return product;
-        }),
-        catchError((error) => {
-          return throwError(() => new Error("Something went wrong fetching the product. Please try again later."));
-        })
-      );
+  getProduct(id: number): Observable<Product> {
+    return this.http.get<Product>(`${this.apiUrl}/${id}`).pipe(
+      map(product => ({
+        ...product,
+        stockStatus: this.getStockStatus(product.stock)
+      })),
+      catchError(this.handleError)
+    );
+  }
+
+  getProductById(id: number): Observable<Product> {
+    return this.getProduct(id);
+  }
+
+  private getStockStatus(stock: number): StockStatus {
+    if (stock <= 0) return 'OUT_OF_STOCK';
+    if (stock <= 5) return 'LOW_STOCK';
+    return 'IN_STOCK';
+  }
+
+  private handleError(error: any) {
+    console.error('An error occurred:', error);
+    return throwError(() => error);
+  }
+
+  public updateProduct(product: Product) {
+    return this.http.put<Product>(`/api/products/${product.id}`, product);
   }
 }

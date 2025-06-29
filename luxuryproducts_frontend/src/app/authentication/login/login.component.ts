@@ -1,9 +1,9 @@
 import {Component, inject} from '@angular/core';
-import {LoginService} from '../../services/login.service';
 import {Router, RouterModule} from '@angular/router';
 import {FormControl, FormsModule, ReactiveFormsModule, FormGroup, Validators} from '@angular/forms';
 import {ShoppingCartService} from '../../services/shopping-cart.service';
 import {TranslateModule} from '@ngx-translate/core';
+import {UserService} from '../../services/user.service';
 
 @Component({
   selector: 'app-login',
@@ -14,9 +14,11 @@ import {TranslateModule} from '@ngx-translate/core';
 })
 export class LoginComponent {
 
-  private loginService = inject(LoginService);
+  private userService = inject(UserService);
   private cartService = inject(ShoppingCartService);
   private router = inject(Router);
+
+  protected errorMessage: string | null = null;
 
   protected loginForm = new FormGroup({
     "email" : new FormControl("", [Validators.required, Validators.email]),
@@ -32,25 +34,28 @@ export class LoginComponent {
   }
 
   protected login(): void {
-    const loginData = {
-      email: this.loginForm.get("email")?.value,
-      password: this.loginForm.get("password")?.value,
-    };
-
-    console.log(loginData);
-    this.loginService.login(loginData).subscribe({
-      next: (resData) =>{
-        const userId = resData.userId;
-        if (userId) {
-          this.cartService.setUser(userId);
-          this.router.navigate(["products"]);
-        }else{
-          console.error("No userId recieved from LoginResponse");
+    this.errorMessage = null; // Reset error message on new login attempt
+    const email = this.loginForm.get("email")?.value;
+    const password = this.loginForm.get("password")?.value;
+    if (email && password) {
+      this.userService.login(email, password).subscribe({
+        next: (response) => {
+          const userId = response.userId;
+          if (userId) {
+            this.cartService.setUser(userId);
+            this.router.navigate(["products"]);
+          }
+        },
+        error: (error) => {
+          if (error.status === 401) {
+            this.errorMessage = 'auth.login.invalid-credentials';
+          } else if (error.status === 0) {
+            this.errorMessage = 'auth.login.network-error';
+          } else {
+            this.errorMessage = 'auth.login.unknown-error';
+          }
         }
-      },
-      error: (error) => {
-        console.log(error.message);
-      }
-    })
+      });
+    }
   }
 }

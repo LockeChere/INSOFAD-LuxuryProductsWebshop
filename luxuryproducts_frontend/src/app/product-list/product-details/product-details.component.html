@@ -1,18 +1,47 @@
 <div *ngIf="product; else loading" class="product-container">
   <div class="product-image">
-    <img [src]="product?.imageUrl" [alt]="product?.name" />
+    <img [src]="getImageUrl(product?.imageUrl ?? '')" [alt]="product?.name ?? ''" />
   </div>
 
   <div class="product-info">
-    <h1 class="product-title">{{ product?.name }}</h1>
-    <p class="product-description">{{ product?.description }}</p>
-    <p class="product-price">{{ 'product.price' | translate }}{{ product?.price }}</p>
+    <h1>{{ product?.name }}</h1>
+    <p>{{ product?.description }}</p>
+    <p>
+      {{ 'product.price' | translate }}: €{{ displayPrice | number:'1.2-2' }}
+    </p>
+    <p
+      class="product-stock"
+      [ngClass]="{
+        'low-stock': displayStock <= 5 && displayStock > 0,
+        'out-of-stock': displayStock === 0
+      }"
+    >
+      {{ stockStatus }}
+    </p>
 
-    <button class="buy-button" (click)="addToCart()">{{ 'product.add' | translate }}</button>
+    <div *ngIf="(product?.variants?.length ?? 0) > 0; else noVariants">
+      <label for="variantSelect">Select Variant:</label>
+      <select
+        id="variantSelect"
+        [value]="selectedVariantId"
+        (change)="onVariantChange($event)"
+      >
+        <option *ngFor="let variant of product?.variants" [value]="variant.id">
+          {{ variant.color }} - {{ variant.sku }} ({{ variant.stock }} {{ 'product.in-stock' | translate }})
+        </option>
+      </select>
+    </div>
 
+    <ng-template #noVariants>
+      <p>{{ 'product.noVariants' | translate }}</p>
+    </ng-template>
+
+    <button class="buy-button" (click)="addToCart()" [disabled]="displayStock === 0">
+      {{ displayStock === 0 ? ('product.out-of-stock' | translate) : ('product.add' | translate) }}
+    </button>
   </div>
 </div>
 
 <ng-template #loading>
-  <p class="loading-text">{{ 'product.loading' | translate }}</p>
+  <p>{{ 'product.loading' | translate }}</p>
 </ng-template>

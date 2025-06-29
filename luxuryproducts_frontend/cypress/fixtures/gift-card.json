@@ -1,0 +1,12 @@
+{
+  "validGiftCard": {
+    "id": 1,
+    "value": 50,
+    "used": false,
+    "code": "GIFT-1234-5678-9ABC",
+    "categoryId": 1
+  },
+  "invalidGiftCard": {
+    "error": "Invalid gift card code"
+  }
+}
